@@ -6,8 +6,8 @@ generated changelog is disabled (`.goreleaser.yml`).
 ## 0.2.0 (Unreleased)
 
 The provider is now published as `norkeel/norkeel`, from the repository
-`norkeel/terraform-provider-norkeel`. `plane-shift/aether` stays installable
-and gets no new releases after 0.1.1. Moving a configuration recreates
+`norkeel/terraform-provider-norkeel`. `plane-shift/aether` gets no new
+releases after 0.1.1, and only the OpenTofu Registry still lists it. Moving a configuration recreates
 nothing; see the guide
 [Migrating from plane-shift/aether](docs/guides/migrating-from-plane-shift-aether.md).
 
