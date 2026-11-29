@@ -6,8 +6,8 @@ budget as code. The provider works with **Terraform 1.5+** and **OpenTofu 1.6+**
 published under the same address, `norkeel/norkeel`, on both registries.
 
 > **Coming from `plane-shift/aether`?** That is this provider's former address (0.1.x, with
-> `aether_*` resources). It gets no new releases. Moving recreates
-> nothing: see the [migration guide](docs/guides/migrating-from-plane-shift-aether.md).
+> `aether_*` resources). It gets no new releases, and the Terraform Registry no longer lists
+> it. Moving recreates nothing: see the [migration guide](docs/guides/migrating-from-plane-shift-aether.md).
 
 Full documentation for every resource and data source is in [`docs/`](docs/index.md)
 (rendered on the Terraform and OpenTofu registries).

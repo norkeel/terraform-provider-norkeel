@@ -22,9 +22,9 @@ Nothing else changes: the attributes, ids, import ids and the API are the same. 
 ## Before you start
 
 - Use **Terraform 1.8 or later**, or an **OpenTofu** version that supports `moved` blocks between resource types. Both engines run the move in this provider's test suite. On older versions, see [Without moved blocks](#without-moved-blocks).
+- On Terraform, follow [Installing plane-shift/aether for Terraform](#installing-plane-shiftaether-for-terraform) on every machine or CI runner that will run the migration: `init` needs `plane-shift/aether` while the state still names it.
 - Run a plan with your current version and make sure it shows no changes, so the migration is the only thing in the next plan.
 - Back up the state (`terraform state pull > backup.tfstate`).
-- On Terraform, follow [Installing plane-shift/aether for Terraform](#installing-plane-shiftaether-for-terraform) on every machine or CI runner that will run the migration: `init` needs `plane-shift/aether` while the state still names it.
 
 ## Steps
 
@@ -81,7 +81,7 @@ Commands use `terraform`; with OpenTofu run `tofu` instead.
 
 7. **Check.** `terraform providers` lists no `plane-shift/aether` under "Providers required by state", and `terraform state list | grep aether_` prints nothing.
 
-8. **Clean up.** Keep `moved.tf` until every state that uses this configuration (each workspace and environment) has been applied once with it, then delete it, along with the local copy of `plane-shift/aether`. Rename `AETHER_*` variables to `NORKEEL_*`.
+8. **Clean up.** Keep `moved.tf` until every state that uses this configuration (each workspace and environment) has been applied once with it, then delete it. Delete the local copy of `plane-shift/aether` only once no configuration on that machine still uses it. Rename `AETHER_*` variables to `NORKEEL_*`.
 
 `terraform state replace-provider` is not needed and cannot do this migration on its own: it changes the provider recorded for each resource but not the resource type, and `norkeel/norkeel` has no `aether_*` types. The `moved` blocks change both.
 
@@ -102,7 +102,17 @@ curl -fsSL --create-dirs \
   "https://github.com/norkeel/terraform-provider-aether/releases/download/v0.1.0/terraform-provider-aether_0.1.0_${os_arch}.zip"
 ```
 
-On Windows the directory is `%APPDATA%\terraform.d\plugins\registry.terraform.io\plane-shift\aether`. Terraform then installs `plane-shift/aether` from that directory and every other provider from the registry, and checks the archive against the hashes in `.terraform.lock.hcl`. In CI, cache that directory instead of downloading it on every run. If your CLI configuration has a `provider_installation` block, Terraform ignores this directory: add a `filesystem_mirror` for it with `include = ["registry.terraform.io/plane-shift/aether"]`.
+On Windows the directory is `%APPDATA%\terraform.d\plugins\registry.terraform.io\plane-shift\aether`; in PowerShell:
+
+```powershell
+$osArch = (terraform version -json | ConvertFrom-Json).platform
+$dir = "$env:APPDATA\terraform.d\plugins\registry.terraform.io\plane-shift\aether"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest -OutFile "$dir\terraform-provider-aether_0.1.0_$osArch.zip" `
+  -Uri "https://github.com/norkeel/terraform-provider-aether/releases/download/v0.1.0/terraform-provider-aether_0.1.0_$osArch.zip"
+```
+
+Terraform then installs `plane-shift/aether` from that directory and every other provider from the registry, and checks the archive against the hashes in `.terraform.lock.hcl`. If the lock file has no entry for `plane-shift/aether`, check the archive yourself against `terraform-provider-aether_0.1.0_SHA256SUMS` from the same release. In CI, cache that directory instead of downloading it on every run. If your CLI configuration has a `provider_installation` block, Terraform ignores this directory: add a `filesystem_mirror` for it with `include = ["registry.terraform.io/plane-shift/aether"]`.
 
 ## Staying on plane-shift/aether
 
