@@ -3,7 +3,17 @@
 Release notes for the GitHub Release are written from this file; GoReleaser's
 generated changelog is disabled (`.goreleaser.yml`).
 
-## 0.2.0 (Unreleased)
+## 0.2.1 (Unreleased)
+
+NOTES:
+
+* docs: the migration guide from `plane-shift/aether` now covers Terraform
+  machines that do not have `plane-shift/aether` installed. The Terraform
+  Registry no longer lists it, so the guide installs the 0.1.0 release archive
+  into Terraform's local plugin directory before the migration. No code
+  changes.
+
+## 0.2.0 (29 November 2026)
 
 The provider is now published as `norkeel/norkeel`, from the repository
 `norkeel/terraform-provider-norkeel`. `plane-shift/aether` gets no new
