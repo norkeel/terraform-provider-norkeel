@@ -9,7 +9,7 @@ NOTES:
 
 * docs: the migration guide now covers Terraform machines without
   `plane-shift/aether` installed; see
-  [Installing plane-shift/aether for Terraform](docs/guides/migrating-from-plane-shift-aether.md#installing-plane-shiftaether-for-terraform).
+  [Installing plane-shift/aether for Terraform](https://github.com/norkeel/terraform-provider-norkeel/blob/main/docs/guides/migrating-from-plane-shift-aether.md#installing-plane-shiftaether-for-terraform).
   No code changes.
 
 ## 0.2.0 (2026-11-29)
@@ -18,7 +18,7 @@ The provider is now published as `norkeel/norkeel`, from the repository
 `norkeel/terraform-provider-norkeel`. `plane-shift/aether` gets no new
 releases after 0.1.1, and only the OpenTofu Registry still lists it. Moving a
 configuration recreates nothing; see the guide
-[Migrating from plane-shift/aether](docs/guides/migrating-from-plane-shift-aether.md).
+[Migrating from plane-shift/aether](https://github.com/norkeel/terraform-provider-norkeel/blob/main/docs/guides/migrating-from-plane-shift-aether.md).
 
 BREAKING CHANGES:
 

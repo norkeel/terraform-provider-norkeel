@@ -146,7 +146,8 @@ provider_installation {
 4. The Terraform Registry and the OpenTofu Registry pick up the signed GitHub release (the
    public GPG key must be registered with both).
 
-The GitHub release notes are written from that version's section of `CHANGELOG.md`.
+The release workflow writes no release notes (GoReleaser's changelog is disabled): once it has
+published the release, paste that version's section of `CHANGELOG.md` into the GitHub release.
 
 ## License
 
