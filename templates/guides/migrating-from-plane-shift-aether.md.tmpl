@@ -6,7 +6,7 @@ description: Move a configuration and its state from plane-shift/aether 0.1.x to
 
 # Migrating from plane-shift/aether
 
-Versions 0.1.x of this provider were published as `plane-shift/aether`. From 0.2.0 it is published as `norkeel/norkeel` on the Terraform Registry and the OpenTofu Registry. `plane-shift/aether` stays installable but gets no new releases; 0.1.1 warns on every plan and apply that the provider has moved.
+Versions 0.1.x of this provider were published as `plane-shift/aether`. From 0.2.0 it is published as `norkeel/norkeel` on the Terraform Registry and the OpenTofu Registry. `plane-shift/aether` gets no new releases. The OpenTofu Registry still lists it, and 0.1.1 there warns on every plan and apply that the provider has moved. The Terraform Registry no longer lists it, so Terraform installs it only from a local copy; see [Installing plane-shift/aether for Terraform](#installing-plane-shiftaether-for-terraform).
 
 ## What changes
 
@@ -72,7 +72,7 @@ Commands use `terraform`; with OpenTofu run `tofu` instead.
    }
    ```
 
-4. **Install the new provider:** `terraform init -upgrade`. Terraform also keeps `plane-shift/aether` installed while the state still names it.
+4. **Install the new provider:** `terraform init`. While the state still names `plane-shift/aether`, `init` needs that provider too. OpenTofu downloads it from its registry. Terraform reuses the copy in a working directory that has run `init` before; anywhere else, such as a fresh CI runner, `init` fails with "provider registry registry.terraform.io does not have a provider named registry.terraform.io/plane-shift/aether" until you follow [Installing plane-shift/aether for Terraform](#installing-plane-shiftaether-for-terraform). Do not add `-upgrade`: it asks the registry for `plane-shift/aether` even when a copy is installed.
 
 5. **Plan.** Every resource shows `has moved to norkeel_…`, and the plan ends with `0 to add, 0 to change, 0 to destroy`. If anything would be replaced or destroyed, stop and restore the configuration; nothing has been written yet.
 
@@ -90,6 +90,20 @@ On Terraform 1.5–1.7, or an OpenTofu version that refuses `moved` blocks betwe
 
 Import reads what the API returns now, so secrets the API returns only on creation are lost from the state: `norkeel_webhook.secret` (set `rotate_secret` to get a new one), `norkeel_registry_robot_account.secret` and `norkeel_registry.robot_username`/`robot_secret`. Prefer upgrading the engine for the migration.
 
+## Installing plane-shift/aether for Terraform
+
+Terraform needs `plane-shift/aether` until the migration has been applied, and the Terraform Registry no longer lists it. Put the 0.1.0 release archive for your platform in Terraform's local plugin directory, then run `terraform init` again:
+
+```sh
+os_arch=linux_amd64   # or darwin_arm64, darwin_amd64, linux_arm64, windows_amd64, ...
+dir="$HOME/.terraform.d/plugins/registry.terraform.io/plane-shift/aether"
+mkdir -p "$dir"
+curl -fsSLo "$dir/terraform-provider-aether_0.1.0_${os_arch}.zip" \
+  "https://github.com/norkeel/terraform-provider-aether/releases/download/v0.1.0/terraform-provider-aether_0.1.0_${os_arch}.zip"
+```
+
+On Windows the directory is `%APPDATA%\terraform.d\plugins\registry.terraform.io\plane-shift\aether`. Terraform then takes `plane-shift/aether` from that directory and every other provider from the registry, and checks the archive against the hashes in `.terraform.lock.hcl`. In CI, run the same commands before `init`. Once the migration is applied the state no longer names `plane-shift/aether`, and the directory can be deleted.
+
 ## Staying on plane-shift/aether
 
-`plane-shift/aether` 0.1.1 keeps working against the API and keeps warning on every plan and apply. Fixes and new resources ship only in `norkeel/norkeel`.
+On OpenTofu, `plane-shift/aether` 0.1.1 keeps working against the API and keeps warning on every plan and apply. On Terraform, 0.1.0 keeps working where it is installed, and anywhere else needs the local copy above. Fixes and new resources ship only in `norkeel/norkeel`.
