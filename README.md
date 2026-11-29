@@ -137,15 +137,17 @@ provider_installation {
 
 ## Release
 
-1. Merge to `main` with CI green.
-2. Tag the commit: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
+1. In `CHANGELOG.md`, replace `(Unreleased)` in the version's heading with the release date
+   (`YYYY-MM-DD`), and merge to `main` with CI green.
+2. Tag that commit: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
 3. The release workflow runs GoReleaser: it cross-compiles, zips, writes the `SHA256SUMS` and
    the registry manifest, signs the checksums with the release GPG key (repository secrets
    `GPG_PRIVATE_KEY` and `PASSPHRASE`) and publishes a GitHub release.
 4. The Terraform Registry and the OpenTofu Registry pick up the signed GitHub release (the
    public GPG key must be registered with both).
 
-There is no CHANGELOG file; release notes are written on the GitHub release.
+The release workflow writes no release notes (GoReleaser's changelog is disabled): once it has
+published the release, paste that version's section of `CHANGELOG.md` into the GitHub release.
 
 ## License
 
