@@ -20,11 +20,170 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for APITokenRole.
+const (
+	APITokenRoleAdmin   APITokenRole = "admin"
+	APITokenRoleMachine APITokenRole = "machine"
+	APITokenRoleMember  APITokenRole = "member"
+	APITokenRoleViewer  APITokenRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the APITokenRole enum.
+func (e APITokenRole) Valid() bool {
+	switch e {
+	case APITokenRoleAdmin:
+		return true
+	case APITokenRoleMachine:
+		return true
+	case APITokenRoleMember:
+		return true
+	case APITokenRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for APITokenWithSecretRole.
+const (
+	APITokenWithSecretRoleAdmin   APITokenWithSecretRole = "admin"
+	APITokenWithSecretRoleMachine APITokenWithSecretRole = "machine"
+	APITokenWithSecretRoleMember  APITokenWithSecretRole = "member"
+	APITokenWithSecretRoleViewer  APITokenWithSecretRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the APITokenWithSecretRole enum.
+func (e APITokenWithSecretRole) Valid() bool {
+	switch e {
+	case APITokenWithSecretRoleAdmin:
+		return true
+	case APITokenWithSecretRoleMachine:
+		return true
+	case APITokenWithSecretRoleMember:
+		return true
+	case APITokenWithSecretRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminCreateTicketRequestCategory.
+const (
+	AdminCreateTicketRequestCategoryBilling        AdminCreateTicketRequestCategory = "billing"
+	AdminCreateTicketRequestCategoryCluster        AdminCreateTicketRequestCategory = "cluster"
+	AdminCreateTicketRequestCategoryFeatureRequest AdminCreateTicketRequestCategory = "feature_request"
+	AdminCreateTicketRequestCategoryGeneral        AdminCreateTicketRequestCategory = "general"
+	AdminCreateTicketRequestCategoryIdentity       AdminCreateTicketRequestCategory = "identity"
+	AdminCreateTicketRequestCategoryNetworking     AdminCreateTicketRequestCategory = "networking"
+	AdminCreateTicketRequestCategoryStorage        AdminCreateTicketRequestCategory = "storage"
+)
+
+// Valid indicates whether the value is a known member of the AdminCreateTicketRequestCategory enum.
+func (e AdminCreateTicketRequestCategory) Valid() bool {
+	switch e {
+	case AdminCreateTicketRequestCategoryBilling:
+		return true
+	case AdminCreateTicketRequestCategoryCluster:
+		return true
+	case AdminCreateTicketRequestCategoryFeatureRequest:
+		return true
+	case AdminCreateTicketRequestCategoryGeneral:
+		return true
+	case AdminCreateTicketRequestCategoryIdentity:
+		return true
+	case AdminCreateTicketRequestCategoryNetworking:
+		return true
+	case AdminCreateTicketRequestCategoryStorage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminCreateTicketRequestSeverity.
+const (
+	AdminCreateTicketRequestSeverityCritical AdminCreateTicketRequestSeverity = "critical"
+	AdminCreateTicketRequestSeverityHigh     AdminCreateTicketRequestSeverity = "high"
+	AdminCreateTicketRequestSeverityLow      AdminCreateTicketRequestSeverity = "low"
+	AdminCreateTicketRequestSeverityMedium   AdminCreateTicketRequestSeverity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the AdminCreateTicketRequestSeverity enum.
+func (e AdminCreateTicketRequestSeverity) Valid() bool {
+	switch e {
+	case AdminCreateTicketRequestSeverityCritical:
+		return true
+	case AdminCreateTicketRequestSeverityHigh:
+		return true
+	case AdminCreateTicketRequestSeverityLow:
+		return true
+	case AdminCreateTicketRequestSeverityMedium:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminCreateTicketRequestStatus.
+const (
+	AdminCreateTicketRequestStatusResolved AdminCreateTicketRequestStatus = "resolved"
+	AdminCreateTicketRequestStatusWaiting  AdminCreateTicketRequestStatus = "waiting"
+)
+
+// Valid indicates whether the value is a known member of the AdminCreateTicketRequestStatus enum.
+func (e AdminCreateTicketRequestStatus) Valid() bool {
+	switch e {
+	case AdminCreateTicketRequestStatusResolved:
+		return true
+	case AdminCreateTicketRequestStatusWaiting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminDunningEpisodeStage.
+const (
+	AdminDunningEpisodeStageDeleted     AdminDunningEpisodeStage = "deleted"
+	AdminDunningEpisodeStageFinalNotice AdminDunningEpisodeStage = "final_notice"
+	AdminDunningEpisodeStageLastNotice  AdminDunningEpisodeStage = "last_notice"
+	AdminDunningEpisodeStageNotified    AdminDunningEpisodeStage = "notified"
+	AdminDunningEpisodeStagePending     AdminDunningEpisodeStage = "pending"
+	AdminDunningEpisodeStageReminded    AdminDunningEpisodeStage = "reminded"
+	AdminDunningEpisodeStageSuspended   AdminDunningEpisodeStage = "suspended"
+)
+
+// Valid indicates whether the value is a known member of the AdminDunningEpisodeStage enum.
+func (e AdminDunningEpisodeStage) Valid() bool {
+	switch e {
+	case AdminDunningEpisodeStageDeleted:
+		return true
+	case AdminDunningEpisodeStageFinalNotice:
+		return true
+	case AdminDunningEpisodeStageLastNotice:
+		return true
+	case AdminDunningEpisodeStageNotified:
+		return true
+	case AdminDunningEpisodeStagePending:
+		return true
+	case AdminDunningEpisodeStageReminded:
+		return true
+	case AdminDunningEpisodeStageSuspended:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AutoscalingRollupLineResourceType.
 const (
-	AutoscalingRollupLineResourceTypeDisk   AutoscalingRollupLineResourceType = "disk"
-	AutoscalingRollupLineResourceTypeMemory AutoscalingRollupLineResourceType = "memory"
-	AutoscalingRollupLineResourceTypeVcpu   AutoscalingRollupLineResourceType = "vcpu"
+	AutoscalingRollupLineResourceTypeDisk         AutoscalingRollupLineResourceType = "disk"
+	AutoscalingRollupLineResourceTypeMemory       AutoscalingRollupLineResourceType = "memory"
+	AutoscalingRollupLineResourceTypeRegistry     AutoscalingRollupLineResourceType = "registry"
+	AutoscalingRollupLineResourceTypeStorageBlock AutoscalingRollupLineResourceType = "storage_block"
+	AutoscalingRollupLineResourceTypeStorageRwx   AutoscalingRollupLineResourceType = "storage_rwx"
+	AutoscalingRollupLineResourceTypeVcpu         AutoscalingRollupLineResourceType = "vcpu"
 )
 
 // Valid indicates whether the value is a known member of the AutoscalingRollupLineResourceType enum.
@@ -33,6 +192,12 @@ func (e AutoscalingRollupLineResourceType) Valid() bool {
 	case AutoscalingRollupLineResourceTypeDisk:
 		return true
 	case AutoscalingRollupLineResourceTypeMemory:
+		return true
+	case AutoscalingRollupLineResourceTypeRegistry:
+		return true
+	case AutoscalingRollupLineResourceTypeStorageBlock:
+		return true
+	case AutoscalingRollupLineResourceTypeStorageRwx:
 		return true
 	case AutoscalingRollupLineResourceTypeVcpu:
 		return true
@@ -65,6 +230,27 @@ func (e ClusterStatus) Valid() bool {
 	case ClusterStatusRunning:
 		return true
 	case ClusterStatusUpgrading:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAPITokenRequestRole.
+const (
+	CreateAPITokenRequestRoleAdmin  CreateAPITokenRequestRole = "admin"
+	CreateAPITokenRequestRoleMember CreateAPITokenRequestRole = "member"
+	CreateAPITokenRequestRoleViewer CreateAPITokenRequestRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the CreateAPITokenRequestRole enum.
+func (e CreateAPITokenRequestRole) Valid() bool {
+	switch e {
+	case CreateAPITokenRequestRoleAdmin:
+		return true
+	case CreateAPITokenRequestRoleMember:
+		return true
+	case CreateAPITokenRequestRoleViewer:
 		return true
 	default:
 		return false
@@ -161,6 +347,36 @@ const (
 func (e DailySpendResponseSeries) Valid() bool {
 	switch e {
 	case Autoscaling:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DunningStatusStage.
+const (
+	DunningStatusStageDeleted     DunningStatusStage = "deleted"
+	DunningStatusStageFinalNotice DunningStatusStage = "final_notice"
+	DunningStatusStageLastNotice  DunningStatusStage = "last_notice"
+	DunningStatusStageNotified    DunningStatusStage = "notified"
+	DunningStatusStageReminded    DunningStatusStage = "reminded"
+	DunningStatusStageSuspended   DunningStatusStage = "suspended"
+)
+
+// Valid indicates whether the value is a known member of the DunningStatusStage enum.
+func (e DunningStatusStage) Valid() bool {
+	switch e {
+	case DunningStatusStageDeleted:
+		return true
+	case DunningStatusStageFinalNotice:
+		return true
+	case DunningStatusStageLastNotice:
+		return true
+	case DunningStatusStageNotified:
+		return true
+	case DunningStatusStageReminded:
+		return true
+	case DunningStatusStageSuspended:
 		return true
 	default:
 		return false
@@ -275,6 +491,99 @@ func (e NodeTaintEffect) Valid() bool {
 	case NoSchedule:
 		return true
 	case PreferNoSchedule:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrgDiscountKind.
+const (
+	Percent OrgDiscountKind = "percent"
+)
+
+// Valid indicates whether the value is a known member of the OrgDiscountKind enum.
+func (e OrgDiscountKind) Valid() bool {
+	switch e {
+	case Percent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrgDiscountScope.
+const (
+	All      OrgDiscountScope = "all"
+	Selected OrgDiscountScope = "selected"
+)
+
+// Valid indicates whether the value is a known member of the OrgDiscountScope enum.
+func (e OrgDiscountScope) Valid() bool {
+	switch e {
+	case All:
+		return true
+	case Selected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrgDiscountSource.
+const (
+	AdminGrant OrgDiscountSource = "admin_grant"
+	Code       OrgDiscountSource = "code"
+)
+
+// Valid indicates whether the value is a known member of the OrgDiscountSource enum.
+func (e OrgDiscountSource) Valid() bool {
+	switch e {
+	case AdminGrant:
+		return true
+	case Code:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrganizationPaymentMode.
+const (
+	OrganizationPaymentModeAutocharge OrganizationPaymentMode = "autocharge"
+	OrganizationPaymentModeManual     OrganizationPaymentMode = "manual"
+)
+
+// Valid indicates whether the value is a known member of the OrganizationPaymentMode enum.
+func (e OrganizationPaymentMode) Valid() bool {
+	switch e {
+	case OrganizationPaymentModeAutocharge:
+		return true
+	case OrganizationPaymentModeManual:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PayInvoiceResponseStatus.
+const (
+	Canceled       PayInvoiceResponseStatus = "canceled"
+	Paid           PayInvoiceResponseStatus = "paid"
+	Processing     PayInvoiceResponseStatus = "processing"
+	RequiresAction PayInvoiceResponseStatus = "requires_action"
+)
+
+// Valid indicates whether the value is a known member of the PayInvoiceResponseStatus enum.
+func (e PayInvoiceResponseStatus) Valid() bool {
+	switch e {
+	case Canceled:
+		return true
+	case Paid:
+		return true
+	case Processing:
+		return true
+	case RequiresAction:
 		return true
 	default:
 		return false
@@ -464,6 +773,24 @@ func (e UpdateMemberRequestRole) Valid() bool {
 	case UpdateMemberRequestRoleOwner:
 		return true
 	case UpdateMemberRequestRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateOrganizationRequestPaymentMode.
+const (
+	UpdateOrganizationRequestPaymentModeAutocharge UpdateOrganizationRequestPaymentMode = "autocharge"
+	UpdateOrganizationRequestPaymentModeManual     UpdateOrganizationRequestPaymentMode = "manual"
+)
+
+// Valid indicates whether the value is a known member of the UpdateOrganizationRequestPaymentMode enum.
+func (e UpdateOrganizationRequestPaymentMode) Valid() bool {
+	switch e {
+	case UpdateOrganizationRequestPaymentModeAutocharge:
+		return true
+	case UpdateOrganizationRequestPaymentModeManual:
 		return true
 	default:
 		return false
@@ -743,6 +1070,42 @@ func (e AdminListTicketsParamsCategory) Valid() bool {
 	}
 }
 
+// Defines values for ListClusterVolumes200JSONResponseBodyStorageClassesBlock.
+const (
+	ListClusterVolumes200JSONResponseBodyStorageClassesBlockAetherBlock  ListClusterVolumes200JSONResponseBodyStorageClassesBlock = "aether-block"
+	ListClusterVolumes200JSONResponseBodyStorageClassesBlockNorkeelBlock ListClusterVolumes200JSONResponseBodyStorageClassesBlock = "norkeel-block"
+)
+
+// Valid indicates whether the value is a known member of the ListClusterVolumes200JSONResponseBodyStorageClassesBlock enum.
+func (e ListClusterVolumes200JSONResponseBodyStorageClassesBlock) Valid() bool {
+	switch e {
+	case ListClusterVolumes200JSONResponseBodyStorageClassesBlockAetherBlock:
+		return true
+	case ListClusterVolumes200JSONResponseBodyStorageClassesBlockNorkeelBlock:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListClusterVolumes200JSONResponseBodyStorageClassesShared.
+const (
+	ListClusterVolumes200JSONResponseBodyStorageClassesSharedAetherShared  ListClusterVolumes200JSONResponseBodyStorageClassesShared = "aether-shared"
+	ListClusterVolumes200JSONResponseBodyStorageClassesSharedNorkeelShared ListClusterVolumes200JSONResponseBodyStorageClassesShared = "norkeel-shared"
+)
+
+// Valid indicates whether the value is a known member of the ListClusterVolumes200JSONResponseBodyStorageClassesShared enum.
+func (e ListClusterVolumes200JSONResponseBodyStorageClassesShared) Valid() bool {
+	switch e {
+	case ListClusterVolumes200JSONResponseBodyStorageClassesSharedAetherShared:
+		return true
+	case ListClusterVolumes200JSONResponseBodyStorageClassesSharedNorkeelShared:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListClusterVolumes200JSONResponseBodyVolumesBilledOn.
 const (
 	Provisioned ListClusterVolumes200JSONResponseBodyVolumesBilledOn = "provisioned"
@@ -763,16 +1126,25 @@ func (e ListClusterVolumes200JSONResponseBodyVolumesBilledOn) Valid() bool {
 
 // Defines values for ListClusterVolumes200JSONResponseBodyVolumesStorageClass.
 const (
-	AetherBlock  ListClusterVolumes200JSONResponseBodyVolumesStorageClass = "aether-block"
-	AetherShared ListClusterVolumes200JSONResponseBodyVolumesStorageClass = "aether-shared"
+	ListClusterVolumes200JSONResponseBodyVolumesStorageClassAetherBlock   ListClusterVolumes200JSONResponseBodyVolumesStorageClass = "aether-block"
+	ListClusterVolumes200JSONResponseBodyVolumesStorageClassAetherShared  ListClusterVolumes200JSONResponseBodyVolumesStorageClass = "aether-shared"
+	ListClusterVolumes200JSONResponseBodyVolumesStorageClassEmpty         ListClusterVolumes200JSONResponseBodyVolumesStorageClass = ""
+	ListClusterVolumes200JSONResponseBodyVolumesStorageClassNorkeelBlock  ListClusterVolumes200JSONResponseBodyVolumesStorageClass = "norkeel-block"
+	ListClusterVolumes200JSONResponseBodyVolumesStorageClassNorkeelShared ListClusterVolumes200JSONResponseBodyVolumesStorageClass = "norkeel-shared"
 )
 
 // Valid indicates whether the value is a known member of the ListClusterVolumes200JSONResponseBodyVolumesStorageClass enum.
 func (e ListClusterVolumes200JSONResponseBodyVolumesStorageClass) Valid() bool {
 	switch e {
-	case AetherBlock:
+	case ListClusterVolumes200JSONResponseBodyVolumesStorageClassAetherBlock:
 		return true
-	case AetherShared:
+	case ListClusterVolumes200JSONResponseBodyVolumesStorageClassAetherShared:
+		return true
+	case ListClusterVolumes200JSONResponseBodyVolumesStorageClassEmpty:
+		return true
+	case ListClusterVolumes200JSONResponseBodyVolumesStorageClassNorkeelBlock:
+		return true
+	case ListClusterVolumes200JSONResponseBodyVolumesStorageClassNorkeelShared:
 		return true
 	default:
 		return false
@@ -820,17 +1192,27 @@ type APIServerRateLimit struct {
 
 // APIToken defines model for APIToken.
 type APIToken struct {
-	CreatedAt  time.Time          `json:"created_at"`
-	ExpiresAt  *time.Time         `json:"expires_at,omitempty"`
-	Id         openapi_types.UUID `json:"id"`
-	LastUsedAt *time.Time         `json:"last_used_at,omitempty"`
-	Name       string             `json:"name"`
-	OrgId      openapi_types.UUID `json:"org_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedByEmail kept after the member is removed
+	CreatedByEmail    *string             `json:"created_by_email"`
+	CreatedByMemberId *openapi_types.UUID `json:"created_by_member_id"`
+	ExpiresAt         *time.Time          `json:"expires_at,omitempty"`
+	Id                openapi_types.UUID  `json:"id"`
+	LastUsedAt        *time.Time          `json:"last_used_at,omitempty"`
+	Name              string              `json:"name"`
+	OrgId             openapi_types.UUID  `json:"org_id"`
 
 	// Prefix The non-secret token prefix, for display/identification.
-	Prefix string   `json:"prefix"`
-	Scopes []string `json:"scopes"`
+	Prefix string `json:"prefix"`
+
+	// Role `machine` = minted by the platform (CCM, proxy kubeconfig); never requestable
+	Role   APITokenRole `json:"role"`
+	Scopes []string     `json:"scopes"`
 }
+
+// APITokenRole `machine` = minted by the platform (CCM, proxy kubeconfig); never requestable
+type APITokenRole string
 
 // APITokenList defines model for APITokenList.
 type APITokenList struct {
@@ -840,19 +1222,103 @@ type APITokenList struct {
 
 // APITokenWithSecret defines model for APITokenWithSecret.
 type APITokenWithSecret struct {
-	CreatedAt  time.Time          `json:"created_at"`
-	ExpiresAt  *time.Time         `json:"expires_at,omitempty"`
-	Id         openapi_types.UUID `json:"id"`
-	LastUsedAt *time.Time         `json:"last_used_at,omitempty"`
-	Name       string             `json:"name"`
-	OrgId      openapi_types.UUID `json:"org_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedByEmail kept after the member is removed
+	CreatedByEmail    *string             `json:"created_by_email"`
+	CreatedByMemberId *openapi_types.UUID `json:"created_by_member_id"`
+	ExpiresAt         *time.Time          `json:"expires_at,omitempty"`
+	Id                openapi_types.UUID  `json:"id"`
+	LastUsedAt        *time.Time          `json:"last_used_at,omitempty"`
+	Name              string              `json:"name"`
+	OrgId             openapi_types.UUID  `json:"org_id"`
 
 	// Prefix The non-secret token prefix, for display/identification.
-	Prefix string   `json:"prefix"`
-	Scopes []string `json:"scopes"`
+	Prefix string `json:"prefix"`
 
-	// Token The raw API token (`aether_<hex>`). Shown only once, at creation.
+	// Role `machine` = minted by the platform (CCM, proxy kubeconfig); never requestable
+	Role   APITokenWithSecretRole `json:"role"`
+	Scopes []string               `json:"scopes"`
+
+	// Token The raw API token (`norkeel_<hex>`). Shown only once, at creation.
 	Token string `json:"token"`
+}
+
+// APITokenWithSecretRole `machine` = minted by the platform (CCM, proxy kubeconfig); never requestable
+type APITokenWithSecretRole string
+
+// AdminCreateTicketRequest defines model for AdminCreateTicketRequest.
+type AdminCreateTicketRequest struct {
+	// Body The initial message body (stored as the first provider message).
+	Body string `json:"body"`
+
+	// Category Defaults to `general` when omitted.
+	Category *AdminCreateTicketRequestCategory `json:"category,omitempty"`
+
+	// Severity Defaults to `low` when omitted.
+	Severity *AdminCreateTicketRequestSeverity `json:"severity,omitempty"`
+
+	// Status Where the ticket starts. `waiting` (the default): staff has written and the customer has not. `resolved`: a notice that needs no answer. A reply from the customer reopens either.
+	Status *AdminCreateTicketRequestStatus `json:"status,omitempty"`
+
+	// Subject One line. It is repeated in the notification email.
+	Subject string `json:"subject"`
+}
+
+// AdminCreateTicketRequestCategory Defaults to `general` when omitted.
+type AdminCreateTicketRequestCategory string
+
+// AdminCreateTicketRequestSeverity Defaults to `low` when omitted.
+type AdminCreateTicketRequestSeverity string
+
+// AdminCreateTicketRequestStatus Where the ticket starts. `waiting` (the default): staff has written and the customer has not. `resolved`: a notice that needs no answer. A reply from the customer reopens either.
+type AdminCreateTicketRequestStatus string
+
+// AdminDunningEpisode defines model for AdminDunningEpisode.
+type AdminDunningEpisode struct {
+	AmountCents       int64      `json:"amount_cents"`
+	CancelRequestedAt *time.Time `json:"cancel_requested_at"`
+
+	// CancelRequestedBy The operator who asked for the episode to be called off.
+	CancelRequestedBy *string    `json:"cancel_requested_by"`
+	CreatedAt         time.Time  `json:"created_at"`
+	DeleteAt          *time.Time `json:"delete_at"`
+
+	// DeletedAt Set once the deletion of the organization's clusters began. It is complete, and the customer was told, when `stage` is `deleted`.
+	DeletedAt     *time.Time         `json:"deleted_at"`
+	DueAt         time.Time          `json:"due_at"`
+	Id            openapi_types.UUID `json:"id"`
+	InvoiceId     openapi_types.UUID `json:"invoice_id"`
+	InvoiceNumber string             `json:"invoice_number"`
+	InvoiceStatus string             `json:"invoice_status"`
+
+	// LastError Why the last attempt at the due step did not complete, as a fixed code (for example `mail_not_accepted`, `suspend_failed`, `restore_failed`, `collection_disabled`).
+	LastError *string `json:"last_error"`
+
+	// NextTransitionAt When the next step is due; `null` when none is.
+	NextTransitionAt *time.Time `json:"next_transition_at"`
+
+	// PausedAt Set while the episode's clock is stopped: by the operator's pause, or because no invoice can be paid in the portal.
+	PausedAt    *time.Time               `json:"paused_at"`
+	Stage       AdminDunningEpisodeStage `json:"stage"`
+	StartedAt   *time.Time               `json:"started_at"`
+	SuspendAt   *time.Time               `json:"suspend_at"`
+	SuspendedAt *time.Time               `json:"suspended_at"`
+}
+
+// AdminDunningEpisodeStage defines model for AdminDunningEpisode.Stage.
+type AdminDunningEpisodeStage string
+
+// AdminDunningStatus defines model for AdminDunningStatus.
+type AdminDunningStatus struct {
+	Episode *AdminDunningEpisode `json:"episode"`
+	OrgId   openapi_types.UUID   `json:"org_id"`
+
+	// PausedAt The operator's pause, when set.
+	PausedAt *time.Time `json:"paused_at"`
+
+	// SuspendedUnpaidAt Set while the organization's worker node pools are scaled to zero for an unpaid invoice.
+	SuspendedUnpaidAt *time.Time `json:"suspended_unpaid_at"`
 }
 
 // AuditEvent defines model for AuditEvent.
@@ -878,21 +1344,45 @@ type AuditEventList struct {
 	NextCursor *string      `json:"next_cursor,omitempty"`
 }
 
-// AutoscalingRollupLine defines model for AutoscalingRollupLine.
+// AutoscalingRollupLine One priced usage line of the cost breakdown: **one line per node pool, resource type and node size, at list price**. A pool whose nodes changed size during the month yields one line per size for the resource that changed, so every line states a single size and the hours run at it. Storage usage (`registry`, `storage_block`, `storage_rwx`) rides the same list with no node dimension.
 type AutoscalingRollupLine struct {
-	// AmountEur Server-computed line cost (quantity × unit_price_eur).
-	AmountEur    float64                           `json:"amount_eur"`
-	NodePoolId   *openapi_types.UUID               `json:"node_pool_id,omitempty"`
-	PoolName     string                            `json:"pool_name"`
-	Quantity     float64                           `json:"quantity"`
+	// AmountEur Server-computed line cost (quantity × unit_price_eur); the net, `gross_amount_eur` − `discount_eur`.
+	AmountEur float64 `json:"amount_eur"`
+
+	// ChargeKind The key a discount's scope is matched against. For a usage line it is the line's `resource_type`.
+	ChargeKind string `json:"charge_kind"`
+
+	// DiscountEur The discount on the line. 0 in the cost breakdown today: an organization's discount is priced in when the invoice is issued (see `InvoiceLineItem.discount_cents`), not in this month-to-date view.
+	DiscountEur float64 `json:"discount_eur"`
+
+	// GrossAmountEur The line at list price, before any discount.
+	GrossAmountEur float64 `json:"gross_amount_eur"`
+
+	// NodeHours How many node-hours ran at `node_size`. Always present; `0` — not omitted — on a line with no node dimension (storage). Contrast `InvoiceLineItem.node_hours`, which is omitted there.
+	NodeHours  int64               `json:"node_hours"`
+	NodePoolId *openapi_types.UUID `json:"node_pool_id,omitempty"`
+
+	// NodeSize The per-node quantity of the resource (4 for a 4-vCPU node, 50 for a 50 GB node disk). Always present; `0` — not omitted — on a line with no node dimension (storage). Contrast `InvoiceLineItem.node_size`, which is omitted there.
+	NodeSize float64 `json:"node_size"`
+
+	// PoolName The node pool's name; on a storage line, the display name of what is stored (the registry, or a cluster's volumes).
+	PoolName string `json:"pool_name"`
+
+	// Quantity Billed resource-hours: size × hours, i.e. `node_size` × `node_hours` on a node line (its meaning is unchanged by the two fields above); GiB-hours on a storage line.
+	Quantity float64 `json:"quantity"`
+
+	// ResourceType What the line meters. `vcpu`, `memory` and `disk` are node resources (these carry `node_size` and `node_hours`); `registry`, `storage_block` and `storage_rwx` are storage usage with no node dimension.
 	ResourceType AutoscalingRollupLineResourceType `json:"resource_type"`
 	Unit         string                            `json:"unit"`
 
 	// UnitPriceEur Server-computed per-resource-hour rate from the rate card.
 	UnitPriceEur float64 `json:"unit_price_eur"`
+
+	// UnitPriceMonthEur The rate card's price per unit per MONTH — the published list price (`unit_price_eur` is this divided by 730 hours). Carried separately because it cannot be recovered from the hourly rate once that has been rounded.
+	UnitPriceMonthEur float64 `json:"unit_price_month_eur"`
 }
 
-// AutoscalingRollupLineResourceType defines model for AutoscalingRollupLine.ResourceType.
+// AutoscalingRollupLineResourceType What the line meters. `vcpu`, `memory` and `disk` are node resources (these carry `node_size` and `node_hours`); `registry`, `storage_block` and `storage_rwx` are storage usage with no node dimension.
 type AutoscalingRollupLineResourceType string
 
 // Budget defines model for Budget.
@@ -948,11 +1438,12 @@ type CleanupPolicyList struct {
 
 // Cluster defines model for Cluster.
 type Cluster struct {
+	// CapiClusterName Read-only. The Cluster API object name for this cluster, which is also the name of its TenantCluster and the kubeconfig context name. For clusters created after the random suffix was introduced it is `<organization slug>-<name>-<6 lowercase alphanumerics>`; older clusters keep `<organization slug>-<name>`. It is stored once at create time and never recomputed, so it does not change if the organization slug later differs.
 	CapiClusterName *string   `json:"capi_cluster_name,omitempty"`
 	CephPool        *string   `json:"ceph_pool,omitempty"`
 	CreatedAt       time.Time `json:"created_at"`
 
-	// Endpoint The apiserver URL aether-operator reports for the cluster: the private control-plane proxy address, or the public hostname when `public_endpoint` is true (which it is on every supported cluster — a cluster without the mandatory public endpoint is an implementation gap, tracked internally as I-14, see `public_endpoint`). Observed, not derived — `null` (and omitted from the response) until the cluster has been provisioned far enough for the operator to report one.
+	// Endpoint The apiserver URL the cluster operator reports for the cluster: the private control-plane proxy address, or the public hostname when `public_endpoint` is true. Observed, not derived — `null` (and omitted from the response) until the cluster has been provisioned far enough for the operator to report one.
 	Endpoint      *string            `json:"endpoint,omitempty"`
 	HarborProject *string            `json:"harbor_project,omitempty"`
 	Id            openapi_types.UUID `json:"id"`
@@ -961,14 +1452,14 @@ type Cluster struct {
 	LbSubnet      *string            `json:"lb_subnet,omitempty"`
 	Name          string             `json:"name"`
 
-	// ObservedKubernetesVersion The version aether-operator reports once a rollout settles.
+	// ObservedKubernetesVersion The version the cluster operator reports once a rollout settles.
 	ObservedKubernetesVersion *string            `json:"observed_kubernetes_version,omitempty"`
 	OrgId                     openapi_types.UUID `json:"org_id"`
 
 	// PlanSlug The package this cluster is billed from, as chosen at create time: one of the package slugs in the catalogue (currently `dev`, `starter`, `growth`, `scale`; a retired slug can still appear on an existing cluster). `null` (and omitted from the response) means the cluster is billed per resource ("custom"). Immutable — no endpoint changes it.
 	PlanSlug *string `json:"plan_slug,omitempty"`
 
-	// PublicEndpoint Whether this cluster's apiserver is exposed on a public IPv4 and DNS name in addition to the private control-plane proxy path. Every cluster is required to have one: the public API endpoint is mandatory, billed at the published monthly rate for `public_ip` (€4 at the time of writing; the current rate is shown in the portal and, once published, on the pricing page) as a flat month with no proration, locked the first time the billing sampler observes the address — one line per cluster per month, see `SubscriptionLine.kind` `public_ip`. Set at create time and immutable afterwards; sending a different value to updateCluster is rejected with 422 public_endpoint/immutable. A cluster reading false is an implementation gap (tracked internally as I-14), not a supported configuration: the API still accepts `public_endpoint: false` at create time, and the resulting cluster has no public address, no endpoint charge and no supported access path. Its apiserver answers only on the cluster's private network — its own workers and the platform — and in production there is no supported way to reach it from a laptop or a CI pipeline; the kubectl proxy through the platform API (`proxy-kubeconfig`, not exposed in this reference) is a preview that is switched off in production and, where enabled, reaches private and public clusters alike. Private-network connectivity, which would make the public endpoint optional, is a future capability.
+	// PublicEndpoint Whether this cluster's apiserver is exposed on a public IPv4 and DNS name in addition to the private control-plane proxy path. The public API endpoint is billed at the published monthly rate for `public_ip` (€4 at the time of writing; the current rate is shown in the Bridge and, once published, on the pricing page) for the hours the cluster holds the address in the month, at the price locked the first time the billing sampler observes it — one line per cluster per month, see `SubscriptionLine.kind` `public_ip`. Set at create time and immutable afterwards; sending a different value to updateCluster is rejected with 422 public_endpoint/immutable. A cluster reading false is a private cluster: no public address and no endpoint charge, and its apiserver answers only on the cluster's private network. Reach it with kubectl through the Norkeel API (`getProxyKubeconfig`), which reaches private and public clusters alike. Where that is not enabled (`getProxyKubeconfig` answers 503), a private cluster has no supported access path from outside the platform.
 	PublicEndpoint *bool         `json:"public_endpoint,omitempty"`
 	Region         string        `json:"region"`
 	Status         ClusterStatus `json:"status"`
@@ -1000,7 +1491,7 @@ type ClusterStatus string
 
 // CostBreakdown defines model for CostBreakdown.
 type CostBreakdown struct {
-	// Autoscaling Server-priced autoscaling usage aggregated per node pool and resource type.
+	// Autoscaling Server-priced usage at list price: one line per node pool, resource type and node size, followed by the storage lines.
 	Autoscaling []AutoscalingRollupLine `json:"autoscaling"`
 	OrgId       openapi_types.UUID      `json:"org_id"`
 	PeriodEnd   time.Time               `json:"period_end"`
@@ -1016,10 +1507,16 @@ type CostBreakdown struct {
 // CreateAPITokenRequest defines model for CreateAPITokenRequest.
 type CreateAPITokenRequest struct {
 	// ExpiresAt Optional expiry timestamp (RFC 3339).
-	ExpiresAt *string   `json:"expires_at,omitempty"`
-	Name      string    `json:"name"`
-	Scopes    *[]string `json:"scopes,omitempty"`
+	ExpiresAt *string                    `json:"expires_at,omitempty"`
+	Name      string                     `json:"name"`
+	Role      *CreateAPITokenRequestRole `json:"role,omitempty"`
+
+	// Scopes `k8s:proxy` and every `ccm:*` scope are reserved for tokens the platform mints and are refused with `422`: one entry per offending scope in `error.details`, with `field` `scopes` and `code` `reserved`.
+	Scopes *[]string `json:"scopes,omitempty"`
 }
+
+// CreateAPITokenRequestRole defines model for CreateAPITokenRequest.Role.
+type CreateAPITokenRequestRole string
 
 // CreateCleanupPolicyRequest defines model for CreateCleanupPolicyRequest.
 type CreateCleanupPolicyRequest struct {
@@ -1035,22 +1532,27 @@ type CreateCleanupPolicyRequest struct {
 type CreateClusterRequest struct {
 	// K8sVersion A supported Kubernetes version as MAJOR.MINOR (e.g. "1.33") or full MAJOR.MINOR.PATCH. Bare minors resolve to the latest available patch; a full version is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`.
 	K8sVersion string `json:"k8s_version"`
-	Name       string `json:"name"`
+
+	// Name The cluster name: lowercase letters, digits and `-`, starting and ending with a letter or digit, at most 40 characters, unique within the organization. The length of the organization slug plus the length of the name may not exceed 22 characters, so that the Kubernetes object names composed from them fit; otherwise 422 `validation_error` naming `name`.
+	Name string `json:"name"`
 
 	// Plan The package to bill this cluster from. The catalogue currently offers `dev`, `starter`, `growth` and `scale`, but the server validates the slug against its own catalogue rather than a fixed list, so treat those four as the values available today and not as the permitted set. Optional: omitted — or sent as an empty string, which is accepted and means the same thing — bills the cluster per resource ("custom"), with no package fee and no allowance. A slug that is unknown or retired is rejected at create time with 422 `validation_error` carrying `plan`/`unavailable` in `details`. Chosen at create time and immutable afterwards: no update field changes it, so moving between packages, or between a package and custom, means recreating the cluster.
 	//
 	// Examples: starter
 	Plan *string `json:"plan,omitempty"`
 
-	// PublicEndpoint The public apiserver endpoint: the cluster's control-plane proxy also binds one IPv4 from the region's public pool and the apiserver is published at <cluster>.<org>.<region>.aetherplatform.cloud. Send true — the public API endpoint is mandatory on every cluster, billed at the published monthly rate for `public_ip` (€4 at the time of writing; the current rate is shown in the portal and, once published, on the pricing page) as a flat month with no proration, locked the first time the billing sampler observes the address — one charge per cluster per month, on top of the cluster's other resources, and no package fee includes it. The schema default stays false, but omitting the field or sending false is an implementation gap (tracked internally as I-14), not a supported alternative: the API still accepts it and creates a cluster with no public address, no endpoint charge and no supported access path. Such a cluster's apiserver answers only on its private network — its own workers and the platform — and in production there is no supported way to reach it from a laptop or a CI pipeline; the kubectl proxy through the platform API (`proxy-kubeconfig`, not exposed in this reference) is a preview that is switched off in production and, where enabled, reaches private and public clusters alike. Private-network connectivity, which would make the public endpoint optional, is a future capability. Immutable after create; a 409 public_ip_pool_exhausted means the region has no free address.
+	// PublicEndpoint The public apiserver endpoint: the cluster's control-plane proxy also binds one IPv4 from the region's public pool and the apiserver is published at <cluster>.<org>.<region>.norkeel.cloud. It is billed at the published monthly rate for `public_ip` (€4 at the time of writing; the current rate is shown in the Bridge and, once published, on the pricing page) for the hours the cluster holds the address in the month, at the price locked the first time the billing sampler observes it — one charge per cluster per month, on top of the cluster's other resources, and no package fee includes it. Omitting the field or sending false creates a private cluster: no public address, no endpoint charge, and an apiserver that answers only on the cluster's private network. Reach it with kubectl through the Norkeel API (`getProxyKubeconfig`). Where that is not enabled (`getProxyKubeconfig` answers 503), send true: a private cluster there has no supported access path from outside the platform. Immutable after create; a 409 public_ip_pool_exhausted means the region has no free address.
 	PublicEndpoint *bool  `json:"public_endpoint,omitempty"`
 	Region         string `json:"region"`
 }
 
 // CreateMemberRequest defines model for CreateMemberRequest.
 type CreateMemberRequest struct {
-	Email string                  `json:"email"`
-	Role  CreateMemberRequestRole `json:"role"`
+	Email string `json:"email"`
+
+	// InviteProofSha256 Optional. The lower-case hex SHA-256 of an invite proof that only the invitee's portal session can produce. When set, the invitee binds this member to their own login at first sign-in (`POST /api/v1/member-invites/accept`). Not allowed with role `owner`. Never returned.
+	InviteProofSha256 *string                 `json:"invite_proof_sha256,omitempty"`
+	Role              CreateMemberRequestRole `json:"role"`
 }
 
 // CreateMemberRequestRole defines model for CreateMemberRequest.Role.
@@ -1080,10 +1582,10 @@ type CreateNodePoolRequest struct {
 	MinVcpus *int   `json:"min_vcpus,omitempty"`
 	Name     string `json:"name"`
 
-	// NodeLabels Labels applied to the pool's nodes at bootstrap. Reserved key prefixes (`aether.cloud/`, `kubernetes.io/`, `k8s.io/`, `node-role.kubernetes.io/`, `node.kubernetes.io/`) are rejected.
+	// NodeLabels Labels applied to the pool's nodes at bootstrap. At most 32. Keys and values follow the Kubernetes label rules: a key is a name of at most 63 characters with an optional DNS-subdomain prefix and `/`, a value is at most 63 characters or empty. The keys and values of a pool's labels and taints together may take at most 4096 bytes, and those of all pools of a cluster at most 262144 bytes. The request body may be at most 64 KiB (413 above it). Reserved key prefixes (`norkeel.cloud/`, `aether.cloud/`, `kubernetes.io/`, `k8s.io/` and every subdomain of the last two, such as `node-role.kubernetes.io/`) are rejected.
 	NodeLabels *map[string]string `json:"node_labels,omitempty"`
 
-	// NodeTaints Taints applied to the pool's nodes at bootstrap (create-only; immutable thereafter). Reserved key prefixes (`aether.cloud/`, `kubernetes.io/`, `k8s.io/`, `node-role.kubernetes.io/`, `node.kubernetes.io/`) are rejected, and a cluster must retain at least one pool with no `NoSchedule`/`NoExecute` taint.
+	// NodeTaints Taints applied to the pool's nodes at bootstrap (create-only; immutable thereafter). At most 32; keys and values follow the same rules as `node_labels` and count toward the same 4096 bytes. The reserved key prefixes of `node_labels` are rejected here too, and a cluster must retain at least one pool with no `NoSchedule`/`NoExecute` taint.
 	NodeTaints *[]NodeTaint `json:"node_taints,omitempty"`
 
 	// ScaleDownDelaySeconds How long a node in this pool must stay underutilised before the autoscaler removes it. Omit it (or send null) to use the platform default of 600s — the pool then tracks that default rather than being pinned to today's value. This acts on the scale-down DECISION, while drain_timeout_seconds bounds the removal once it is decided. Accepted on any pool, but only autoscaling pools have an autoscaler node group, so on a fixed pool it is inert.
@@ -1096,6 +1598,7 @@ type CreateNodePoolRequest struct {
 
 // CreateOrganizationRequest defines model for CreateOrganizationRequest.
 type CreateOrganizationRequest struct {
+	// BillingEmail Where invoices and payment notices are sent. One plain email address (ASCII, no display name, no list, at a host name), such as `billing@example.com`. On creation anything else is not stored, and the organization is created without a billing address: mail then goes to its owner.
 	BillingEmail *string `json:"billing_email,omitempty"`
 	Name         string  `json:"name"`
 	Slug         string  `json:"slug"`
@@ -1157,6 +1660,12 @@ type CreateWebhookRequest struct {
 	Url string `json:"url"`
 }
 
+// CurrentDiscount defines model for CurrentDiscount.
+type CurrentDiscount struct {
+	// Current The discount the organization holds right now, or `null` when it holds none.
+	Current *OrgDiscount `json:"current"`
+}
+
 // DailySpendPoint defines model for DailySpendPoint.
 type DailySpendPoint struct {
 	AmountEur float64 `json:"amount_eur"`
@@ -1191,6 +1700,48 @@ type DryRunResult struct {
 	TotalTags    int          `json:"total_tags"`
 }
 
+// DunningCancelRequest defines model for DunningCancelRequest.
+type DunningCancelRequest struct {
+	CancelRequestedAt time.Time          `json:"cancel_requested_at"`
+	CancelRequestedBy string             `json:"cancel_requested_by"`
+	EpisodeId         openapi_types.UUID `json:"episode_id"`
+}
+
+// DunningStatus The unpaid-invoice sequence running for an organization.
+type DunningStatus struct {
+	// AmountCents The invoice total, in cents.
+	AmountCents int64 `json:"amount_cents"`
+
+	// DeleteAt The day the clusters are deleted.
+	DeleteAt time.Time `json:"delete_at"`
+
+	// DeletedAt Set once the deletion of the clusters began: they are deleted one after another, and a cluster already deleted does not come back. The organization can create none until the invoice is paid.
+	DeletedAt *time.Time `json:"deleted_at"`
+
+	// DueAt When the invoice fell due.
+	DueAt         time.Time          `json:"due_at"`
+	InvoiceId     openapi_types.UUID `json:"invoice_id"`
+	InvoiceNumber string             `json:"invoice_number"`
+
+	// PausedAt Set while the sequence is on hold: the provider paused it, or invoices cannot be paid in the portal. The dates do not hold until the hold ends, and move later by its length.
+	PausedAt *time.Time `json:"paused_at"`
+
+	// Stage The last step that was taken.
+	Stage DunningStatusStage `json:"stage"`
+
+	// StartedAt When the overdue notice was sent.
+	StartedAt time.Time `json:"started_at"`
+
+	// SuspendAt The day the worker node pools are scaled to zero.
+	SuspendAt time.Time `json:"suspend_at"`
+
+	// SuspendedAt Set once the worker node pools were scaled to zero.
+	SuspendedAt *time.Time `json:"suspended_at"`
+}
+
+// DunningStatusStage The last step that was taken.
+type DunningStatusStage string
+
 // EnableRegistryResult defines model for EnableRegistryResult.
 type EnableRegistryResult struct {
 	Credentials RegistryCredentials `json:"credentials"`
@@ -1201,58 +1752,225 @@ type EnableRegistryResult struct {
 type ErrorResponse struct {
 	Error struct {
 		// Code A stable, machine-readable error code.
-		Code    string             `json:"code"`
-		Details *[]ValidationError `json:"details,omitempty"`
-		Message string             `json:"message"`
+		Code string `json:"code"`
+
+		// DeclineCode The payment provider's decline code. Present only on `402 payment_declined`; it is its own field and is never folded into `message`.
+		DeclineCode *string            `json:"decline_code,omitempty"`
+		Details     *[]ValidationError `json:"details,omitempty"`
+
+		// InvoiceId Present on exactly these errors of the invoice pay and pay/confirm endpoints: `402 payment_declined`, `402 payment_method_required`, `409 invoice_already_paid`, `409 invoice_not_issued`, `409 invoice_below_minimum`, `409 payment_not_in_flight`, and `409 invoice_void` when the void invoice was replaced. It is the id of the **live** invoice, which after a re-issue is the replacement and not the id in the request URL (on `409 invoice_void` from pay/confirm it is the replacement's id). Absent on every other error — `400` (including `discount_code_invalid`), `403`, `404`, the `discount_*` `409`s, `409 invoice_void` with no replacement (nothing live to name), every `5xx` and `503` code — and never `null`.
+		InvoiceId *openapi_types.UUID `json:"invoice_id,omitempty"`
+		Message   string              `json:"message"`
+
+		// StatusUrl The platform status page (`https://status.norkeel.com`). Present on `5xx` answers written by the API's error writer and on no other; absent, not `null`, on `4xx`.
+		StatusUrl *string `json:"status_url,omitempty"`
 	} `json:"error"`
 }
 
-// Invoice defines model for Invoice.
+// Invoice An invoice as issued. The document is this record: issuer, buyer and tax rule are frozen at issue time and an issued, numbered invoice is never edited — a change (a discount code applied to it) voids it and issues a replacement under the next number, the two linked by `replaces_invoice_id` / `replaced_by_invoice_id`. A billing period has exactly one invoice that is not `void`.
 type Invoice struct {
-	CreatedAt     time.Time          `json:"created_at"`
-	Id            openapi_types.UUID `json:"id"`
-	OrgId         openapi_types.UUID `json:"org_id"`
-	PdfUrl        *string            `json:"pdf_url,omitempty"`
-	PeriodEnd     time.Time          `json:"period_end"`
-	PeriodStart   time.Time          `json:"period_start"`
-	Status        string             `json:"status"`
-	SubtotalCents int64              `json:"subtotal_cents"`
-	TaxCents      int64              `json:"tax_cents"`
-	TotalCents    int64              `json:"total_cents"`
+	// Buyer The customer as they were when the invoice was issued. A historical record: every field is always present, as an empty string when it has no value. Contains personal data (names, addresses, email).
+	Buyer     InvoiceBuyer `json:"buyer"`
+	CreatedAt time.Time    `json:"created_at"`
+
+	// DiscountId The organization's discount (`OrgDiscount.id`) that was active when the invoice was issued, whether or not its scope matched any line; omitted when there was none. Provenance only — what the discount did is in each line's `discount_cents`.
+	DiscountId *openapi_types.UUID `json:"discount_id,omitempty"`
+
+	// DueClockStartAt Where the payment period counts from. Equal to `issued_at` for an invoice issued at month close, and copied unchanged onto a replacement, so re-issuing an invoice never extends the time to pay.
+	DueClockStartAt time.Time          `json:"due_clock_start_at"`
+	Id              openapi_types.UUID `json:"id"`
+
+	// InvoiceNumber The customer-facing identity, `AE-YYYY-NNNN`, from a gapless series. Assigned once at issue and never reused; a re-issue gets the next number and the voided invoice keeps its own.
+	InvoiceNumber string `json:"invoice_number"`
+
+	// IssuedAt When this document was issued. A replacement carries its own, later `issued_at`.
+	IssuedAt time.Time `json:"issued_at"`
+
+	// Issuer The selling entity as it was when the invoice was issued. A historical record: every field is always present, as an empty string when it has no value.
+	Issuer InvoiceIssuer `json:"issuer"`
+
+	// LastPaymentAt When the most recent payment attempt was made; omitted when there has been none.
+	LastPaymentAt *time.Time `json:"last_payment_at,omitempty"`
+
+	// LastPaymentError A sanitised decline code or short message from the most recent failed attempt — never a raw payment-provider error. Omitted when no attempt has failed; cleared when the invoice is paid.
+	LastPaymentError *string            `json:"last_payment_error,omitempty"`
+	OrgId            openapi_types.UUID `json:"org_id"`
+
+	// PaidAt When the invoice was paid; omitted until it is.
+	PaidAt *time.Time `json:"paid_at,omitempty"`
+
+	// PaymentAttempts How many payment attempts have been started for this invoice (automatic and manual together). Copied onto a replacement when the invoice is re-issued.
+	PaymentAttempts int `json:"payment_attempts"`
+
+	// PaymentInFlight True while a payment for this invoice has been started and has not reached a final outcome (for example while a 3-D Secure challenge is open). No second payment is started while this is true; the pay endpoint answers `requires_action` or `processing` instead.
+	PaymentInFlight bool `json:"payment_in_flight"`
+
+	// PdfUrl The address of a hosted PDF, when one exists; omitted otherwise. No invoice carries one today.
+	PdfUrl      *string   `json:"pdf_url,omitempty"`
+	PeriodEnd   time.Time `json:"period_end"`
+	PeriodStart time.Time `json:"period_start"`
+
+	// ReplacedByInvoiceId On a voided invoice: the id of the invoice that replaced it — the one to show and to pay. Omitted otherwise.
+	ReplacedByInvoiceId *openapi_types.UUID `json:"replaced_by_invoice_id,omitempty"`
+
+	// ReplacesInvoiceId On a replacement: the id of the voided invoice it replaces. Omitted on an invoice issued at month close.
+	ReplacesInvoiceId *openapi_types.UUID `json:"replaces_invoice_id,omitempty"`
+
+	// Status `issued` until paid, then `paid`; `void` for an invoice that was re-issued (see `replaced_by_invoice_id`). A failed payment is not a status: the invoice stays `issued` and the failure is recorded in `last_payment_error`. An invoice whose total is 0 is `paid` from the moment it is issued. Clients must tolerate a value they do not know.
+	Status        string `json:"status"`
+	SubtotalCents int64  `json:"subtotal_cents"`
+	TaxCents      int64  `json:"tax_cents"`
+
+	// TaxNote The statement printed on the invoice explaining the tax treatment (for example why no VAT is charged); empty when there is none.
+	TaxNote string `json:"tax_note"`
+
+	// TaxRateBp The tax rate applied, in basis points (1900 = 19 %); 0 when no tax is charged.
+	TaxRateBp int `json:"tax_rate_bp"`
+
+	// TotalCents The amount owed, and exactly the amount a payment charges — there is no separate charged amount.
+	TotalCents int64 `json:"total_cents"`
+
+	// VoidedAt When the invoice was voided; omitted unless `status` is `void`.
+	VoidedAt *time.Time `json:"voided_at,omitempty"`
+}
+
+// InvoiceBuyer The customer as they were when the invoice was issued. A historical record: every field is always present, as an empty string when it has no value. Contains personal data (names, addresses, email).
+type InvoiceBuyer struct {
+	BillingAddress string             `json:"billing_address"`
+	BillingEmail   string             `json:"billing_email"`
+	CountryCode    string             `json:"country_code"`
+	CustomerType   string             `json:"customer_type"`
+	FirstName      string             `json:"first_name"`
+	LastName       string             `json:"last_name"`
+	LegalName      string             `json:"legal_name"`
+	Name           string             `json:"name"`
+	OrgId          openapi_types.UUID `json:"org_id"`
+	PrimaryContact string             `json:"primary_contact"`
+	VatId          string             `json:"vat_id"`
 }
 
 // InvoiceDetail A single invoice with its itemized line items. All Invoice fields are present at the top level; `line_items` is the ordered breakdown (subscription lines first, then autoscaling usage).
 type InvoiceDetail struct {
-	CreatedAt     time.Time          `json:"created_at"`
-	Id            openapi_types.UUID `json:"id"`
-	LineItems     []InvoiceLineItem  `json:"line_items"`
-	OrgId         openapi_types.UUID `json:"org_id"`
-	PdfUrl        *string            `json:"pdf_url,omitempty"`
-	PeriodEnd     time.Time          `json:"period_end"`
-	PeriodStart   time.Time          `json:"period_start"`
-	Status        string             `json:"status"`
-	SubtotalCents int64              `json:"subtotal_cents"`
-	TaxCents      int64              `json:"tax_cents"`
-	TotalCents    int64              `json:"total_cents"`
+	// Buyer The customer as they were when the invoice was issued. A historical record: every field is always present, as an empty string when it has no value. Contains personal data (names, addresses, email).
+	Buyer     InvoiceBuyer `json:"buyer"`
+	CreatedAt time.Time    `json:"created_at"`
+
+	// DiscountId The organization's discount (`OrgDiscount.id`) that was active when the invoice was issued, whether or not its scope matched any line; omitted when there was none. Provenance only — what the discount did is in each line's `discount_cents`.
+	DiscountId *openapi_types.UUID `json:"discount_id,omitempty"`
+
+	// DueClockStartAt Where the payment period counts from. Equal to `issued_at` for an invoice issued at month close, and copied unchanged onto a replacement, so re-issuing an invoice never extends the time to pay.
+	DueClockStartAt time.Time          `json:"due_clock_start_at"`
+	Id              openapi_types.UUID `json:"id"`
+
+	// InvoiceNumber The customer-facing identity, `AE-YYYY-NNNN`, from a gapless series. Assigned once at issue and never reused; a re-issue gets the next number and the voided invoice keeps its own.
+	InvoiceNumber string `json:"invoice_number"`
+
+	// IssuedAt When this document was issued. A replacement carries its own, later `issued_at`.
+	IssuedAt time.Time `json:"issued_at"`
+
+	// Issuer The selling entity as it was when the invoice was issued. A historical record: every field is always present, as an empty string when it has no value.
+	Issuer InvoiceIssuer `json:"issuer"`
+
+	// LastPaymentAt When the most recent payment attempt was made; omitted when there has been none.
+	LastPaymentAt *time.Time `json:"last_payment_at,omitempty"`
+
+	// LastPaymentError A sanitised decline code or short message from the most recent failed attempt — never a raw payment-provider error. Omitted when no attempt has failed; cleared when the invoice is paid.
+	LastPaymentError *string            `json:"last_payment_error,omitempty"`
+	LineItems        []InvoiceLineItem  `json:"line_items"`
+	OrgId            openapi_types.UUID `json:"org_id"`
+
+	// PaidAt When the invoice was paid; omitted until it is.
+	PaidAt *time.Time `json:"paid_at,omitempty"`
+
+	// PaymentAttempts How many payment attempts have been started for this invoice (automatic and manual together). Copied onto a replacement when the invoice is re-issued.
+	PaymentAttempts int `json:"payment_attempts"`
+
+	// PaymentInFlight True while a payment for this invoice has been started and has not reached a final outcome (for example while a 3-D Secure challenge is open). No second payment is started while this is true; the pay endpoint answers `requires_action` or `processing` instead.
+	PaymentInFlight bool `json:"payment_in_flight"`
+
+	// PdfUrl The address of a hosted PDF, when one exists; omitted otherwise. No invoice carries one today.
+	PdfUrl      *string   `json:"pdf_url,omitempty"`
+	PeriodEnd   time.Time `json:"period_end"`
+	PeriodStart time.Time `json:"period_start"`
+
+	// ReplacedByInvoiceId On a voided invoice: the id of the invoice that replaced it — the one to show and to pay. Omitted otherwise.
+	ReplacedByInvoiceId *openapi_types.UUID `json:"replaced_by_invoice_id,omitempty"`
+
+	// ReplacesInvoiceId On a replacement: the id of the voided invoice it replaces. Omitted on an invoice issued at month close.
+	ReplacesInvoiceId *openapi_types.UUID `json:"replaces_invoice_id,omitempty"`
+
+	// Status `issued` until paid, then `paid`; `void` for an invoice that was re-issued (see `replaced_by_invoice_id`). A failed payment is not a status: the invoice stays `issued` and the failure is recorded in `last_payment_error`. An invoice whose total is 0 is `paid` from the moment it is issued. Clients must tolerate a value they do not know.
+	Status        string `json:"status"`
+	SubtotalCents int64  `json:"subtotal_cents"`
+	TaxCents      int64  `json:"tax_cents"`
+
+	// TaxNote The statement printed on the invoice explaining the tax treatment (for example why no VAT is charged); empty when there is none.
+	TaxNote string `json:"tax_note"`
+
+	// TaxRateBp The tax rate applied, in basis points (1900 = 19 %); 0 when no tax is charged.
+	TaxRateBp int `json:"tax_rate_bp"`
+
+	// TotalCents The amount owed, and exactly the amount a payment charges — there is no separate charged amount.
+	TotalCents int64 `json:"total_cents"`
+
+	// VoidedAt When the invoice was voided; omitted unless `status` is `void`.
+	VoidedAt *time.Time `json:"voided_at,omitempty"`
+}
+
+// InvoiceIssuer The selling entity as it was when the invoice was issued. A historical record: every field is always present, as an empty string when it has no value.
+type InvoiceIssuer struct {
+	AddressLine1  string `json:"address_line1"`
+	AddressLine2  string `json:"address_line2"`
+	City          string `json:"city"`
+	CompanyNumber string `json:"company_number"`
+	CountryCode   string `json:"country_code"`
+	LegalName     string `json:"legal_name"`
+	PostalCode    string `json:"postal_code"`
+	TaxNote       string `json:"tax_note"`
+	VatId         string `json:"vat_id"`
+
+	// VatRegistered Whether the issuer was VAT-registered at issue time. It does not by itself mean VAT was charged — see the invoice's `tax_rate_bp`.
+	VatRegistered bool `json:"vat_registered"`
 }
 
 // InvoiceLineItem defines model for InvoiceLineItem.
 type InvoiceLineItem struct {
-	AmountCents      int64              `json:"amount_cents"`
-	Description      string             `json:"description"`
-	DiscountCents    int64              `json:"discount_cents"`
+	// AmountCents The NET — the line as it counts towards the invoice subtotal: `gross_amount_cents` − `discount_cents`.
+	AmountCents int64 `json:"amount_cents"`
+
+	// ChargeKind What kind of charge the line is, and the key a discount's scope is matched against: a subscription kind (`node_pool`, `control_plane`, `plan`, `plan_overage`, `public_ip`, `loadbalancer`) or, on a usage line, its resource type (`vcpu`, `memory`, `disk`, `registry`, `storage_block`, `storage_rwx`). Omitted on lines of invoices issued before this field existed; such a line is matched only by a discount that covers everything.
+	ChargeKind  *string `json:"charge_kind,omitempty"`
+	Description string  `json:"description"`
+
+	// DiscountCents The discount on this line in cents (0 when none applies): the organization's discount at issue time, applied to the lines its scope matches by `charge_kind`.
+	DiscountCents int64 `json:"discount_cents"`
+
+	// GrossAmountCents The line at list price, rounded to cents once. Unchanged when an invoice is re-issued with a discount.
 	GrossAmountCents int64              `json:"gross_amount_cents"`
 	Id               openapi_types.UUID `json:"id"`
 	InvoiceId        openapi_types.UUID `json:"invoice_id"`
 
+	// NodeHours How many node-hours ran at `node_size`; a node usage line reads as `node_size` × `node_hours`. **Omitted** (never `0`) under the same conditions as `node_size`.
+	NodeHours *int `json:"node_hours,omitempty"`
+
+	// NodeSize The per-node quantity of the resource on a node usage line (4 for a 4-vCPU node). **Omitted** — never `0`, and in practice never `null` — on a line with no node dimension (subscriptions, storage) and on lines of invoices issued before this field existed. Contrast `AutoscalingRollupLine.node_size`, which is always present and `0` there.
+	NodeSize *float32 `json:"node_size,omitempty"`
+
 	// Position Stable render order within the invoice (0-based).
-	Position int      `json:"position"`
+	Position int `json:"position"`
+
+	// Quantity Billed resource-hours on a usage line: size × hours, i.e. `node_size` × `node_hours` where those are present.
 	Quantity *float32 `json:"quantity,omitempty"`
 
-	// ResourceType Autoscaling resource (`vcpu`/`memory`/`disk`); null on subscription lines.
-	ResourceType *string  `json:"resource_type,omitempty"`
-	Unit         *string  `json:"unit,omitempty"`
+	// ResourceType What a usage line meters: `vcpu`, `memory` or `disk` (node resources, which carry `node_size` and `node_hours`), or `registry`, `storage_block` or `storage_rwx` (storage usage, no node dimension). Null on subscription lines.
+	ResourceType *string `json:"resource_type,omitempty"`
+	Unit         *string `json:"unit,omitempty"`
+
+	// UnitPriceEur The per-resource-hour rate the line was priced at.
 	UnitPriceEur *float32 `json:"unit_price_eur,omitempty"`
+
+	// UnitPriceMonthEur The rate card's price per unit per MONTH as it was when the invoice was issued — the published list price behind `unit_price_eur` (which is this divided by 730 hours). Present on usage lines; omitted on subscription lines and on lines of invoices issued before this field existed.
+	UnitPriceMonthEur *float32 `json:"unit_price_month_eur,omitempty"`
 }
 
 // InvoiceList defines model for InvoiceList.
@@ -1273,7 +1991,7 @@ type K8sVersionInfo struct {
 	// Examples: 1.37.0
 	Patch string `json:"patch"`
 
-	// Version The Kubernetes MINOR version — `1.37`, not `1.37.4`. Pass it back as `k8s_version` on cluster creation or `target_version` on upgrade, where it resolves to the latest patch Aether has verified for that minor.
+	// Version The Kubernetes MINOR version — `1.37`, not `1.37.4`. Pass it back as `k8s_version` on cluster creation or `target_version` on upgrade, where it resolves to the latest patch Norkeel has verified for that minor.
 	//
 	// Examples: 1.37
 	Version string `json:"version"`
@@ -1345,6 +2063,17 @@ type Member struct {
 // MemberRole defines model for Member.Role.
 type MemberRole string
 
+// MemberInviteAcceptance defines model for MemberInviteAcceptance.
+type MemberInviteAcceptance struct {
+	Proof string `json:"proof"`
+}
+
+// MemberInviteAcceptanceResult defines model for MemberInviteAcceptanceResult.
+type MemberInviteAcceptanceResult struct {
+	// OrgId The organization the caller was just bound to, or null when no pending invite matched the proof.
+	OrgId *openapi_types.UUID `json:"org_id"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items      []Member `json:"items"`
@@ -1393,8 +2122,11 @@ type NodePool struct {
 	ScaleDownUtilizationPercent *int           `json:"scale_down_utilization_percent,omitempty"`
 	Status                      NodePoolStatus `json:"status"`
 	StatusMessage               *string        `json:"status_message,omitempty"`
-	UpdatedAt                   time.Time      `json:"updated_at"`
-	Vcpus                       int            `json:"vcpus"`
+
+	// SuspendedAt Present while the pool is suspended for an unpaid invoice, absent otherwise. A suspended pool runs no nodes, whatever `desired_nodes` and the autoscaling budget say: those keep the configured values, and the pool returns to them when the invoice is paid. While it is suspended the pool cannot be updated (409 `pool_suspended`) and is not billed.
+	SuspendedAt *time.Time `json:"suspended_at,omitempty"`
+	UpdatedAt   time.Time  `json:"updated_at"`
+	Vcpus       int        `json:"vcpus"`
 }
 
 // NodePoolList defines model for NodePoolList.
@@ -1416,12 +2148,62 @@ type NodeTaint struct {
 // NodeTaintEffect defines model for NodeTaint.Effect.
 type NodeTaintEffect string
 
+// OrgDiscount A discount an organization holds. Its terms are frozen when it is granted: editing or disabling the code it came from changes nothing here.
+type OrgDiscount struct {
+	// CodeId The id of the redeemed code; `null` unless `source` is `code`.
+	CodeId    *openapi_types.UUID `json:"code_id"`
+	CreatedAt time.Time           `json:"created_at"`
+
+	// ExpiresAt When the discount ends; `null` = it does not expire on its own.
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// GrantedBy Who redeemed the code or granted the discount (an email address).
+	GrantedBy string             `json:"granted_by"`
+	Id        openapi_types.UUID `json:"id"`
+	Kind      OrgDiscountKind    `json:"kind"`
+	OrgId     openapi_types.UUID `json:"org_id"`
+
+	// RevokedAt Set when the platform operator took the discount away; `null` otherwise.
+	RevokedAt *time.Time `json:"revoked_at"`
+
+	// Scope `all`: the discount applies to every charge (`scope_types` is empty). `selected`: only to the charge kinds in `scope_types`.
+	Scope OrgDiscountScope `json:"scope"`
+
+	// ScopeTypes The charge kinds a `selected` discount applies to (matched against a line's `charge_kind`); empty for scope `all` — an empty list never means "everything" on its own.
+	ScopeTypes []string `json:"scope_types"`
+
+	// Source Whether the discount came from a redeemed code or was granted by the platform operator.
+	Source   OrgDiscountSource `json:"source"`
+	StartsAt time.Time         `json:"starts_at"`
+
+	// SupersededAt Set when the organization redeemed a newer discount; `null` otherwise.
+	SupersededAt *time.Time `json:"superseded_at"`
+
+	// Value Percent off, `0 < value <= 100`.
+	Value float64 `json:"value"`
+}
+
+// OrgDiscountKind defines model for OrgDiscount.Kind.
+type OrgDiscountKind string
+
+// OrgDiscountScope `all`: the discount applies to every charge (`scope_types` is empty). `selected`: only to the charge kinds in `scope_types`.
+type OrgDiscountScope string
+
+// OrgDiscountSource Whether the discount came from a redeemed code or was granted by the platform operator.
+type OrgDiscountSource string
+
 // Organization defines model for Organization.
 type Organization struct {
 	BillingEmail *string            `json:"billing_email,omitempty"`
 	CreatedAt    time.Time          `json:"created_at"`
 	Id           openapi_types.UUID `json:"id"`
 	Name         string             `json:"name"`
+
+	// PaymentMode How the organization's issued invoices are paid. `manual` (the default for every organization): a member pays each invoice through the pay endpoint. `autocharge`: the default payment method is charged automatically when an invoice is issued. Always present. Changed with `payment_mode` on updateOrganization.
+	PaymentMode OrganizationPaymentMode `json:"payment_mode"`
+
+	// PaymentModeSetAt When a member last chose `payment_mode` explicitly. Omitted (not `null`) while the organization still carries the `manual` default that nobody chose. An automatic charge is only ever attempted for invoices issued at or after this instant.
+	PaymentModeSetAt *time.Time `json:"payment_mode_set_at,omitempty"`
 
 	// Plan Legacy organization field, always `starter`; not settable through the API and unrelated to a cluster's package (`plan` on createCluster).
 	Plan      *string   `json:"plan,omitempty"`
@@ -1430,11 +2212,35 @@ type Organization struct {
 	VatId     *string   `json:"vat_id,omitempty"`
 }
 
+// OrganizationPaymentMode How the organization's issued invoices are paid. `manual` (the default for every organization): a member pays each invoice through the pay endpoint. `autocharge`: the default payment method is charged automatically when an invoice is issued. Always present. Changed with `payment_mode` on updateOrganization.
+type OrganizationPaymentMode string
+
 // OrganizationList defines model for OrganizationList.
 type OrganizationList struct {
 	Items      []Organization `json:"items"`
 	NextCursor *string        `json:"next_cursor,omitempty"`
 }
+
+// PayInvoiceRequest The body of the pay endpoint. It may be omitted or empty. There is no way to name a card: the organization's default payment method is charged.
+type PayInvoiceRequest struct {
+	// DiscountCode Optional. A discount code to apply to this invoice before paying it: the code is redeemed for the organization, the invoice is voided and re-issued at the discounted total, and the replacement is charged. Surrounding whitespace is ignored; a blank value is the same as omitting it (a plain payment, not an error).
+	DiscountCode *string `json:"discount_code,omitempty"`
+}
+
+// PayInvoiceResponse The 200 answer of the pay and pay/confirm endpoints. `invoice` is the live invoice the answer is about — the one that was charged; its id and number can differ from the invoice in the request URL (a re-issue, or a voided invoice that was followed to its replacement).
+type PayInvoiceResponse struct {
+	// ClientSecret Present only with `status: requires_action`: the payment provider's client secret, with which the browser completes the 3-D Secure challenge. A credential for that one payment; do not log or store it.
+	ClientSecret *string `json:"client_secret,omitempty"`
+
+	// Invoice An invoice as issued. The document is this record: issuer, buyer and tax rule are frozen at issue time and an issued, numbered invoice is never edited — a change (a discount code applied to it) voids it and issues a replacement under the next number, the two linked by `replaces_invoice_id` / `replaced_by_invoice_id`. A billing period has exactly one invoice that is not `void`.
+	Invoice Invoice `json:"invoice"`
+
+	// Status What the payment attempt came to. `paid`: the invoice is paid. `requires_action`: the customer must authenticate (3-D Secure) with `client_secret`, then call pay/confirm. `processing`: a payment is in flight and the caller has nothing to act on; check again later; it is also what a payment whose outcome the payment provider has not reported yet (it did not answer) is called. `canceled`: the attempt was called off without a decline; nothing was recorded and the invoice can be paid again. **This set is open** — additional values may be added, and a concurrent call can answer with any of the non-final values; a client must treat a value it does not know as `processing`. A declined card is not a status here: it is `402 payment_declined`.
+	Status PayInvoiceResponseStatus `json:"status"`
+}
+
+// PayInvoiceResponseStatus What the payment attempt came to. `paid`: the invoice is paid. `requires_action`: the customer must authenticate (3-D Secure) with `client_secret`, then call pay/confirm. `processing`: a payment is in flight and the caller has nothing to act on; check again later; it is also what a payment whose outcome the payment provider has not reported yet (it did not answer) is called. `canceled`: the attempt was called off without a decline; nothing was recorded and the invoice can be paid again. **This set is open** — additional values may be added, and a concurrent call can answer with any of the non-final values; a client must treat a value it does not know as `processing`. A declined card is not a status here: it is `402 payment_declined`.
+type PayInvoiceResponseStatus string
 
 // PaymentMethod defines model for PaymentMethod.
 type PaymentMethod struct {
@@ -1472,11 +2278,31 @@ type PresignUploadResponse struct {
 	UploadUrl string `json:"upload_url"`
 }
 
+// ProxyToken defines model for ProxyToken.
+type ProxyToken struct {
+	ExpiresAt *time.Time         `json:"expires_at,omitempty"`
+	Id        openapi_types.UUID `json:"id"`
+
+	// LastUsedAt Omitted until the kubeconfig is first used.
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+
+	// Name `kubectl-<cluster>-<YYYYMMDD>-<6 hex>`, as listed under API tokens.
+	Name string `json:"name"`
+}
+
+// RedeemDiscountRequest defines model for RedeemDiscountRequest.
+type RedeemDiscountRequest struct {
+	// Code The discount code to redeem.
+	Code string `json:"code"`
+}
+
 // Registry defines model for Registry.
 type Registry struct {
-	CreatedAt     time.Time `json:"created_at"`
-	Enabled       bool      `json:"enabled"`
-	Endpoint      string    `json:"endpoint"`
+	CreatedAt time.Time `json:"created_at"`
+	Enabled   bool      `json:"enabled"`
+	Endpoint  string    `json:"endpoint"`
+
+	// HarborProject The Harbor project that holds the organization's repositories: `norkeel-<organization slug>` for a registry enabled since the Norkeel rename, `aether-<organization slug>` for one enabled before.
 	HarborProject string    `json:"harbor_project"`
 	Id            string    `json:"id"`
 	OrgId         string    `json:"org_id"`
@@ -1490,7 +2316,7 @@ type RegistryCredentials struct {
 	// Password The robot secret. Shown only once.
 	Password string `json:"password"`
 
-	// Username The Harbor robot username (e.g. robot$aether+org-<slug>).
+	// Username The Harbor robot username (e.g. robot$norkeel-<slug>+ci).
 	Username string `json:"username"`
 }
 
@@ -1611,18 +2437,30 @@ type StatusResponse struct {
 
 // SubscriptionLine defines model for SubscriptionLine.
 type SubscriptionLine struct {
-	AmountEur      float64             `json:"amount_eur"`
+	AmountEur float64 `json:"amount_eur"`
+
+	// BilledHours The hours of the month the amounts are charged for: every started hour the subscription existed, none when it existed for under 15 minutes, never more than `month_hours`. A subscription that is still running is counted through the end of the month, so the figure only changes when the subscription ends early.
+	BilledHours    int                 `json:"billed_hours"`
 	ClusterId      *openapi_types.UUID `json:"cluster_id,omitempty"`
 	DiscountEur    float64             `json:"discount_eur"`
 	GrossAmountEur float64             `json:"gross_amount_eur"`
 
-	// Kind Which flat monthly charge this line is. `plan` is a package fee and `plan_overage` the resources beyond its allowance (both cluster-scoped, with a null `node_pool_id`); `public_ip` is the mandatory public API endpoint every cluster is required to have — one line per cluster per month at the published `public_ip` rate (€4 at the time of writing), a flat month locked the first time the billing sampler observes the endpoint address, so replacing that address within the month does not add a line; `loadbalancer`, by contrast, is one line per public load-balancer address, so a cluster with several produces several.
-	Kind       SubscriptionLineKind `json:"kind"`
-	Name       string               `json:"name"`
-	NodePoolId *openapi_types.UUID  `json:"node_pool_id,omitempty"`
+	// Kind Which flat monthly charge this line is. `plan` is a package fee and `plan_overage` the resources beyond its allowance (both cluster-scoped, with a null `node_pool_id`); `public_ip` is the mandatory public API endpoint every cluster is required to have — one line per cluster per month at the published `public_ip` rate (€4 at the time of writing), its price locked the first time the billing sampler observes the endpoint address, so replacing that address within the month does not add a line; `loadbalancer`, by contrast, is one line per public load-balancer address, so a cluster with several produces several. Every kind is charged for the hours it existed in the month — see `billed_hours`.
+	Kind SubscriptionLineKind `json:"kind"`
+
+	// MonthHours The hours in the billing month (UTC), 672 to 744.
+	MonthHours int `json:"month_hours"`
+
+	// MonthlyPriceEur The list price of a whole month at the subscription's current size. A rate change does not move it within the month; a resize does. Unless `size_changed`, `gross_amount_eur` is this price for `billed_hours` of the month's `month_hours`: equal to it for a subscription that runs all month, less for one that started or ended inside it.
+	MonthlyPriceEur float64             `json:"monthly_price_eur"`
+	Name            string              `json:"name"`
+	NodePoolId      *openapi_types.UUID `json:"node_pool_id,omitempty"`
+
+	// SizeChanged True when the subscription ran this month at more than one size with different prices (a fixed pool scaled, a plan cluster's extra resources grown or shrunk). Each price is charged for its own time, so the amount is not `monthly_price_eur` for `billed_hours`; `monthly_price_eur` is the latest size's price. A resize that leaves the price unchanged does not set it: the amount is then `monthly_price_eur` for `billed_hours` as usual. Absent from builds before this field existed.
+	SizeChanged *bool `json:"size_changed,omitempty"`
 }
 
-// SubscriptionLineKind Which flat monthly charge this line is. `plan` is a package fee and `plan_overage` the resources beyond its allowance (both cluster-scoped, with a null `node_pool_id`); `public_ip` is the mandatory public API endpoint every cluster is required to have — one line per cluster per month at the published `public_ip` rate (€4 at the time of writing), a flat month locked the first time the billing sampler observes the endpoint address, so replacing that address within the month does not add a line; `loadbalancer`, by contrast, is one line per public load-balancer address, so a cluster with several produces several.
+// SubscriptionLineKind Which flat monthly charge this line is. `plan` is a package fee and `plan_overage` the resources beyond its allowance (both cluster-scoped, with a null `node_pool_id`); `public_ip` is the mandatory public API endpoint every cluster is required to have — one line per cluster per month at the published `public_ip` rate (€4 at the time of writing), its price locked the first time the billing sampler observes the endpoint address, so replacing that address within the month does not add a line; `loadbalancer`, by contrast, is one line per public load-balancer address, so a cluster with several produces several. Every kind is charged for the hours it existed in the month — see `billed_hours`.
 type SubscriptionLineKind string
 
 // Tag defines model for Tag.
@@ -1730,7 +2568,7 @@ type UpdateClusterRequest struct {
 	K8sVersion *string `json:"k8s_version,omitempty"`
 	Name       *string `json:"name,omitempty"`
 
-	// PublicEndpoint Immutable. Accepted only when it equals the cluster's current value (so a GET can be round-tripped into an update); any other value is rejected with 422 public_endpoint/immutable. Recreate the cluster to change it — there is no path that turns the public API endpoint on or off on an existing cluster. Every cluster is required to have one (billed at the published monthly rate for `public_ip`, €4 at the time of writing, as a flat month locked the first time the billing sampler observes the address), so a cluster sitting at false is an implementation gap (tracked internally as I-14), not a supported configuration: it has no public address and no supported access path, and the only remedy is to recreate it with `public_endpoint: true`. `plan` is immutable in the same way and has no field here at all.
+	// PublicEndpoint Immutable. Accepted only when it equals the cluster's current value (so a GET can be round-tripped into an update); any other value is rejected with 422 public_endpoint/immutable. Recreate the cluster to change it — there is no path that turns the public API endpoint on or off on an existing cluster. `plan` is immutable in the same way and has no field here at all.
 	PublicEndpoint *bool `json:"public_endpoint,omitempty"`
 }
 
@@ -1776,11 +2614,18 @@ type UpdateNodePoolRequest struct {
 
 // UpdateOrganizationRequest defines model for UpdateOrganizationRequest.
 type UpdateOrganizationRequest struct {
+	// BillingEmail Where invoices and payment notices are sent. One plain email address (ASCII, no display name, no list, at a host name), such as `billing@example.com`; anything else is a 422. An empty string clears it, and mail then goes to the organization's owner.
 	BillingEmail *string `json:"billing_email,omitempty"`
 	Name         *string `json:"name,omitempty"`
-	Slug         *string `json:"slug,omitempty"`
-	VatId        *string `json:"vat_id,omitempty"`
+
+	// PaymentMode Optional. Sets how the organization's issued invoices are paid (see `Organization.payment_mode`); omit it to leave the mode unchanged. Requires the `owner` or `admin` role and is refused for API tokens (403); `autocharge` requires a default payment method (402 `payment_method_required`). Any other value is a 422.
+	PaymentMode *UpdateOrganizationRequestPaymentMode `json:"payment_mode,omitempty"`
+	Slug        *string                               `json:"slug,omitempty"`
+	VatId       *string                               `json:"vat_id,omitempty"`
 }
+
+// UpdateOrganizationRequestPaymentMode Optional. Sets how the organization's issued invoices are paid (see `Organization.payment_mode`); omit it to leave the mode unchanged. Requires the `owner` or `admin` role and is refused for API tokens (403); `autocharge` requires a default payment method (402 `payment_method_required`). Any other value is a 422.
+type UpdateOrganizationRequestPaymentMode string
 
 // UpdateTicketRequest All fields are optional; omitted fields are left unchanged.
 type UpdateTicketRequest struct {
@@ -1881,7 +2726,7 @@ type Webhook struct {
 	// Enabled Disabled webhooks receive no deliveries.
 	Enabled bool `json:"enabled"`
 
-	// Events Subscribed event types, validated against the catalog: `cluster.created`, `cluster.ready`, `cluster.upgraded`, `cluster.degraded`, `cluster.deleted`, `node.replaced`, `usage.alert`, `invoice.generated`, `ticket.updated` — or exactly `["*"]` to subscribe to every catalog type. `usage.alert` fires once per budget threshold crossed in a month; its payload is `{budget_eur, spend_eur, threshold_pct, billing_month}`. `invoice.generated` fires at month close when an org's invoice is generated; its payload is `{invoice_id, amount_cents, currency, period_start, period_end}`. `ticket.updated` fires whenever a support ticket is created, receives a new message, or changes status; its payload is `{ticket_id, status, severity, category, last_message_author_type, updated_at}` where `last_message_author_type` is `tenant` or `provider` for a message event and empty (`""`) for a status-only change.
+	// Events Subscribed event types, validated against the catalog: `cluster.created`, `cluster.ready`, `cluster.upgraded`, `cluster.degraded`, `cluster.deleted`, `node.replaced`, `usage.alert`, `invoice.generated`, `ticket.updated` — or exactly `["*"]` to subscribe to every catalog type. `usage.alert` fires once per budget threshold crossed in a month; its payload is `{budget_eur, spend_eur, threshold_pct, billing_month}`. `invoice.generated` fires at month close when an org's invoice is generated; its payload is `{invoice_id, invoice_number, amount_cents, currency, period_start, period_end}`. It also fires when an issued invoice is voided and re-issued under a new number (a discount code applied on Pay): that payload additionally carries `replaces_invoice_id`, the id of the voided invoice, so the same period arrives a second time and the earlier invoice must be reversed, not added to. The field is absent from a month-close event. `ticket.updated` fires whenever a support ticket is created, receives a new message, or changes status; its payload is `{ticket_id, status, severity, category, last_message_author_type, updated_at}` where `last_message_author_type` is `tenant` or `provider` for a message event and empty (`""`) for a status-only change.
 	Events []string           `json:"events"`
 	Id     openapi_types.UUID `json:"id"`
 	OrgId  openapi_types.UUID `json:"org_id"`
@@ -1902,12 +2747,12 @@ type WebhookDelivery struct {
 	// DeliveredAt Set when the delivery succeeded.
 	DeliveredAt *time.Time `json:"delivered_at,omitempty"`
 
-	// EventId Event identity, shared by every endpoint's delivery of the same event and sent as `X-Aether-Event-Id`. Delivery is at-least-once — deduplicate on it.
+	// EventId Event identity, shared by every endpoint's delivery of the same event and sent as `X-Norkeel-Event-Id`. Delivery is at-least-once — deduplicate on it.
 	EventId   openapi_types.UUID `json:"event_id"`
 	EventType string             `json:"event_type"`
 	Id        openapi_types.UUID `json:"id"`
 
-	// LastError Failure summary of the last attempt; absent after success.
+	// LastError Failure class of the last attempt; absent after success. It names the class only and never carries the underlying transport error (no resolved address, resolver or certificate detail): `endpoint returned <code>` (the code is also in `last_status_code`), `send: destination address is not allowed (blocked address range)`, `send: DNS resolution failed`, `send: request timeout`, `send: connection refused`, `send: connection reset by the endpoint`, `send: TLS handshake failed`, `send: connection failed`, `marshal envelope failed`, `build request failed`, `url validation: url must use https`, `url validation: url must have a host`, `url validation: url must not contain credentials`, `url validation: url host resolves to a blocked address range`, `url validation: invalid url`, `stale: unclaimed for 7 days`, or `delivery failed` when the class is not known.
 	LastError *string `json:"last_error,omitempty"`
 
 	// LastStatusCode HTTP status returned by the endpoint on the last attempt, if any.
@@ -1992,6 +2837,12 @@ type Forbidden = ErrorResponse
 // NotFound defines model for NotFound.
 type NotFound = ErrorResponse
 
+// OrgForbidden defines model for OrgForbidden.
+type OrgForbidden = ErrorResponse
+
+// RegistryStoreError defines model for RegistryStoreError.
+type RegistryStoreError = ErrorResponse
+
 // ServiceUnavailable defines model for ServiceUnavailable.
 type ServiceUnavailable = ErrorResponse
 
@@ -2000,6 +2851,12 @@ type Unauthorized = ErrorResponse
 
 // ValidationErrorResponse defines model for ValidationErrorResponse.
 type ValidationErrorResponse = ErrorResponse
+
+// AdminSetDunningPauseJSONBody defines body for AdminSetDunningPause for application/json ContentType.
+type AdminSetDunningPauseJSONBody struct {
+	// Paused `true` sets the pause, `false` lifts it.
+	Paused bool `json:"paused"`
+}
 
 // AdminSetSharedStorageQuotaJSONBody defines body for AdminSetSharedStorageQuota for application/json ContentType.
 type AdminSetSharedStorageQuotaJSONBody struct {
@@ -2085,6 +2942,9 @@ type ListAuditLogParams struct {
 
 	// Limit Maximum number of items per page (1-100, default 50).
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// HideConnections `true` leaves out `stream.open` events, the record written when a token opens a live-update stream (before RLS 0014, when every Bridge page load opened one). Bridge's dashboard card sets it; by default every event is listed.
+	HideConnections *bool `form:"hide_connections,omitempty" json:"hide_connections,omitempty"`
 }
 
 // ListInvoicesParams defines parameters for ListInvoices.
@@ -2116,6 +2976,12 @@ type ListNodePoolsParams struct {
 	// Limit Maximum number of items per page (1-100, default 50).
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 }
+
+// ListClusterVolumes200JSONResponseBodyStorageClassesBlock defines model for ListClusterVolumes200JSONResponseBody.StorageClasses.Block.
+type ListClusterVolumes200JSONResponseBodyStorageClassesBlock string
+
+// ListClusterVolumes200JSONResponseBodyStorageClassesShared defines model for ListClusterVolumes200JSONResponseBody.StorageClasses.Shared.
+type ListClusterVolumes200JSONResponseBodyStorageClassesShared string
 
 // ListClusterVolumes200JSONResponseBodyVolumesBilledOn defines model for ListClusterVolumes200JSONResponseBody.Volumes.BilledOn.
 type ListClusterVolumes200JSONResponseBodyVolumesBilledOn string
@@ -2185,8 +3051,14 @@ type ListWebhookDeliveriesParams struct {
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// AdminSetDunningPauseJSONRequestBody defines body for AdminSetDunningPause for application/json ContentType.
+type AdminSetDunningPauseJSONRequestBody AdminSetDunningPauseJSONBody
+
 // AdminSetSharedStorageQuotaJSONRequestBody defines body for AdminSetSharedStorageQuota for application/json ContentType.
 type AdminSetSharedStorageQuotaJSONRequestBody AdminSetSharedStorageQuotaJSONBody
+
+// AdminCreateTicketJSONRequestBody defines body for AdminCreateTicket for application/json ContentType.
+type AdminCreateTicketJSONRequestBody = AdminCreateTicketRequest
 
 // AdminUpdateRateCardJSONRequestBody defines body for AdminUpdateRateCard for application/json ContentType.
 type AdminUpdateRateCardJSONRequestBody AdminUpdateRateCardJSONBody
@@ -2200,6 +3072,9 @@ type AdminPresignTicketAttachmentUploadJSONRequestBody = PresignUploadRequest
 // AdminCreateTicketMessageJSONRequestBody defines body for AdminCreateTicketMessage for application/json ContentType.
 type AdminCreateTicketMessageJSONRequestBody = CreateTicketMessageRequest
 
+// AcceptMemberInviteJSONRequestBody defines body for AcceptMemberInvite for application/json ContentType.
+type AcceptMemberInviteJSONRequestBody = MemberInviteAcceptance
+
 // CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
 type CreateOrganizationJSONRequestBody = CreateOrganizationRequest
 
@@ -2211,6 +3086,12 @@ type CreateApiTokenJSONRequestBody = CreateAPITokenRequest
 
 // SetBudgetJSONRequestBody defines body for SetBudget for application/json ContentType.
 type SetBudgetJSONRequestBody = SetBudgetRequest
+
+// RedeemDiscountJSONRequestBody defines body for RedeemDiscount for application/json ContentType.
+type RedeemDiscountJSONRequestBody = RedeemDiscountRequest
+
+// CreateInvoicePaymentJSONRequestBody defines body for CreateInvoicePayment for application/json ContentType.
+type CreateInvoicePaymentJSONRequestBody = PayInvoiceRequest
 
 // CreatePaymentMethodJSONRequestBody defines body for CreatePaymentMethod for application/json ContentType.
 type CreatePaymentMethodJSONRequestBody = CreatePaymentMethodRequest
@@ -2515,6 +3396,44 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// AdminGetDunning Get an organization's unpaid-invoice sequence
+	//
+	// Returns the pause, the suspension mark and the live episode of one organization's unpaid-invoice sequence, with the reason its last step did not complete when there is one. `episode` is `null` when no episode is live. Requires the `platform-admin` or `platform-operator` realm role.
+	//
+	// Corresponds with GET /api/v1/admin/organizations/{orgID}/dunning (the `AdminGetDunning` operationId).
+	AdminGetDunning(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminCancelDunning Call an organization's unpaid-invoice sequence off
+	//
+	// Records the request to end the organization's live episode without payment. The request is carried out within about a minute: if the organization's node pools were scaled to zero they are restored (a fixed pool to the size it had, an autoscaling pool to at least the node minimum its CPU and memory budget derives), and only then is the episode marked cancelled. The invoice stays unpaid and starts no new episode. A repeated request keeps the first one.
+	//
+	// The request is recorded in the admin audit log. Requires the `platform-admin` realm role.
+	//
+	// Corresponds with POST /api/v1/admin/organizations/{orgID}/dunning/cancel (the `AdminCancelDunning` operationId).
+	AdminCancelDunning(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminSetDunningPauseWithBody Pause or resume an organization's unpaid-invoice sequence
+	//
+	// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+	//
+	// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+	AdminSetDunningPauseWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminSetDunningPause Pause or resume an organization's unpaid-invoice sequence
+	//
+	// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+	//
+	// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+	AdminSetDunningPause(ctx context.Context, orgID OrgID, body AdminSetDunningPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AdminGetSharedStorageQuota Get an organization's shared-storage quota
 	//
 	// Returns the org's configured shared-storage (CephFS) cap alongside the platform default and, when the management cluster can be reached, the quota ceph is actually enforcing and the bytes already written. The observation is best-effort: an unreachable management cluster leaves both observed members `null` rather than failing the request. Requires the `platform-admin` realm role.
@@ -2547,6 +3466,28 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/v1/admin/organizations/{orgID}/storage-quota (the `AdminSetSharedStorageQuota` operationId).
 	AdminSetSharedStorageQuota(ctx context.Context, orgID OrgID, body AdminSetSharedStorageQuotaJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminCreateTicketWithBody Open a ticket for an organization as provider
+	//
+	// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+	//
+	// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+	AdminCreateTicketWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdminCreateTicket Open a ticket for an organization as provider
+	//
+	// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+	//
+	// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+	AdminCreateTicket(ctx context.Context, orgID OrgID, body AdminCreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdminGetRateCard Get the current effective customer rate card
 	//
@@ -2680,7 +3621,7 @@ type ClientInterface interface {
 	//
 	// The Kubernetes versions a cluster can currently be created on or
 	// upgraded to. **Public — no authentication required**, so the pre-login
-	// portal wizard can populate its picker. Subject to the global rate limit.
+	// Bridge wizard can populate its picker. Subject to the global rate limit.
 	//
 	// This endpoint is the authoritative source for that picker: a version
 	// absent from this list is rejected by cluster creation and by upgrade
@@ -2688,7 +3629,7 @@ type ClientInterface interface {
 	//
 	// Each `version` is a **minor** (`"1.37"`), not a full patch version.
 	// Create and upgrade accept either form — a bare minor resolves to the
-	// latest patch Aether has verified for it, and a full
+	// latest patch Norkeel has verified for it, and a full
 	// `MAJOR.MINOR.PATCH` is accepted when its minor is offered and the patch
 	// is one this platform has resolved (at or below the minor's current
 	// `patch`); otherwise `422`.
@@ -2711,7 +3652,7 @@ type ClientInterface interface {
 	//   patch of an offered minor is runnable by that image, so the cap never
 	//   refuses a patch of a minor this endpoint lists.
 	//
-	// aether-operator accepts the uncapped upstream window, so everything
+	// The cluster operator accepts the uncapped upstream window, so everything
 	// offered here is provisionable by construction — both components read
 	// the same resolver (`github.com/plane-shift/k8s-versions-go`) rather
 	// than each deriving a window of its own.
@@ -2731,6 +3672,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/k8s-versions (the `ListK8sVersions` operationId).
 	ListK8sVersions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptMemberInviteWithBody Accept a pending member invite with its proof
+	//
+	// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+	AcceptMemberInviteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptMemberInvite Accept a pending member invite with its proof
+	//
+	// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+	AcceptMemberInvite(ctx context.Context, body AcceptMemberInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOrganizations List organizations
 	//
@@ -2755,6 +3714,8 @@ type ClientInterface interface {
 
 	// DeleteOrganization Delete an organization
 	//
+	// Deletes the organization. Requires an `owner` or `admin` Bridge login; a `member` or `viewer` is refused with `403` `insufficient_role`, and API tokens are refused with `403` `token_not_permitted`.
+	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID} (the `DeleteOrganization` operationId).
 	DeleteOrganization(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -2765,12 +3726,16 @@ type ClientInterface interface {
 
 	// UpdateOrganizationWithBody Update an organization
 	//
+	// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/v1/organizations/{orgID} (the `UpdateOrganization` operationId).
 	UpdateOrganizationWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateOrganization Update an organization
+	//
+	// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2779,12 +3744,14 @@ type ClientInterface interface {
 
 	// ListApiTokens List API tokens
 	//
+	// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/api-tokens (the `ListApiTokens` operationId).
 	ListApiTokens(ctx context.Context, orgID OrgID, params *ListApiTokensParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApiTokenWithBody Create an API token
 	//
-	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2793,7 +3760,7 @@ type ClientInterface interface {
 
 	// CreateApiToken Create an API token
 	//
-	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2802,10 +3769,14 @@ type ClientInterface interface {
 
 	// DeleteApiToken Revoke an API token
 	//
+	// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID}/api-tokens/{tokenID} (the `DeleteApiToken` operationId).
 	DeleteApiToken(ctx context.Context, orgID OrgID, tokenID TokenID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiToken Get an API token's metadata
+	//
+	// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/api-tokens/{tokenID} (the `GetApiToken` operationId).
 	GetApiToken(ctx context.Context, orgID OrgID, tokenID TokenID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2817,7 +3788,7 @@ type ClientInterface interface {
 
 	// GetCostBreakdown Get the authoritative month-to-date cost breakdown
 	//
-	// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced autoscaling usage aggregated per node pool and resource type, with a reconciled subtotal in euros. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each autoscaling line carries the server-computed unit_price_eur and amount_eur.
+	// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced usage — **one line per node pool, resource type and node size, at list price** — with a reconciled subtotal in euros. A pool whose node size changed during the month therefore yields one line per size for the resource that changed; `quantity` on each line is still size × hours (`node_size` × `node_hours`). Storage usage (registry and persistent volumes) rides the same list and has no node dimension. The lines are at list price: `gross_amount_eur` equals `amount_eur` and `discount_eur` is 0 here, because an organization's discount is priced into the invoice when it is issued, not into this month-to-date view. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each usage line carries the server-computed unit_price_eur (per resource-hour), unit_price_month_eur (the rate card's per-unit monthly price) and amount_eur.
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/breakdown (the `GetCostBreakdown` operationId).
 	GetCostBreakdown(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2859,6 +3830,38 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/daily-spend (the `GetDailySpend` operationId).
 	GetDailySpend(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetCurrentDiscount Get the organization's current discount
+	//
+	// Returns an object whose `current` member is the discount the organization holds right now, or `null` when it holds none (the body itself is never `null`; `current` is always present). An organization has at most one active discount; a revoked, superseded or expired one is not returned. Restricted to members with the `owner` or `admin` role — the grant names the member who redeemed it — and API tokens are refused.
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/billing/discounts (the `GetCurrentDiscount` operationId).
+	GetCurrentDiscount(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RedeemDiscountWithBody Redeem a discount code
+	//
+	// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+	RedeemDiscountWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RedeemDiscount Redeem a discount code
+	//
+	// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+	RedeemDiscount(ctx context.Context, orgID OrgID, body RedeemDiscountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDunningStatus Get the org's unpaid-invoice status
+	//
+	// Returns the unpaid-invoice sequence that is running for the organization, or `null` when none is: the invoice it is about and the two dates the organization was given, the day its worker node pools are scaled to zero and the day its clusters are deleted. Paying the invoice ends the sequence at any point and restores the node pools. A sequence appears here from the moment its overdue notice was sent, and no longer once its invoice is paid.
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/billing/dunning (the `GetDunningStatus` operationId).
+	GetDunningStatus(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListInvoices List invoices
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/invoices (the `ListInvoices` operationId).
@@ -2869,7 +3872,152 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/invoices/{invoiceID} (the `GetInvoice` operationId).
 	GetInvoice(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateInvoicePaymentWithBody Pay an issued invoice
+	//
+	// Charges the invoice's `total_cents` to the organization's **default
+	// payment method** — the caller cannot name another card. Restricted to
+	// members with the `owner` or `admin` role; API tokens are refused.
+	//
+	// **The invoice that is charged may not be the one in the URL.** If the
+	// invoice in the URL is `void` because it was re-issued, the call follows
+	// `replaced_by_invoice_id` and pays the live invoice. With a
+	// `discount_code`, the code is first redeemed for the organization and the
+	// invoice is **voided and re-issued** under the next invoice number at the
+	// discounted total, and the replacement is what is charged. In both cases
+	// the `invoice` in the response — and `error.invoice_id` in an error — is
+	// the live invoice; read the id and number from there, not from the
+	// request.
+	//
+	// A `discount_code` is only consumed once the call can proceed: with no
+	// default payment method the answer is `402 payment_method_required` and
+	// nothing is redeemed, voided or re-issued. A code that is already this
+	// organization's own active discount is accepted (so a retry after a
+	// decline with the code still in the form is not blocked). When the
+	// invoice already carries that discount, or the code discounts none of
+	// its lines, the existing invoice is charged and no re-issue happens. A
+	// re-issue whose total is 0 is `paid` at once, with no charge.
+	//
+	// The answer is always `200` when no error occurred, and `status` says
+	// what happened:
+	//
+	// - `paid` — the invoice is paid.
+	// - `requires_action` — the card needs the customer (3-D Secure).
+	//   Complete it in the browser with `client_secret`, then call
+	//   `…/pay/confirm`. A later call to this endpoint while that challenge is
+	//   still open returns the **same** `client_secret`.
+	// - `processing` — a payment is in flight and there is nothing the caller
+	//   can act on (the payment provider is still processing it, an automatic
+	//   charge is under way, or another payment call for this organization is
+	//   still running). Nothing new was started; check again later. It is
+	//   also the answer when the payment provider **did not answer** after
+	//   the attempt was created (a timeout, a provider-side 5xx, a rate
+	//   limit): the attempt may still succeed, so it is reported as in
+	//   progress rather than as an error — do not start another payment
+	//   beside it; check the invoice, or call `…/pay/confirm`.
+	// - `canceled` — the payment provider reports the attempt called off
+	//   for a reason that is not a decline (the intent was canceled). Nothing
+	//   was recorded against the invoice and it can be paid again.
+	//
+	// Two concurrent calls for the same invoice produce one charge; the
+	// second answers with what it observes, which can be `requires_action` or
+	// `processing` rather than `paid`. **Treat the status set as open:**
+	// additional values may be added, and a client must treat a value it
+	// does not know as `processing`.
+	//
+	// A declined card is `402 payment_declined` with the decline code in
+	// `error.decline_code`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+	CreateInvoicePaymentWithBody(ctx context.Context, orgID OrgID, invoiceID InvoiceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateInvoicePayment Pay an issued invoice
+	//
+	// Charges the invoice's `total_cents` to the organization's **default
+	// payment method** — the caller cannot name another card. Restricted to
+	// members with the `owner` or `admin` role; API tokens are refused.
+	//
+	// **The invoice that is charged may not be the one in the URL.** If the
+	// invoice in the URL is `void` because it was re-issued, the call follows
+	// `replaced_by_invoice_id` and pays the live invoice. With a
+	// `discount_code`, the code is first redeemed for the organization and the
+	// invoice is **voided and re-issued** under the next invoice number at the
+	// discounted total, and the replacement is what is charged. In both cases
+	// the `invoice` in the response — and `error.invoice_id` in an error — is
+	// the live invoice; read the id and number from there, not from the
+	// request.
+	//
+	// A `discount_code` is only consumed once the call can proceed: with no
+	// default payment method the answer is `402 payment_method_required` and
+	// nothing is redeemed, voided or re-issued. A code that is already this
+	// organization's own active discount is accepted (so a retry after a
+	// decline with the code still in the form is not blocked). When the
+	// invoice already carries that discount, or the code discounts none of
+	// its lines, the existing invoice is charged and no re-issue happens. A
+	// re-issue whose total is 0 is `paid` at once, with no charge.
+	//
+	// The answer is always `200` when no error occurred, and `status` says
+	// what happened:
+	//
+	// - `paid` — the invoice is paid.
+	// - `requires_action` — the card needs the customer (3-D Secure).
+	//   Complete it in the browser with `client_secret`, then call
+	//   `…/pay/confirm`. A later call to this endpoint while that challenge is
+	//   still open returns the **same** `client_secret`.
+	// - `processing` — a payment is in flight and there is nothing the caller
+	//   can act on (the payment provider is still processing it, an automatic
+	//   charge is under way, or another payment call for this organization is
+	//   still running). Nothing new was started; check again later. It is
+	//   also the answer when the payment provider **did not answer** after
+	//   the attempt was created (a timeout, a provider-side 5xx, a rate
+	//   limit): the attempt may still succeed, so it is reported as in
+	//   progress rather than as an error — do not start another payment
+	//   beside it; check the invoice, or call `…/pay/confirm`.
+	// - `canceled` — the payment provider reports the attempt called off
+	//   for a reason that is not a decline (the intent was canceled). Nothing
+	//   was recorded against the invoice and it can be paid again.
+	//
+	// Two concurrent calls for the same invoice produce one charge; the
+	// second answers with what it observes, which can be `requires_action` or
+	// `processing` rather than `paid`. **Treat the status set as open:**
+	// additional values may be added, and a client must treat a value it
+	// does not know as `processing`.
+	//
+	// A declined card is `402 payment_declined` with the decline code in
+	// `error.decline_code`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+	CreateInvoicePayment(ctx context.Context, orgID OrgID, invoiceID InvoiceID, body CreateInvoicePaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConfirmInvoicePayment Confirm an invoice payment after customer authentication
+	//
+	// Called with **no request body** after the browser has completed the
+	// 3-D Secure challenge of a `requires_action` answer. The server looks
+	// up the payment it recorded for this invoice itself and marks the
+	// invoice paid only if that payment succeeded for exactly this invoice
+	// and amount — the caller supplies nothing, so an invoice can never be
+	// pointed at some other payment.
+	//
+	// Answers with the same `200` shapes as the pay endpoint (`paid`,
+	// `requires_action`, `processing`, `canceled`; the status set is open in
+	// the same way — treat a value you do not know as `processing`; a
+	// provider that does not answer is `processing`, not an error). An
+	// invoice that is already `paid` answers `200 paid`. Unlike the pay
+	// endpoint it **does not follow a re-issue**: a `void` invoice answers
+	// `409 invoice_void`, with the replacement's id in `error.invoice_id`
+	// when it has one. Same role restriction as the pay endpoint. The
+	// collection switch does not stop a confirm — it only records what a
+	// payment already is.
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay/confirm (the `ConfirmInvoicePayment` operationId).
+	ConfirmInvoicePayment(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DownloadInvoicePDF Download an invoice PDF
+	//
+	// 307 redirect when a hosted PDF exists; 404 otherwise. The API does not render or stream a PDF itself: when the invoice has a `pdf_url` the answer is a `307 Temporary Redirect` to it, and an invoice without one answers `404` (`not_found`). No invoice carries a hosted PDF today, so expect the 404 and use the invoice's own fields (`getInvoice`) to render the document.
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pdf (the `DownloadInvoicePDF` operationId).
 	DownloadInvoicePDF(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3046,6 +4194,7 @@ type ClientInterface interface {
 	// UpdateNodePoolWithBody Update a node pool
 	//
 	// Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+	// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3055,6 +4204,7 @@ type ClientInterface interface {
 	// UpdateNodePool Update a node pool
 	//
 	// Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+	// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3068,9 +4218,56 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/nodepools/{poolID}/machines (the `ListNodePoolMachines` operationId).
 	ListNodePoolMachines(ctx context.Context, orgID OrgID, clusterID ClusterID, poolID PoolID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetProxyKubeconfig Download a kubeconfig through the Norkeel API
+	//
+	// Returns a kubeconfig whose server is this API (`<API URL>/k8s/<clusterID>`), so kubectl reaches the cluster through the Norkeel API, a private cluster included, subject to the cluster's authorized networks. Every call mints a NEW token for this file: pinned to this cluster, usable only on `/k8s/<clusterID>` (it is refused on every `/api/v1` route), and expiring after the environment's token lifetime (90 days by default; `getProxyToken` returns its `expires_at`). The response's `X-Norkeel-Token-Id` header carries the token's id, for `getProxyToken` and `revokeProxyToken`; the token is also listed, and revocable by an admin, under API tokens. Downloadable while the cluster is still provisioning: the file starts working when the cluster does. Answers 503 where kubectl through the Norkeel API is not enabled.
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-kubeconfig (the `GetProxyKubeconfig` operationId).
+	GetProxyKubeconfig(ctx context.Context, orgID OrgID, clusterID ClusterID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeProxyToken Revoke a downloaded kubeconfig's token
+	//
+	// Revokes the token of one `getProxyKubeconfig` download: new requests with the file are refused within 30 seconds by default, and a watch, exec or port-forward stream already open may outlive that. Open for the role that may download one, so whoever can mint a kubeconfig can take it back. An expired token can be revoked too. 404 for any id that is not the token of a kubeconfig downloaded for this cluster, and for one already revoked. Available whether or not kubectl through the Norkeel API is enabled.
+	//
+	// Corresponds with DELETE /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `RevokeProxyToken` operationId).
+	RevokeProxyToken(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetProxyToken Read a downloaded kubeconfig's token
+	//
+	// Whether the token of one `getProxyKubeconfig` download still works. 404 once it is revoked or expired, and for any id that is not the token of a kubeconfig downloaded for this cluster. Available whether or not kubectl through the Norkeel API is enabled.
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `GetProxyToken` operationId).
+	GetProxyToken(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// StreamClusterSystemEvents Stream cluster system events (SSE)
 	//
-	// Server-Sent Events stream of harvested system events (CAPI Machine and Proxmox task activity) for the cluster. Returns `503` when the event harvester is disabled.
+	// Server-Sent Events stream of the cluster's lifecycle events. On connect
+	// the stream replays the cluster's events from the current billing period
+	// (oldest first), then delivers new events live.
+	//
+	// Two kinds of event are served:
+	//
+	// - Control-plane component lifecycle:
+	//   `ControlPlaneComponentCreated`, `ControlPlaneComponentDeleted`,
+	//   `ControlPlaneComponentRestarted`, with a summary such as
+	//   `API server deleted`, `Controller manager restarted` or
+	//   `Scheduler created`.
+	// - Node lifecycle: `NodeCreated`, `NodeDeleted`, `NodeReady`,
+	//   `NodeNotReady`, with a summary such as `node <name> Ready`
+	//   or `node created`.
+	//
+	// Each event is one SSE frame `id: <seq>`, `event: system_event`, and a
+	// `data:` line holding a JSON object with the fields `seq` (integer,
+	// increasing), `id` (UUID), `source`, `cluster_id`, `node` (present only
+	// on node events: the cluster's own node name), `event_type`, `status`,
+	// `event_time` (RFC 3339), `summary`, and the optional `correlation_id`
+	// (an opaque string; do not parse it). Optional fields are omitted when
+	// empty. A `: keepalive` comment is sent every 20 seconds.
+	//
+	// Platform-internal activity (how and where the control plane and the
+	// nodes' virtual machines are run) is not exposed on this stream.
+	//
+	// Returns `503` when the event harvester is disabled.
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/system-events (the `StreamClusterSystemEvents` operationId).
 	StreamClusterSystemEvents(ctx context.Context, orgID OrgID, clusterID ClusterID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3078,7 +4275,7 @@ type ClientInterface interface {
 	// UpgradeClusterWithBody Upgrade a cluster's Kubernetes version
 	//
 	// Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3088,7 +4285,7 @@ type ClientInterface interface {
 	// UpgradeCluster Upgrade a cluster's Kubernetes version
 	//
 	// Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3099,7 +4296,7 @@ type ClientInterface interface {
 	//
 	// Read-only inventory of the cluster's PersistentVolumes, read from the organization's `StorageInventory` on the management cluster (nothing here calls the tenant cluster's own apiserver, and there is no delete path — volume lifecycle stays a `kubectl delete pvc` inside the tenant).
 	//
-	// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: `aether-block` volumes bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), `aether-shared` volumes bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
+	// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: block volumes (`aether-block`, or `norkeel-block` on clusters created since the Norkeel rename) bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), shared volumes (`aether-shared` / `norkeel-shared`) bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
 	//
 	// When the management read fails, the snapshot is stale or not Ready, or the cluster is not provisioned far enough to be identified, `inventory_available` is `false` and `volumes` is an empty array: "you have no volumes" and "we could not look" are different answers.
 	//
@@ -3113,6 +4310,8 @@ type ClientInterface interface {
 
 	// CreateMemberWithBody Invite an organization member
 	//
+	// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
@@ -3120,12 +4319,16 @@ type ClientInterface interface {
 
 	// CreateMember Invite an organization member
 	//
+	// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
 	CreateMember(ctx context.Context, orgID OrgID, body CreateMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMember Remove an organization member
+	//
+	// Removes a member. Requires the `admin` role. Removing an owner requires an `owner` login or an organization API token with role `admin` — an admin login is refused with `403` `insufficient_role`. Removing the organization's last owner is refused with `409` `last_owner`.
 	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID}/members/{memberID} (the `DeleteMember` operationId).
 	DeleteMember(ctx context.Context, orgID OrgID, memberID MemberID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3137,12 +4340,16 @@ type ClientInterface interface {
 
 	// UpdateMemberWithBody Update an organization member's role
 	//
+	// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/v1/organizations/{orgID}/members/{memberID} (the `UpdateMember` operationId).
 	UpdateMemberWithBody(ctx context.Context, orgID OrgID, memberID MemberID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMember Update an organization member's role
+	//
+	// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3151,19 +4358,21 @@ type ClientInterface interface {
 
 	// DisableRegistry Disable the organization's registry
 	//
+	// Revokes every robot credential of the registry. The organization keeps its Harbor project, and its repositories unless `purge` is set, so a later enable returns to it. If Harbor refuses to revoke a credential, the call answers 502 and the registry stays enabled; retry it. Deleting the organization tries to revoke the credentials at once; a credential Harbor refuses to revoke then stays valid until the cleanup job, which retries each one, revokes it. The project, repositories included, is removed shortly after, retrying until Harbor allows it; until then no other organization can take the project's name.
+	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID}/registry (the `DisableRegistry` operationId).
 	DisableRegistry(ctx context.Context, orgID OrgID, params *DisableRegistryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRegistry Get the organization's registry
 	//
-	// Returns the registry record, or `{"enabled": false}` when no registry has been provisioned for the organization.
+	// Returns the registry record, or `{"enabled": false}` when the organization's registry is not enabled: never enabled, or disabled since.
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/registry (the `GetRegistry` operationId).
 	GetRegistry(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnableRegistry Enable the organization's registry
 	//
-	// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response.
+	// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response. A registry that was disabled is re-enabled on the Harbor project it had, with the repositories still in it. 409 means the registry is already enabled (`robot_exists`), or that the Harbor project a new registry would get already exists (`registry_project_exists`), which only support can resolve. A new registry's project name is reserved for the organization before the project is created, so an enable that fails part-way (503) can simply be retried.
 	//
 	// Corresponds with POST /api/v1/organizations/{orgID}/registry (the `EnableRegistry` operationId).
 	EnableRegistry(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3220,6 +4429,8 @@ type ClientInterface interface {
 
 	// ListRepositories List registry repositories
 	//
+	// The list is empty when the registry is not enabled. A registry disabled while its list is being read answers 404 `no_registry`.
+	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/registry/repositories (the `ListRepositories` operationId).
 	ListRepositories(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3272,6 +4483,8 @@ type ClientInterface interface {
 	DeleteRobotAccount(ctx context.Context, orgID OrgID, accountID AccountID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateRobot Rotate the registry's default robot credential
+	//
+	// Revokes the current robot credential, then issues a new one. If Harbor refuses to revoke the current credential, the call answers 502 and keeps it, with no new one issued; retry it.
 	//
 	// Corresponds with POST /api/v1/organizations/{orgID}/registry/robot/rotate (the `RotateRobot` operationId).
 	RotateRobot(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3483,6 +4696,84 @@ type ClientInterface interface {
 	ListRegions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
+// AdminGetDunning Get an organization's unpaid-invoice sequence
+//
+// Returns the pause, the suspension mark and the live episode of one organization's unpaid-invoice sequence, with the reason its last step did not complete when there is one. `episode` is `null` when no episode is live. Requires the `platform-admin` or `platform-operator` realm role.
+//
+// Corresponds with GET /api/v1/admin/organizations/{orgID}/dunning (the `AdminGetDunning` operationId).
+func (c *Client) AdminGetDunning(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminGetDunningRequest(c.Server, orgID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminCancelDunning Call an organization's unpaid-invoice sequence off
+//
+// Records the request to end the organization's live episode without payment. The request is carried out within about a minute: if the organization's node pools were scaled to zero they are restored (a fixed pool to the size it had, an autoscaling pool to at least the node minimum its CPU and memory budget derives), and only then is the episode marked cancelled. The invoice stays unpaid and starts no new episode. A repeated request keeps the first one.
+//
+// The request is recorded in the admin audit log. Requires the `platform-admin` realm role.
+//
+// Corresponds with POST /api/v1/admin/organizations/{orgID}/dunning/cancel (the `AdminCancelDunning` operationId).
+func (c *Client) AdminCancelDunning(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminCancelDunningRequest(c.Server, orgID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminSetDunningPauseWithBody Pause or resume an organization's unpaid-invoice sequence
+//
+// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+//
+// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+func (c *Client) AdminSetDunningPauseWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminSetDunningPauseRequestWithBody(c.Server, orgID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminSetDunningPause Pause or resume an organization's unpaid-invoice sequence
+//
+// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+//
+// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+func (c *Client) AdminSetDunningPause(ctx context.Context, orgID OrgID, body AdminSetDunningPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminSetDunningPauseRequest(c.Server, orgID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AdminGetSharedStorageQuota Get an organization's shared-storage quota
 //
 // Returns the org's configured shared-storage (CephFS) cap alongside the platform default and, when the management cluster can be reached, the quota ceph is actually enforcing and the bytes already written. The observation is best-effort: an unreachable management cluster leaves both observed members `null` rather than failing the request. Requires the `platform-admin` realm role.
@@ -3536,6 +4827,48 @@ func (c *Client) AdminSetSharedStorageQuotaWithBody(ctx context.Context, orgID O
 // Corresponds with PUT /api/v1/admin/organizations/{orgID}/storage-quota (the `AdminSetSharedStorageQuota` operationId).
 func (c *Client) AdminSetSharedStorageQuota(ctx context.Context, orgID OrgID, body AdminSetSharedStorageQuotaJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAdminSetSharedStorageQuotaRequest(c.Server, orgID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminCreateTicketWithBody Open a ticket for an organization as provider
+//
+// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+//
+// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+func (c *Client) AdminCreateTicketWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminCreateTicketRequestWithBody(c.Server, orgID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdminCreateTicket Open a ticket for an organization as provider
+//
+// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+//
+// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+func (c *Client) AdminCreateTicket(ctx context.Context, orgID OrgID, body AdminCreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdminCreateTicketRequest(c.Server, orgID, body)
 	if err != nil {
 		return nil, err
 	}
@@ -3838,7 +5171,7 @@ func (c *Client) AdminWhoami(ctx context.Context, reqEditors ...RequestEditorFn)
 //
 // The Kubernetes versions a cluster can currently be created on or
 // upgraded to. **Public — no authentication required**, so the pre-login
-// portal wizard can populate its picker. Subject to the global rate limit.
+// Bridge wizard can populate its picker. Subject to the global rate limit.
 //
 // This endpoint is the authoritative source for that picker: a version
 // absent from this list is rejected by cluster creation and by upgrade
@@ -3846,7 +5179,7 @@ func (c *Client) AdminWhoami(ctx context.Context, reqEditors ...RequestEditorFn)
 //
 // Each `version` is a **minor** (`"1.37"`), not a full patch version.
 // Create and upgrade accept either form — a bare minor resolves to the
-// latest patch Aether has verified for it, and a full
+// latest patch Norkeel has verified for it, and a full
 // `MAJOR.MINOR.PATCH` is accepted when its minor is offered and the patch
 // is one this platform has resolved (at or below the minor's current
 // `patch`); otherwise `422`.
@@ -3869,7 +5202,7 @@ func (c *Client) AdminWhoami(ctx context.Context, reqEditors ...RequestEditorFn)
 //     patch of an offered minor is runnable by that image, so the cap never
 //     refuses a patch of a minor this endpoint lists.
 //
-// aether-operator accepts the uncapped upstream window, so everything
+// The cluster operator accepts the uncapped upstream window, so everything
 // offered here is provisionable by construction — both components read
 // the same resolver (`github.com/plane-shift/k8s-versions-go`) rather
 // than each deriving a window of its own.
@@ -3890,6 +5223,44 @@ func (c *Client) AdminWhoami(ctx context.Context, reqEditors ...RequestEditorFn)
 // Corresponds with GET /api/v1/k8s-versions (the `ListK8sVersions` operationId).
 func (c *Client) ListK8sVersions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListK8sVersionsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptMemberInviteWithBody Accept a pending member invite with its proof
+//
+// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+func (c *Client) AcceptMemberInviteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptMemberInviteRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptMemberInvite Accept a pending member invite with its proof
+//
+// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+func (c *Client) AcceptMemberInvite(ctx context.Context, body AcceptMemberInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptMemberInviteRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -3953,6 +5324,8 @@ func (c *Client) CreateOrganization(ctx context.Context, body CreateOrganization
 
 // DeleteOrganization Delete an organization
 //
+// Deletes the organization. Requires an `owner` or `admin` Bridge login; a `member` or `viewer` is refused with `403` `insufficient_role`, and API tokens are refused with `403` `token_not_permitted`.
+//
 // Corresponds with DELETE /api/v1/organizations/{orgID} (the `DeleteOrganization` operationId).
 func (c *Client) DeleteOrganization(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteOrganizationRequest(c.Server, orgID)
@@ -3983,6 +5356,8 @@ func (c *Client) GetOrganization(ctx context.Context, orgID OrgID, reqEditors ..
 
 // UpdateOrganizationWithBody Update an organization
 //
+// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/v1/organizations/{orgID} (the `UpdateOrganization` operationId).
@@ -3999,6 +5374,8 @@ func (c *Client) UpdateOrganizationWithBody(ctx context.Context, orgID OrgID, co
 }
 
 // UpdateOrganization Update an organization
+//
+// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4017,6 +5394,8 @@ func (c *Client) UpdateOrganization(ctx context.Context, orgID OrgID, body Updat
 
 // ListApiTokens List API tokens
 //
+// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+//
 // Corresponds with GET /api/v1/organizations/{orgID}/api-tokens (the `ListApiTokens` operationId).
 func (c *Client) ListApiTokens(ctx context.Context, orgID OrgID, params *ListApiTokensParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListApiTokensRequest(c.Server, orgID, params)
@@ -4032,7 +5411,7 @@ func (c *Client) ListApiTokens(ctx context.Context, orgID OrgID, params *ListApi
 
 // CreateApiTokenWithBody Create an API token
 //
-// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 //
 // Takes any type of body and a specified content type.
 //
@@ -4051,7 +5430,7 @@ func (c *Client) CreateApiTokenWithBody(ctx context.Context, orgID OrgID, conten
 
 // CreateApiToken Create an API token
 //
-// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4070,6 +5449,8 @@ func (c *Client) CreateApiToken(ctx context.Context, orgID OrgID, body CreateApi
 
 // DeleteApiToken Revoke an API token
 //
+// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+//
 // Corresponds with DELETE /api/v1/organizations/{orgID}/api-tokens/{tokenID} (the `DeleteApiToken` operationId).
 func (c *Client) DeleteApiToken(ctx context.Context, orgID OrgID, tokenID TokenID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiTokenRequest(c.Server, orgID, tokenID)
@@ -4084,6 +5465,8 @@ func (c *Client) DeleteApiToken(ctx context.Context, orgID OrgID, tokenID TokenI
 }
 
 // GetApiToken Get an API token's metadata
+//
+// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/api-tokens/{tokenID} (the `GetApiToken` operationId).
 func (c *Client) GetApiToken(ctx context.Context, orgID OrgID, tokenID TokenID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4115,7 +5498,7 @@ func (c *Client) ListAuditLog(ctx context.Context, orgID OrgID, params *ListAudi
 
 // GetCostBreakdown Get the authoritative month-to-date cost breakdown
 //
-// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced autoscaling usage aggregated per node pool and resource type, with a reconciled subtotal in euros. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each autoscaling line carries the server-computed unit_price_eur and amount_eur.
+// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced usage — **one line per node pool, resource type and node size, at list price** — with a reconciled subtotal in euros. A pool whose node size changed during the month therefore yields one line per size for the resource that changed; `quantity` on each line is still size × hours (`node_size` × `node_hours`). Storage usage (registry and persistent volumes) rides the same list and has no node dimension. The lines are at list price: `gross_amount_eur` equals `amount_eur` and `discount_eur` is 0 here, because an organization's discount is priced into the invoice when it is issued, not into this month-to-date view. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each usage line carries the server-computed unit_price_eur (per resource-hour), unit_price_month_eur (the rate card's per-unit monthly price) and amount_eur.
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/billing/breakdown (the `GetCostBreakdown` operationId).
 func (c *Client) GetCostBreakdown(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4217,6 +5600,78 @@ func (c *Client) GetDailySpend(ctx context.Context, orgID OrgID, reqEditors ...R
 	return c.Client.Do(req)
 }
 
+// GetCurrentDiscount Get the organization's current discount
+//
+// Returns an object whose `current` member is the discount the organization holds right now, or `null` when it holds none (the body itself is never `null`; `current` is always present). An organization has at most one active discount; a revoked, superseded or expired one is not returned. Restricted to members with the `owner` or `admin` role — the grant names the member who redeemed it — and API tokens are refused.
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/billing/discounts (the `GetCurrentDiscount` operationId).
+func (c *Client) GetCurrentDiscount(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCurrentDiscountRequest(c.Server, orgID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RedeemDiscountWithBody Redeem a discount code
+//
+// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+func (c *Client) RedeemDiscountWithBody(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRedeemDiscountRequestWithBody(c.Server, orgID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RedeemDiscount Redeem a discount code
+//
+// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+func (c *Client) RedeemDiscount(ctx context.Context, orgID OrgID, body RedeemDiscountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRedeemDiscountRequest(c.Server, orgID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDunningStatus Get the org's unpaid-invoice status
+//
+// Returns the unpaid-invoice sequence that is running for the organization, or `null` when none is: the invoice it is about and the two dates the organization was given, the day its worker node pools are scaled to zero and the day its clusters are deleted. Paying the invoice ends the sequence at any point and restores the node pools. A sequence appears here from the moment its overdue notice was sent, and no longer once its invoice is paid.
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/billing/dunning (the `GetDunningStatus` operationId).
+func (c *Client) GetDunningStatus(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDunningStatusRequest(c.Server, orgID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListInvoices List invoices
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/billing/invoices (the `ListInvoices` operationId).
@@ -4247,7 +5702,182 @@ func (c *Client) GetInvoice(ctx context.Context, orgID OrgID, invoiceID InvoiceI
 	return c.Client.Do(req)
 }
 
+// CreateInvoicePaymentWithBody Pay an issued invoice
+//
+// Charges the invoice's `total_cents` to the organization's **default
+// payment method** — the caller cannot name another card. Restricted to
+// members with the `owner` or `admin` role; API tokens are refused.
+//
+// **The invoice that is charged may not be the one in the URL.** If the
+// invoice in the URL is `void` because it was re-issued, the call follows
+// `replaced_by_invoice_id` and pays the live invoice. With a
+// `discount_code`, the code is first redeemed for the organization and the
+// invoice is **voided and re-issued** under the next invoice number at the
+// discounted total, and the replacement is what is charged. In both cases
+// the `invoice` in the response — and `error.invoice_id` in an error — is
+// the live invoice; read the id and number from there, not from the
+// request.
+//
+// A `discount_code` is only consumed once the call can proceed: with no
+// default payment method the answer is `402 payment_method_required` and
+// nothing is redeemed, voided or re-issued. A code that is already this
+// organization's own active discount is accepted (so a retry after a
+// decline with the code still in the form is not blocked). When the
+// invoice already carries that discount, or the code discounts none of
+// its lines, the existing invoice is charged and no re-issue happens. A
+// re-issue whose total is 0 is `paid` at once, with no charge.
+//
+// The answer is always `200` when no error occurred, and `status` says
+// what happened:
+//
+//   - `paid` — the invoice is paid.
+//   - `requires_action` — the card needs the customer (3-D Secure).
+//     Complete it in the browser with `client_secret`, then call
+//     `…/pay/confirm`. A later call to this endpoint while that challenge is
+//     still open returns the **same** `client_secret`.
+//   - `processing` — a payment is in flight and there is nothing the caller
+//     can act on (the payment provider is still processing it, an automatic
+//     charge is under way, or another payment call for this organization is
+//     still running). Nothing new was started; check again later. It is
+//     also the answer when the payment provider **did not answer** after
+//     the attempt was created (a timeout, a provider-side 5xx, a rate
+//     limit): the attempt may still succeed, so it is reported as in
+//     progress rather than as an error — do not start another payment
+//     beside it; check the invoice, or call `…/pay/confirm`.
+//   - `canceled` — the payment provider reports the attempt called off
+//     for a reason that is not a decline (the intent was canceled). Nothing
+//     was recorded against the invoice and it can be paid again.
+//
+// Two concurrent calls for the same invoice produce one charge; the
+// second answers with what it observes, which can be `requires_action` or
+// `processing` rather than `paid`. **Treat the status set as open:**
+// additional values may be added, and a client must treat a value it
+// does not know as `processing`.
+//
+// A declined card is `402 payment_declined` with the decline code in
+// `error.decline_code`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+func (c *Client) CreateInvoicePaymentWithBody(ctx context.Context, orgID OrgID, invoiceID InvoiceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateInvoicePaymentRequestWithBody(c.Server, orgID, invoiceID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateInvoicePayment Pay an issued invoice
+//
+// Charges the invoice's `total_cents` to the organization's **default
+// payment method** — the caller cannot name another card. Restricted to
+// members with the `owner` or `admin` role; API tokens are refused.
+//
+// **The invoice that is charged may not be the one in the URL.** If the
+// invoice in the URL is `void` because it was re-issued, the call follows
+// `replaced_by_invoice_id` and pays the live invoice. With a
+// `discount_code`, the code is first redeemed for the organization and the
+// invoice is **voided and re-issued** under the next invoice number at the
+// discounted total, and the replacement is what is charged. In both cases
+// the `invoice` in the response — and `error.invoice_id` in an error — is
+// the live invoice; read the id and number from there, not from the
+// request.
+//
+// A `discount_code` is only consumed once the call can proceed: with no
+// default payment method the answer is `402 payment_method_required` and
+// nothing is redeemed, voided or re-issued. A code that is already this
+// organization's own active discount is accepted (so a retry after a
+// decline with the code still in the form is not blocked). When the
+// invoice already carries that discount, or the code discounts none of
+// its lines, the existing invoice is charged and no re-issue happens. A
+// re-issue whose total is 0 is `paid` at once, with no charge.
+//
+// The answer is always `200` when no error occurred, and `status` says
+// what happened:
+//
+//   - `paid` — the invoice is paid.
+//   - `requires_action` — the card needs the customer (3-D Secure).
+//     Complete it in the browser with `client_secret`, then call
+//     `…/pay/confirm`. A later call to this endpoint while that challenge is
+//     still open returns the **same** `client_secret`.
+//   - `processing` — a payment is in flight and there is nothing the caller
+//     can act on (the payment provider is still processing it, an automatic
+//     charge is under way, or another payment call for this organization is
+//     still running). Nothing new was started; check again later. It is
+//     also the answer when the payment provider **did not answer** after
+//     the attempt was created (a timeout, a provider-side 5xx, a rate
+//     limit): the attempt may still succeed, so it is reported as in
+//     progress rather than as an error — do not start another payment
+//     beside it; check the invoice, or call `…/pay/confirm`.
+//   - `canceled` — the payment provider reports the attempt called off
+//     for a reason that is not a decline (the intent was canceled). Nothing
+//     was recorded against the invoice and it can be paid again.
+//
+// Two concurrent calls for the same invoice produce one charge; the
+// second answers with what it observes, which can be `requires_action` or
+// `processing` rather than `paid`. **Treat the status set as open:**
+// additional values may be added, and a client must treat a value it
+// does not know as `processing`.
+//
+// A declined card is `402 payment_declined` with the decline code in
+// `error.decline_code`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+func (c *Client) CreateInvoicePayment(ctx context.Context, orgID OrgID, invoiceID InvoiceID, body CreateInvoicePaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateInvoicePaymentRequest(c.Server, orgID, invoiceID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ConfirmInvoicePayment Confirm an invoice payment after customer authentication
+//
+// Called with **no request body** after the browser has completed the
+// 3-D Secure challenge of a `requires_action` answer. The server looks
+// up the payment it recorded for this invoice itself and marks the
+// invoice paid only if that payment succeeded for exactly this invoice
+// and amount — the caller supplies nothing, so an invoice can never be
+// pointed at some other payment.
+//
+// Answers with the same `200` shapes as the pay endpoint (`paid`,
+// `requires_action`, `processing`, `canceled`; the status set is open in
+// the same way — treat a value you do not know as `processing`; a
+// provider that does not answer is `processing`, not an error). An
+// invoice that is already `paid` answers `200 paid`. Unlike the pay
+// endpoint it **does not follow a re-issue**: a `void` invoice answers
+// `409 invoice_void`, with the replacement's id in `error.invoice_id`
+// when it has one. Same role restriction as the pay endpoint. The
+// collection switch does not stop a confirm — it only records what a
+// payment already is.
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay/confirm (the `ConfirmInvoicePayment` operationId).
+func (c *Client) ConfirmInvoicePayment(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmInvoicePaymentRequest(c.Server, orgID, invoiceID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DownloadInvoicePDF Download an invoice PDF
+//
+// 307 redirect when a hosted PDF exists; 404 otherwise. The API does not render or stream a PDF itself: when the invoice has a `pdf_url` the answer is a `307 Temporary Redirect` to it, and an invoice without one answers `404` (`not_found`). No invoice carries a hosted PDF today, so expect the 404 and use the invoice's own fields (`getInvoice`) to render the document.
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pdf (the `DownloadInvoicePDF` operationId).
 func (c *Client) DownloadInvoicePDF(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4684,6 +6314,7 @@ func (c *Client) GetNodePool(ctx context.Context, orgID OrgID, clusterID Cluster
 // UpdateNodePoolWithBody Update a node pool
 //
 // Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4703,6 +6334,7 @@ func (c *Client) UpdateNodePoolWithBody(ctx context.Context, orgID OrgID, cluste
 // UpdateNodePool Update a node pool
 //
 // Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4736,9 +6368,86 @@ func (c *Client) ListNodePoolMachines(ctx context.Context, orgID OrgID, clusterI
 	return c.Client.Do(req)
 }
 
+// GetProxyKubeconfig Download a kubeconfig through the Norkeel API
+//
+// Returns a kubeconfig whose server is this API (`<API URL>/k8s/<clusterID>`), so kubectl reaches the cluster through the Norkeel API, a private cluster included, subject to the cluster's authorized networks. Every call mints a NEW token for this file: pinned to this cluster, usable only on `/k8s/<clusterID>` (it is refused on every `/api/v1` route), and expiring after the environment's token lifetime (90 days by default; `getProxyToken` returns its `expires_at`). The response's `X-Norkeel-Token-Id` header carries the token's id, for `getProxyToken` and `revokeProxyToken`; the token is also listed, and revocable by an admin, under API tokens. Downloadable while the cluster is still provisioning: the file starts working when the cluster does. Answers 503 where kubectl through the Norkeel API is not enabled.
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-kubeconfig (the `GetProxyKubeconfig` operationId).
+func (c *Client) GetProxyKubeconfig(ctx context.Context, orgID OrgID, clusterID ClusterID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProxyKubeconfigRequest(c.Server, orgID, clusterID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeProxyToken Revoke a downloaded kubeconfig's token
+//
+// Revokes the token of one `getProxyKubeconfig` download: new requests with the file are refused within 30 seconds by default, and a watch, exec or port-forward stream already open may outlive that. Open for the role that may download one, so whoever can mint a kubeconfig can take it back. An expired token can be revoked too. 404 for any id that is not the token of a kubeconfig downloaded for this cluster, and for one already revoked. Available whether or not kubectl through the Norkeel API is enabled.
+//
+// Corresponds with DELETE /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `RevokeProxyToken` operationId).
+func (c *Client) RevokeProxyToken(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeProxyTokenRequest(c.Server, orgID, clusterID, tokenID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetProxyToken Read a downloaded kubeconfig's token
+//
+// Whether the token of one `getProxyKubeconfig` download still works. 404 once it is revoked or expired, and for any id that is not the token of a kubeconfig downloaded for this cluster. Available whether or not kubectl through the Norkeel API is enabled.
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `GetProxyToken` operationId).
+func (c *Client) GetProxyToken(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProxyTokenRequest(c.Server, orgID, clusterID, tokenID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // StreamClusterSystemEvents Stream cluster system events (SSE)
 //
-// Server-Sent Events stream of harvested system events (CAPI Machine and Proxmox task activity) for the cluster. Returns `503` when the event harvester is disabled.
+// Server-Sent Events stream of the cluster's lifecycle events. On connect
+// the stream replays the cluster's events from the current billing period
+// (oldest first), then delivers new events live.
+//
+// Two kinds of event are served:
+//
+//   - Control-plane component lifecycle:
+//     `ControlPlaneComponentCreated`, `ControlPlaneComponentDeleted`,
+//     `ControlPlaneComponentRestarted`, with a summary such as
+//     `API server deleted`, `Controller manager restarted` or
+//     `Scheduler created`.
+//   - Node lifecycle: `NodeCreated`, `NodeDeleted`, `NodeReady`,
+//     `NodeNotReady`, with a summary such as `node <name> Ready`
+//     or `node created`.
+//
+// Each event is one SSE frame `id: <seq>`, `event: system_event`, and a
+// `data:` line holding a JSON object with the fields `seq` (integer,
+// increasing), `id` (UUID), `source`, `cluster_id`, `node` (present only
+// on node events: the cluster's own node name), `event_type`, `status`,
+// `event_time` (RFC 3339), `summary`, and the optional `correlation_id`
+// (an opaque string; do not parse it). Optional fields are omitted when
+// empty. A `: keepalive` comment is sent every 20 seconds.
+//
+// Platform-internal activity (how and where the control plane and the
+// nodes' virtual machines are run) is not exposed on this stream.
+//
+// Returns `503` when the event harvester is disabled.
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/system-events (the `StreamClusterSystemEvents` operationId).
 func (c *Client) StreamClusterSystemEvents(ctx context.Context, orgID OrgID, clusterID ClusterID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4756,7 +6465,7 @@ func (c *Client) StreamClusterSystemEvents(ctx context.Context, orgID OrgID, clu
 // UpgradeClusterWithBody Upgrade a cluster's Kubernetes version
 //
 // Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4776,7 +6485,7 @@ func (c *Client) UpgradeClusterWithBody(ctx context.Context, orgID OrgID, cluste
 // UpgradeCluster Upgrade a cluster's Kubernetes version
 //
 // Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4797,7 +6506,7 @@ func (c *Client) UpgradeCluster(ctx context.Context, orgID OrgID, clusterID Clus
 //
 // Read-only inventory of the cluster's PersistentVolumes, read from the organization's `StorageInventory` on the management cluster (nothing here calls the tenant cluster's own apiserver, and there is no delete path — volume lifecycle stays a `kubectl delete pvc` inside the tenant).
 //
-// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: `aether-block` volumes bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), `aether-shared` volumes bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
+// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: block volumes (`aether-block`, or `norkeel-block` on clusters created since the Norkeel rename) bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), shared volumes (`aether-shared` / `norkeel-shared`) bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
 //
 // When the management read fails, the snapshot is stale or not Ready, or the cluster is not provisioned far enough to be identified, `inventory_available` is `false` and `volumes` is an empty array: "you have no volumes" and "we could not look" are different answers.
 //
@@ -4831,6 +6540,8 @@ func (c *Client) ListMembers(ctx context.Context, orgID OrgID, params *ListMembe
 
 // CreateMemberWithBody Invite an organization member
 //
+// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
@@ -4848,6 +6559,8 @@ func (c *Client) CreateMemberWithBody(ctx context.Context, orgID OrgID, contentT
 
 // CreateMember Invite an organization member
 //
+// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
@@ -4864,6 +6577,8 @@ func (c *Client) CreateMember(ctx context.Context, orgID OrgID, body CreateMembe
 }
 
 // DeleteMember Remove an organization member
+//
+// Removes a member. Requires the `admin` role. Removing an owner requires an `owner` login or an organization API token with role `admin` — an admin login is refused with `403` `insufficient_role`. Removing the organization's last owner is refused with `409` `last_owner`.
 //
 // Corresponds with DELETE /api/v1/organizations/{orgID}/members/{memberID} (the `DeleteMember` operationId).
 func (c *Client) DeleteMember(ctx context.Context, orgID OrgID, memberID MemberID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4895,6 +6610,8 @@ func (c *Client) GetMember(ctx context.Context, orgID OrgID, memberID MemberID, 
 
 // UpdateMemberWithBody Update an organization member's role
 //
+// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/v1/organizations/{orgID}/members/{memberID} (the `UpdateMember` operationId).
@@ -4911,6 +6628,8 @@ func (c *Client) UpdateMemberWithBody(ctx context.Context, orgID OrgID, memberID
 }
 
 // UpdateMember Update an organization member's role
+//
+// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4929,6 +6648,8 @@ func (c *Client) UpdateMember(ctx context.Context, orgID OrgID, memberID MemberI
 
 // DisableRegistry Disable the organization's registry
 //
+// Revokes every robot credential of the registry. The organization keeps its Harbor project, and its repositories unless `purge` is set, so a later enable returns to it. If Harbor refuses to revoke a credential, the call answers 502 and the registry stays enabled; retry it. Deleting the organization tries to revoke the credentials at once; a credential Harbor refuses to revoke then stays valid until the cleanup job, which retries each one, revokes it. The project, repositories included, is removed shortly after, retrying until Harbor allows it; until then no other organization can take the project's name.
+//
 // Corresponds with DELETE /api/v1/organizations/{orgID}/registry (the `DisableRegistry` operationId).
 func (c *Client) DisableRegistry(ctx context.Context, orgID OrgID, params *DisableRegistryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDisableRegistryRequest(c.Server, orgID, params)
@@ -4944,7 +6665,7 @@ func (c *Client) DisableRegistry(ctx context.Context, orgID OrgID, params *Disab
 
 // GetRegistry Get the organization's registry
 //
-// Returns the registry record, or `{"enabled": false}` when no registry has been provisioned for the organization.
+// Returns the registry record, or `{"enabled": false}` when the organization's registry is not enabled: never enabled, or disabled since.
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/registry (the `GetRegistry` operationId).
 func (c *Client) GetRegistry(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4961,7 +6682,7 @@ func (c *Client) GetRegistry(ctx context.Context, orgID OrgID, reqEditors ...Req
 
 // EnableRegistry Enable the organization's registry
 //
-// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response.
+// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response. A registry that was disabled is re-enabled on the Harbor project it had, with the repositories still in it. 409 means the registry is already enabled (`robot_exists`), or that the Harbor project a new registry would get already exists (`registry_project_exists`), which only support can resolve. A new registry's project name is reserved for the organization before the project is created, so an enable that fails part-way (503) can simply be retried.
 //
 // Corresponds with POST /api/v1/organizations/{orgID}/registry (the `EnableRegistry` operationId).
 func (c *Client) EnableRegistry(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5108,6 +6829,8 @@ func (c *Client) RunCleanupPolicy(ctx context.Context, orgID OrgID, policyID Pol
 
 // ListRepositories List registry repositories
 //
+// The list is empty when the registry is not enabled. A registry disabled while its list is being read answers 404 `no_registry`.
+//
 // Corresponds with GET /api/v1/organizations/{orgID}/registry/repositories (the `ListRepositories` operationId).
 func (c *Client) ListRepositories(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRepositoriesRequest(c.Server, orgID)
@@ -5250,6 +6973,8 @@ func (c *Client) DeleteRobotAccount(ctx context.Context, orgID OrgID, accountID 
 }
 
 // RotateRobot Rotate the registry's default robot credential
+//
+// Revokes the current robot credential, then issues a new one. If Harbor refuses to revoke the current credential, the call answers 502 and keeps it, with no new one issued; retry it.
 //
 // Corresponds with POST /api/v1/organizations/{orgID}/registry/robot/rotate (the `RotateRobot` operationId).
 func (c *Client) RotateRobot(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5710,6 +7435,121 @@ func (c *Client) ListRegions(ctx context.Context, reqEditors ...RequestEditorFn)
 	return c.Client.Do(req)
 }
 
+// NewAdminGetDunningRequest constructs an http.Request for the AdminGetDunning method
+func NewAdminGetDunningRequest(server string, orgID OrgID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/organizations/" + pathParam0 + "/dunning"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminCancelDunningRequest constructs an http.Request for the AdminCancelDunning method
+func NewAdminCancelDunningRequest(server string, orgID OrgID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/organizations/" + pathParam0 + "/dunning/cancel"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAdminSetDunningPauseRequest calls the generic AdminSetDunningPause builder with application/json body
+func NewAdminSetDunningPauseRequest(server string, orgID OrgID, body AdminSetDunningPauseJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAdminSetDunningPauseRequestWithBody(server, orgID, "application/json", bodyReader)
+}
+
+// NewAdminSetDunningPauseRequestWithBody constructs an http.Request for the AdminSetDunningPause method, with any body, and a specified content type
+func NewAdminSetDunningPauseRequestWithBody(server string, orgID OrgID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/organizations/" + pathParam0 + "/dunning/pause"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewAdminGetSharedStorageQuotaRequest constructs an http.Request for the AdminGetSharedStorageQuota method
 func NewAdminGetSharedStorageQuotaRequest(server string, orgID OrgID) (*http.Request, error) {
 	var err error
@@ -5782,6 +7622,53 @@ func NewAdminSetSharedStorageQuotaRequestWithBody(server string, orgID OrgID, co
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAdminCreateTicketRequest calls the generic AdminCreateTicket builder with application/json body
+func NewAdminCreateTicketRequest(server string, orgID OrgID, body AdminCreateTicketJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAdminCreateTicketRequestWithBody(server, orgID, "application/json", bodyReader)
+}
+
+// NewAdminCreateTicketRequestWithBody constructs an http.Request for the AdminCreateTicket method, with any body, and a specified content type
+func NewAdminCreateTicketRequestWithBody(server string, orgID OrgID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/organizations/" + pathParam0 + "/tickets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -6388,6 +8275,46 @@ func NewListK8sVersionsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewAcceptMemberInviteRequest calls the generic AcceptMemberInvite builder with application/json body
+func NewAcceptMemberInviteRequest(server string, body AcceptMemberInviteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcceptMemberInviteRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAcceptMemberInviteRequestWithBody constructs an http.Request for the AcceptMemberInvite method, with any body, and a specified content type
+func NewAcceptMemberInviteRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/member-invites/accept"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListOrganizationsRequest constructs an http.Request for the ListOrganizations method
 func NewListOrganizationsRequest(server string, params *ListOrganizationsParams) (*http.Request, error) {
 	var err error
@@ -6870,6 +8797,18 @@ func NewListAuditLogRequest(server string, orgID OrgID, params *ListAuditLogPara
 
 		}
 
+		if params.HideConnections != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hide_connections", *params.HideConnections, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -7067,6 +9006,121 @@ func NewGetDailySpendRequest(server string, orgID OrgID) (*http.Request, error) 
 	return req, nil
 }
 
+// NewGetCurrentDiscountRequest constructs an http.Request for the GetCurrentDiscount method
+func NewGetCurrentDiscountRequest(server string, orgID OrgID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/billing/discounts"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRedeemDiscountRequest calls the generic RedeemDiscount builder with application/json body
+func NewRedeemDiscountRequest(server string, orgID OrgID, body RedeemDiscountJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRedeemDiscountRequestWithBody(server, orgID, "application/json", bodyReader)
+}
+
+// NewRedeemDiscountRequestWithBody constructs an http.Request for the RedeemDiscount method, with any body, and a specified content type
+func NewRedeemDiscountRequestWithBody(server string, orgID OrgID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/billing/discounts/redeem"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDunningStatusRequest constructs an http.Request for the GetDunningStatus method
+func NewGetDunningStatusRequest(server string, orgID OrgID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/billing/dunning"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListInvoicesRequest constructs an http.Request for the ListInvoices method
 func NewListInvoicesRequest(server string, orgID OrgID, params *ListInvoicesParams) (*http.Request, error) {
 	var err error
@@ -7174,6 +9228,101 @@ func NewGetInvoiceRequest(server string, orgID OrgID, invoiceID InvoiceID) (*htt
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateInvoicePaymentRequest calls the generic CreateInvoicePayment builder with application/json body
+func NewCreateInvoicePaymentRequest(server string, orgID OrgID, invoiceID InvoiceID, body CreateInvoicePaymentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateInvoicePaymentRequestWithBody(server, orgID, invoiceID, "application/json", bodyReader)
+}
+
+// NewCreateInvoicePaymentRequestWithBody constructs an http.Request for the CreateInvoicePayment method, with any body, and a specified content type
+func NewCreateInvoicePaymentRequestWithBody(server string, orgID OrgID, invoiceID InvoiceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invoiceID", invoiceID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/billing/invoices/" + pathParam1 + "/pay"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewConfirmInvoicePaymentRequest constructs an http.Request for the ConfirmInvoicePayment method
+func NewConfirmInvoicePaymentRequest(server string, orgID OrgID, invoiceID InvoiceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invoiceID", invoiceID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/billing/invoices/" + pathParam1 + "/pay/confirm"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -8268,6 +10417,143 @@ func NewListNodePoolMachinesRequest(server string, orgID OrgID, clusterID Cluste
 	}
 
 	operationPath := "/api/v1/organizations/" + pathParam0 + "/clusters/" + pathParam1 + "/nodepools/" + pathParam2 + "/machines"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetProxyKubeconfigRequest constructs an http.Request for the GetProxyKubeconfig method
+func NewGetProxyKubeconfigRequest(server string, orgID OrgID, clusterID ClusterID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clusterID", clusterID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/clusters/" + pathParam1 + "/proxy-kubeconfig"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRevokeProxyTokenRequest constructs an http.Request for the RevokeProxyToken method
+func NewRevokeProxyTokenRequest(server string, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clusterID", clusterID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "tokenID", tokenID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/clusters/" + pathParam1 + "/proxy-tokens/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetProxyTokenRequest constructs an http.Request for the GetProxyToken method
+func NewGetProxyTokenRequest(server string, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgID", orgID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clusterID", clusterID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "tokenID", tokenID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/clusters/" + pathParam1 + "/proxy-tokens/" + pathParam2
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -10413,6 +12699,48 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// AdminGetDunningWithResponse Get an organization's unpaid-invoice sequence
+	//
+	// Returns the pause, the suspension mark and the live episode of one organization's unpaid-invoice sequence, with the reason its last step did not complete when there is one. `episode` is `null` when no episode is live. Requires the `platform-admin` or `platform-operator` realm role.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/organizations/{orgID}/dunning (the `AdminGetDunning` operationId).
+	AdminGetDunningWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*AdminGetDunningResponse, error)
+
+	// AdminCancelDunningWithResponse Call an organization's unpaid-invoice sequence off
+	//
+	// Records the request to end the organization's live episode without payment. The request is carried out within about a minute: if the organization's node pools were scaled to zero they are restored (a fixed pool to the size it had, an autoscaling pool to at least the node minimum its CPU and memory budget derives), and only then is the episode marked cancelled. The invoice stays unpaid and starts no new episode. A repeated request keeps the first one.
+	//
+	// The request is recorded in the admin audit log. Requires the `platform-admin` realm role.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/organizations/{orgID}/dunning/cancel (the `AdminCancelDunning` operationId).
+	AdminCancelDunningWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*AdminCancelDunningResponse, error)
+
+	// AdminSetDunningPauseWithBodyWithResponse Pause or resume an organization's unpaid-invoice sequence
+	//
+	// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+	//
+	// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+	AdminSetDunningPauseWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminSetDunningPauseResponse, error)
+
+	// AdminSetDunningPauseWithResponse Pause or resume an organization's unpaid-invoice sequence
+	//
+	// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+	//
+	// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+	AdminSetDunningPauseWithResponse(ctx context.Context, orgID OrgID, body AdminSetDunningPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminSetDunningPauseResponse, error)
+
 	// AdminGetSharedStorageQuotaWithResponse Get an organization's shared-storage quota
 	//
 	// Returns the org's configured shared-storage (CephFS) cap alongside the platform default and, when the management cluster can be reached, the quota ceph is actually enforcing and the bytes already written. The observation is best-effort: an unreachable management cluster leaves both observed members `null` rather than failing the request. Requires the `platform-admin` realm role.
@@ -10447,6 +12775,28 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/v1/admin/organizations/{orgID}/storage-quota (the `AdminSetSharedStorageQuota` operationId).
 	AdminSetSharedStorageQuotaWithResponse(ctx context.Context, orgID OrgID, body AdminSetSharedStorageQuotaJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminSetSharedStorageQuotaResponse, error)
+
+	// AdminCreateTicketWithBodyWithResponse Open a ticket for an organization as provider
+	//
+	// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+	//
+	// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+	AdminCreateTicketWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminCreateTicketResponse, error)
+
+	// AdminCreateTicketWithResponse Open a ticket for an organization as provider
+	//
+	// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+	//
+	// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+	AdminCreateTicketWithResponse(ctx context.Context, orgID OrgID, body AdminCreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminCreateTicketResponse, error)
 
 	// AdminGetRateCardWithResponse Get the current effective customer rate card
 	//
@@ -10596,7 +12946,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// The Kubernetes versions a cluster can currently be created on or
 	// upgraded to. **Public — no authentication required**, so the pre-login
-	// portal wizard can populate its picker. Subject to the global rate limit.
+	// Bridge wizard can populate its picker. Subject to the global rate limit.
 	//
 	// This endpoint is the authoritative source for that picker: a version
 	// absent from this list is rejected by cluster creation and by upgrade
@@ -10604,7 +12954,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Each `version` is a **minor** (`"1.37"`), not a full patch version.
 	// Create and upgrade accept either form — a bare minor resolves to the
-	// latest patch Aether has verified for it, and a full
+	// latest patch Norkeel has verified for it, and a full
 	// `MAJOR.MINOR.PATCH` is accepted when its minor is offered and the patch
 	// is one this platform has resolved (at or below the minor's current
 	// `patch`); otherwise `422`.
@@ -10627,7 +12977,7 @@ type ClientWithResponsesInterface interface {
 	//   patch of an offered minor is runnable by that image, so the cap never
 	//   refuses a patch of a minor this endpoint lists.
 	//
-	// aether-operator accepts the uncapped upstream window, so everything
+	// The cluster operator accepts the uncapped upstream window, so everything
 	// offered here is provisionable by construction — both components read
 	// the same resolver (`github.com/plane-shift/k8s-versions-go`) rather
 	// than each deriving a window of its own.
@@ -10649,6 +12999,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/k8s-versions (the `ListK8sVersions` operationId).
 	ListK8sVersionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListK8sVersionsResponse, error)
+
+	// AcceptMemberInviteWithBodyWithResponse Accept a pending member invite with its proof
+	//
+	// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+	AcceptMemberInviteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptMemberInviteResponse, error)
+
+	// AcceptMemberInviteWithResponse Accept a pending member invite with its proof
+	//
+	// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+	AcceptMemberInviteWithResponse(ctx context.Context, body AcceptMemberInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptMemberInviteResponse, error)
 
 	// ListOrganizationsWithResponse List organizations
 	//
@@ -10675,6 +13043,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOrganizationWithResponse Delete an organization
 	//
+	// Deletes the organization. Requires an `owner` or `admin` Bridge login; a `member` or `viewer` is refused with `403` `insufficient_role`, and API tokens are refused with `403` `token_not_permitted`.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID} (the `DeleteOrganization` operationId).
@@ -10689,12 +13059,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOrganizationWithBodyWithResponse Update an organization
 	//
+	// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/v1/organizations/{orgID} (the `UpdateOrganization` operationId).
 	UpdateOrganizationWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOrganizationResponse, error)
 
 	// UpdateOrganizationWithResponse Update an organization
+	//
+	// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10703,6 +13077,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListApiTokensWithResponse List API tokens
 	//
+	// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v1/organizations/{orgID}/api-tokens (the `ListApiTokens` operationId).
@@ -10710,7 +13086,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateApiTokenWithBodyWithResponse Create an API token
 	//
-	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10719,7 +13095,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateApiTokenWithResponse Create an API token
 	//
-	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+	// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10728,12 +13104,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiTokenWithResponse Revoke an API token
 	//
+	// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID}/api-tokens/{tokenID} (the `DeleteApiToken` operationId).
 	DeleteApiTokenWithResponse(ctx context.Context, orgID OrgID, tokenID TokenID, reqEditors ...RequestEditorFn) (*DeleteApiTokenResponse, error)
 
 	// GetApiTokenWithResponse Get an API token's metadata
+	//
+	// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10749,7 +13129,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCostBreakdownWithResponse Get the authoritative month-to-date cost breakdown
 	//
-	// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced autoscaling usage aggregated per node pool and resource type, with a reconciled subtotal in euros. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each autoscaling line carries the server-computed unit_price_eur and amount_eur.
+	// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced usage — **one line per node pool, resource type and node size, at list price** — with a reconciled subtotal in euros. A pool whose node size changed during the month therefore yields one line per size for the resource that changed; `quantity` on each line is still size × hours (`node_size` × `node_hours`). Storage usage (registry and persistent volumes) rides the same list and has no node dimension. The lines are at list price: `gross_amount_eur` equals `amount_eur` and `discount_eur` is 0 here, because an organization's discount is priced into the invoice when it is issued, not into this month-to-date view. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each usage line carries the server-computed unit_price_eur (per resource-hour), unit_price_month_eur (the rate card's per-unit monthly price) and amount_eur.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10799,6 +13179,42 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/daily-spend (the `GetDailySpend` operationId).
 	GetDailySpendWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*GetDailySpendResponse, error)
 
+	// GetCurrentDiscountWithResponse Get the organization's current discount
+	//
+	// Returns an object whose `current` member is the discount the organization holds right now, or `null` when it holds none (the body itself is never `null`; `current` is always present). An organization has at most one active discount; a revoked, superseded or expired one is not returned. Restricted to members with the `owner` or `admin` role — the grant names the member who redeemed it — and API tokens are refused.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/billing/discounts (the `GetCurrentDiscount` operationId).
+	GetCurrentDiscountWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*GetCurrentDiscountResponse, error)
+
+	// RedeemDiscountWithBodyWithResponse Redeem a discount code
+	//
+	// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+	RedeemDiscountWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RedeemDiscountResponse, error)
+
+	// RedeemDiscountWithResponse Redeem a discount code
+	//
+	// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+	RedeemDiscountWithResponse(ctx context.Context, orgID OrgID, body RedeemDiscountJSONRequestBody, reqEditors ...RequestEditorFn) (*RedeemDiscountResponse, error)
+
+	// GetDunningStatusWithResponse Get the org's unpaid-invoice status
+	//
+	// Returns the unpaid-invoice sequence that is running for the organization, or `null` when none is: the invoice it is about and the two dates the organization was given, the day its worker node pools are scaled to zero and the day its clusters are deleted. Paying the invoice ends the sequence at any point and restores the node pools. A sequence appears here from the moment its overdue notice was sent, and no longer once its invoice is paid.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/billing/dunning (the `GetDunningStatus` operationId).
+	GetDunningStatusWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*GetDunningStatusResponse, error)
+
 	// ListInvoicesWithResponse List invoices
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -10813,7 +13229,154 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/organizations/{orgID}/billing/invoices/{invoiceID} (the `GetInvoice` operationId).
 	GetInvoiceWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*GetInvoiceResponse, error)
 
+	// CreateInvoicePaymentWithBodyWithResponse Pay an issued invoice
+	//
+	// Charges the invoice's `total_cents` to the organization's **default
+	// payment method** — the caller cannot name another card. Restricted to
+	// members with the `owner` or `admin` role; API tokens are refused.
+	//
+	// **The invoice that is charged may not be the one in the URL.** If the
+	// invoice in the URL is `void` because it was re-issued, the call follows
+	// `replaced_by_invoice_id` and pays the live invoice. With a
+	// `discount_code`, the code is first redeemed for the organization and the
+	// invoice is **voided and re-issued** under the next invoice number at the
+	// discounted total, and the replacement is what is charged. In both cases
+	// the `invoice` in the response — and `error.invoice_id` in an error — is
+	// the live invoice; read the id and number from there, not from the
+	// request.
+	//
+	// A `discount_code` is only consumed once the call can proceed: with no
+	// default payment method the answer is `402 payment_method_required` and
+	// nothing is redeemed, voided or re-issued. A code that is already this
+	// organization's own active discount is accepted (so a retry after a
+	// decline with the code still in the form is not blocked). When the
+	// invoice already carries that discount, or the code discounts none of
+	// its lines, the existing invoice is charged and no re-issue happens. A
+	// re-issue whose total is 0 is `paid` at once, with no charge.
+	//
+	// The answer is always `200` when no error occurred, and `status` says
+	// what happened:
+	//
+	// - `paid` — the invoice is paid.
+	// - `requires_action` — the card needs the customer (3-D Secure).
+	//   Complete it in the browser with `client_secret`, then call
+	//   `…/pay/confirm`. A later call to this endpoint while that challenge is
+	//   still open returns the **same** `client_secret`.
+	// - `processing` — a payment is in flight and there is nothing the caller
+	//   can act on (the payment provider is still processing it, an automatic
+	//   charge is under way, or another payment call for this organization is
+	//   still running). Nothing new was started; check again later. It is
+	//   also the answer when the payment provider **did not answer** after
+	//   the attempt was created (a timeout, a provider-side 5xx, a rate
+	//   limit): the attempt may still succeed, so it is reported as in
+	//   progress rather than as an error — do not start another payment
+	//   beside it; check the invoice, or call `…/pay/confirm`.
+	// - `canceled` — the payment provider reports the attempt called off
+	//   for a reason that is not a decline (the intent was canceled). Nothing
+	//   was recorded against the invoice and it can be paid again.
+	//
+	// Two concurrent calls for the same invoice produce one charge; the
+	// second answers with what it observes, which can be `requires_action` or
+	// `processing` rather than `paid`. **Treat the status set as open:**
+	// additional values may be added, and a client must treat a value it
+	// does not know as `processing`.
+	//
+	// A declined card is `402 payment_declined` with the decline code in
+	// `error.decline_code`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+	CreateInvoicePaymentWithBodyWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvoicePaymentResponse, error)
+
+	// CreateInvoicePaymentWithResponse Pay an issued invoice
+	//
+	// Charges the invoice's `total_cents` to the organization's **default
+	// payment method** — the caller cannot name another card. Restricted to
+	// members with the `owner` or `admin` role; API tokens are refused.
+	//
+	// **The invoice that is charged may not be the one in the URL.** If the
+	// invoice in the URL is `void` because it was re-issued, the call follows
+	// `replaced_by_invoice_id` and pays the live invoice. With a
+	// `discount_code`, the code is first redeemed for the organization and the
+	// invoice is **voided and re-issued** under the next invoice number at the
+	// discounted total, and the replacement is what is charged. In both cases
+	// the `invoice` in the response — and `error.invoice_id` in an error — is
+	// the live invoice; read the id and number from there, not from the
+	// request.
+	//
+	// A `discount_code` is only consumed once the call can proceed: with no
+	// default payment method the answer is `402 payment_method_required` and
+	// nothing is redeemed, voided or re-issued. A code that is already this
+	// organization's own active discount is accepted (so a retry after a
+	// decline with the code still in the form is not blocked). When the
+	// invoice already carries that discount, or the code discounts none of
+	// its lines, the existing invoice is charged and no re-issue happens. A
+	// re-issue whose total is 0 is `paid` at once, with no charge.
+	//
+	// The answer is always `200` when no error occurred, and `status` says
+	// what happened:
+	//
+	// - `paid` — the invoice is paid.
+	// - `requires_action` — the card needs the customer (3-D Secure).
+	//   Complete it in the browser with `client_secret`, then call
+	//   `…/pay/confirm`. A later call to this endpoint while that challenge is
+	//   still open returns the **same** `client_secret`.
+	// - `processing` — a payment is in flight and there is nothing the caller
+	//   can act on (the payment provider is still processing it, an automatic
+	//   charge is under way, or another payment call for this organization is
+	//   still running). Nothing new was started; check again later. It is
+	//   also the answer when the payment provider **did not answer** after
+	//   the attempt was created (a timeout, a provider-side 5xx, a rate
+	//   limit): the attempt may still succeed, so it is reported as in
+	//   progress rather than as an error — do not start another payment
+	//   beside it; check the invoice, or call `…/pay/confirm`.
+	// - `canceled` — the payment provider reports the attempt called off
+	//   for a reason that is not a decline (the intent was canceled). Nothing
+	//   was recorded against the invoice and it can be paid again.
+	//
+	// Two concurrent calls for the same invoice produce one charge; the
+	// second answers with what it observes, which can be `requires_action` or
+	// `processing` rather than `paid`. **Treat the status set as open:**
+	// additional values may be added, and a client must treat a value it
+	// does not know as `processing`.
+	//
+	// A declined card is `402 payment_declined` with the decline code in
+	// `error.decline_code`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+	CreateInvoicePaymentWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, body CreateInvoicePaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvoicePaymentResponse, error)
+
+	// ConfirmInvoicePaymentWithResponse Confirm an invoice payment after customer authentication
+	//
+	// Called with **no request body** after the browser has completed the
+	// 3-D Secure challenge of a `requires_action` answer. The server looks
+	// up the payment it recorded for this invoice itself and marks the
+	// invoice paid only if that payment succeeded for exactly this invoice
+	// and amount — the caller supplies nothing, so an invoice can never be
+	// pointed at some other payment.
+	//
+	// Answers with the same `200` shapes as the pay endpoint (`paid`,
+	// `requires_action`, `processing`, `canceled`; the status set is open in
+	// the same way — treat a value you do not know as `processing`; a
+	// provider that does not answer is `processing`, not an error). An
+	// invoice that is already `paid` answers `200 paid`. Unlike the pay
+	// endpoint it **does not follow a re-issue**: a `void` invoice answers
+	// `409 invoice_void`, with the replacement's id in `error.invoice_id`
+	// when it has one. Same role restriction as the pay endpoint. The
+	// collection switch does not stop a confirm — it only records what a
+	// payment already is.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay/confirm (the `ConfirmInvoicePayment` operationId).
+	ConfirmInvoicePaymentWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*ConfirmInvoicePaymentResponse, error)
+
 	// DownloadInvoicePDFWithResponse Download an invoice PDF
+	//
+	// 307 redirect when a hosted PDF exists; 404 otherwise. The API does not render or stream a PDF itself: when the invoice has a `pdf_url` the answer is a `307 Temporary Redirect` to it, and an invoice without one answers `404` (`not_found`). No invoice carries a hosted PDF today, so expect the 404 and use the invoice's own fields (`getInvoice`) to render the document.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11022,6 +13585,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateNodePoolWithBodyWithResponse Update a node pool
 	//
 	// Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+	// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11031,6 +13595,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateNodePoolWithResponse Update a node pool
 	//
 	// Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+	// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11046,9 +13611,62 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/nodepools/{poolID}/machines (the `ListNodePoolMachines` operationId).
 	ListNodePoolMachinesWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, poolID PoolID, reqEditors ...RequestEditorFn) (*ListNodePoolMachinesResponse, error)
 
+	// GetProxyKubeconfigWithResponse Download a kubeconfig through the Norkeel API
+	//
+	// Returns a kubeconfig whose server is this API (`<API URL>/k8s/<clusterID>`), so kubectl reaches the cluster through the Norkeel API, a private cluster included, subject to the cluster's authorized networks. Every call mints a NEW token for this file: pinned to this cluster, usable only on `/k8s/<clusterID>` (it is refused on every `/api/v1` route), and expiring after the environment's token lifetime (90 days by default; `getProxyToken` returns its `expires_at`). The response's `X-Norkeel-Token-Id` header carries the token's id, for `getProxyToken` and `revokeProxyToken`; the token is also listed, and revocable by an admin, under API tokens. Downloadable while the cluster is still provisioning: the file starts working when the cluster does. Answers 503 where kubectl through the Norkeel API is not enabled.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-kubeconfig (the `GetProxyKubeconfig` operationId).
+	GetProxyKubeconfigWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, reqEditors ...RequestEditorFn) (*GetProxyKubeconfigResponse, error)
+
+	// RevokeProxyTokenWithResponse Revoke a downloaded kubeconfig's token
+	//
+	// Revokes the token of one `getProxyKubeconfig` download: new requests with the file are refused within 30 seconds by default, and a watch, exec or port-forward stream already open may outlive that. Open for the role that may download one, so whoever can mint a kubeconfig can take it back. An expired token can be revoked too. 404 for any id that is not the token of a kubeconfig downloaded for this cluster, and for one already revoked. Available whether or not kubectl through the Norkeel API is enabled.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `RevokeProxyToken` operationId).
+	RevokeProxyTokenWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeProxyTokenResponse, error)
+
+	// GetProxyTokenWithResponse Read a downloaded kubeconfig's token
+	//
+	// Whether the token of one `getProxyKubeconfig` download still works. 404 once it is revoked or expired, and for any id that is not the token of a kubeconfig downloaded for this cluster. Available whether or not kubectl through the Norkeel API is enabled.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `GetProxyToken` operationId).
+	GetProxyTokenWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetProxyTokenResponse, error)
+
 	// StreamClusterSystemEventsWithResponse Stream cluster system events (SSE)
 	//
-	// Server-Sent Events stream of harvested system events (CAPI Machine and Proxmox task activity) for the cluster. Returns `503` when the event harvester is disabled.
+	// Server-Sent Events stream of the cluster's lifecycle events. On connect
+	// the stream replays the cluster's events from the current billing period
+	// (oldest first), then delivers new events live.
+	//
+	// Two kinds of event are served:
+	//
+	// - Control-plane component lifecycle:
+	//   `ControlPlaneComponentCreated`, `ControlPlaneComponentDeleted`,
+	//   `ControlPlaneComponentRestarted`, with a summary such as
+	//   `API server deleted`, `Controller manager restarted` or
+	//   `Scheduler created`.
+	// - Node lifecycle: `NodeCreated`, `NodeDeleted`, `NodeReady`,
+	//   `NodeNotReady`, with a summary such as `node <name> Ready`
+	//   or `node created`.
+	//
+	// Each event is one SSE frame `id: <seq>`, `event: system_event`, and a
+	// `data:` line holding a JSON object with the fields `seq` (integer,
+	// increasing), `id` (UUID), `source`, `cluster_id`, `node` (present only
+	// on node events: the cluster's own node name), `event_type`, `status`,
+	// `event_time` (RFC 3339), `summary`, and the optional `correlation_id`
+	// (an opaque string; do not parse it). Optional fields are omitted when
+	// empty. A `: keepalive` comment is sent every 20 seconds.
+	//
+	// Platform-internal activity (how and where the control plane and the
+	// nodes' virtual machines are run) is not exposed on this stream.
+	//
+	// Returns `503` when the event harvester is disabled.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11058,7 +13676,7 @@ type ClientWithResponsesInterface interface {
 	// UpgradeClusterWithBodyWithResponse Upgrade a cluster's Kubernetes version
 	//
 	// Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11068,7 +13686,7 @@ type ClientWithResponsesInterface interface {
 	// UpgradeClusterWithResponse Upgrade a cluster's Kubernetes version
 	//
 	// Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+	// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11079,7 +13697,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Read-only inventory of the cluster's PersistentVolumes, read from the organization's `StorageInventory` on the management cluster (nothing here calls the tenant cluster's own apiserver, and there is no delete path — volume lifecycle stays a `kubectl delete pvc` inside the tenant).
 	//
-	// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: `aether-block` volumes bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), `aether-shared` volumes bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
+	// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: block volumes (`aether-block`, or `norkeel-block` on clusters created since the Norkeel rename) bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), shared volumes (`aether-shared` / `norkeel-shared`) bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
 	//
 	// When the management read fails, the snapshot is stale or not Ready, or the cluster is not provisioned far enough to be identified, `inventory_available` is `false` and `volumes` is an empty array: "you have no volumes" and "we could not look" are different answers.
 	//
@@ -11097,6 +13715,8 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMemberWithBodyWithResponse Invite an organization member
 	//
+	// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
@@ -11104,12 +13724,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMemberWithResponse Invite an organization member
 	//
+	// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
 	CreateMemberWithResponse(ctx context.Context, orgID OrgID, body CreateMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMemberResponse, error)
 
 	// DeleteMemberWithResponse Remove an organization member
+	//
+	// Removes a member. Requires the `admin` role. Removing an owner requires an `owner` login or an organization API token with role `admin` — an admin login is refused with `403` `insufficient_role`. Removing the organization's last owner is refused with `409` `last_owner`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11125,12 +13749,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMemberWithBodyWithResponse Update an organization member's role
 	//
+	// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/v1/organizations/{orgID}/members/{memberID} (the `UpdateMember` operationId).
 	UpdateMemberWithBodyWithResponse(ctx context.Context, orgID OrgID, memberID MemberID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemberResponse, error)
 
 	// UpdateMemberWithResponse Update an organization member's role
+	//
+	// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11139,6 +13767,8 @@ type ClientWithResponsesInterface interface {
 
 	// DisableRegistryWithResponse Disable the organization's registry
 	//
+	// Revokes every robot credential of the registry. The organization keeps its Harbor project, and its repositories unless `purge` is set, so a later enable returns to it. If Harbor refuses to revoke a credential, the call answers 502 and the registry stays enabled; retry it. Deleting the organization tries to revoke the credentials at once; a credential Harbor refuses to revoke then stays valid until the cleanup job, which retries each one, revokes it. The project, repositories included, is removed shortly after, retrying until Harbor allows it; until then no other organization can take the project's name.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/v1/organizations/{orgID}/registry (the `DisableRegistry` operationId).
@@ -11146,7 +13776,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRegistryWithResponse Get the organization's registry
 	//
-	// Returns the registry record, or `{"enabled": false}` when no registry has been provisioned for the organization.
+	// Returns the registry record, or `{"enabled": false}` when the organization's registry is not enabled: never enabled, or disabled since.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11155,7 +13785,7 @@ type ClientWithResponsesInterface interface {
 
 	// EnableRegistryWithResponse Enable the organization's registry
 	//
-	// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response.
+	// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response. A registry that was disabled is re-enabled on the Harbor project it had, with the repositories still in it. 409 means the registry is already enabled (`robot_exists`), or that the Harbor project a new registry would get already exists (`registry_project_exists`), which only support can resolve. A new registry's project name is reserved for the organization before the project is created, so an enable that fails part-way (503) can simply be retried.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11221,6 +13851,8 @@ type ClientWithResponsesInterface interface {
 	RunCleanupPolicyWithResponse(ctx context.Context, orgID OrgID, policyID PolicyID, reqEditors ...RequestEditorFn) (*RunCleanupPolicyResponse, error)
 
 	// ListRepositoriesWithResponse List registry repositories
+	//
+	// The list is empty when the registry is not enabled. A registry disabled while its list is being read answers 404 `no_registry`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11288,6 +13920,8 @@ type ClientWithResponsesInterface interface {
 	DeleteRobotAccountWithResponse(ctx context.Context, orgID OrgID, accountID AccountID, reqEditors ...RequestEditorFn) (*DeleteRobotAccountResponse, error)
 
 	// RotateRobotWithResponse Rotate the registry's default robot credential
+	//
+	// Revokes the current robot credential, then issues a new one. If Harbor refuses to revoke the current credential, the call answers 502 and keeps it, with no new one issued; retry it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -11525,6 +14159,227 @@ type ClientWithResponsesInterface interface {
 	ListRegionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListRegionsResponse, error)
 }
 
+type AdminGetDunningResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminDunningStatus
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminGetDunningResponse) GetJSON200() *AdminDunningStatus {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminGetDunningResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AdminGetDunningResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminGetDunningResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminGetDunningResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminGetDunningResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminGetDunningResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminGetDunningResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminGetDunningResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminCancelDunningResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *DunningCancelRequest
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r AdminCancelDunningResponse) GetJSON202() *DunningCancelRequest {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminCancelDunningResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AdminCancelDunningResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminCancelDunningResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminCancelDunningResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AdminCancelDunningResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminCancelDunningResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminCancelDunningResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminCancelDunningResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminCancelDunningResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminSetDunningPauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminDunningStatus
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ValidationErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdminSetDunningPauseResponse) GetJSON200() *AdminDunningStatus {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminSetDunningPauseResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AdminSetDunningPauseResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminSetDunningPauseResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminSetDunningPauseResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminSetDunningPauseResponse) GetJSON422() *ValidationErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminSetDunningPauseResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminSetDunningPauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminSetDunningPauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminSetDunningPauseResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AdminGetSharedStorageQuotaResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11671,6 +14526,82 @@ func (r AdminSetSharedStorageQuotaResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AdminSetSharedStorageQuotaResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdminCreateTicketResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Ticket
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ValidationErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r AdminCreateTicketResponse) GetJSON201() *Ticket {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdminCreateTicketResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AdminCreateTicketResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdminCreateTicketResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdminCreateTicketResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdminCreateTicketResponse) GetJSON422() *ValidationErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdminCreateTicketResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdminCreateTicketResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdminCreateTicketResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdminCreateTicketResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12525,6 +15456,68 @@ func (r ListK8sVersionsResponse) ContentType() string {
 	return ""
 }
 
+type AcceptMemberInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MemberInviteAcceptanceResult
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ValidationErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcceptMemberInviteResponse) GetJSON200() *MemberInviteAcceptanceResult {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AcceptMemberInviteResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AcceptMemberInviteResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AcceptMemberInviteResponse) GetJSON422() *ValidationErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AcceptMemberInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptMemberInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptMemberInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptMemberInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListOrganizationsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12532,6 +15525,8 @@ type ListOrganizationsResponse struct {
 	JSON200 *OrganizationList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -12542,6 +15537,11 @@ func (r ListOrganizationsResponse) GetJSON200() *OrganizationList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListOrganizationsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListOrganizationsResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -12642,6 +15642,8 @@ type DeleteOrganizationResponse struct {
 	JSON200 *StatusResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -12654,6 +15656,11 @@ func (r DeleteOrganizationResponse) GetJSON200() *StatusResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteOrganizationResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteOrganizationResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -12697,6 +15704,8 @@ type GetOrganizationResponse struct {
 	JSON200 *Organization
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -12709,6 +15718,11 @@ func (r GetOrganizationResponse) GetJSON200() *Organization {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetOrganizationResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetOrganizationResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -12750,8 +15764,14 @@ type UpdateOrganizationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *Organization
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -12765,9 +15785,24 @@ func (r UpdateOrganizationResponse) GetJSON200() *Organization {
 	return r.JSON200
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateOrganizationResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateOrganizationResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r UpdateOrganizationResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateOrganizationResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -12821,6 +15856,8 @@ type ListApiTokensResponse struct {
 	JSON200 *APITokenList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -12831,6 +15868,11 @@ func (r ListApiTokensResponse) GetJSON200() *APITokenList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListApiTokensResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListApiTokensResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -12869,6 +15911,8 @@ type CreateApiTokenResponse struct {
 	JSON201 *APITokenWithSecret
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -12881,6 +15925,11 @@ func (r CreateApiTokenResponse) GetJSON201() *APITokenWithSecret {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateApiTokenResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateApiTokenResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -12922,6 +15971,8 @@ type DeleteApiTokenResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -12929,6 +15980,11 @@ type DeleteApiTokenResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteApiTokenResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteApiTokenResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -12972,6 +16028,8 @@ type GetApiTokenResponse struct {
 	JSON200 *APIToken
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -12984,6 +16042,11 @@ func (r GetApiTokenResponse) GetJSON200() *APIToken {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetApiTokenResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiTokenResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13027,6 +16090,8 @@ type ListAuditLogResponse struct {
 	JSON200 *AuditEventList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13037,6 +16102,11 @@ func (r ListAuditLogResponse) GetJSON200() *AuditEventList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListAuditLogResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListAuditLogResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13075,6 +16145,8 @@ type GetCostBreakdownResponse struct {
 	JSON200 *CostBreakdown
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13085,6 +16157,11 @@ func (r GetCostBreakdownResponse) GetJSON200() *CostBreakdown {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetCostBreakdownResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetCostBreakdownResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13121,6 +16198,8 @@ type DeleteBudgetResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13128,6 +16207,11 @@ type DeleteBudgetResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteBudgetResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteBudgetResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13171,6 +16255,8 @@ type GetBudgetResponse struct {
 	JSON200 *Budget
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13183,6 +16269,11 @@ func (r GetBudgetResponse) GetJSON200() *Budget {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetBudgetResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetBudgetResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13226,6 +16317,8 @@ type SetBudgetResponse struct {
 	JSON200 *Budget
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -13238,6 +16331,11 @@ func (r SetBudgetResponse) GetJSON200() *Budget {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r SetBudgetResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetBudgetResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -13281,6 +16379,8 @@ type GetDailySpendResponse struct {
 	JSON200 *DailySpendResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13291,6 +16391,11 @@ func (r GetDailySpendResponse) GetJSON200() *DailySpendResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetDailySpendResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetDailySpendResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13322,6 +16427,210 @@ func (r GetDailySpendResponse) ContentType() string {
 	return ""
 }
 
+type GetCurrentDiscountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CurrentDiscount
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCurrentDiscountResponse) GetJSON200() *CurrentDiscount {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetCurrentDiscountResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetCurrentDiscountResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetCurrentDiscountResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCurrentDiscountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCurrentDiscountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCurrentDiscountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCurrentDiscountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RedeemDiscountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OrgDiscount
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r RedeemDiscountResponse) GetJSON201() *OrgDiscount {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RedeemDiscountResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RedeemDiscountResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RedeemDiscountResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RedeemDiscountResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RedeemDiscountResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RedeemDiscountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RedeemDiscountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RedeemDiscountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RedeemDiscountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDunningStatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Dunning *DunningStatus `json:"dunning"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDunningStatusResponse) GetJSON200() *struct {
+	Dunning *DunningStatus `json:"dunning"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetDunningStatusResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetDunningStatusResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetDunningStatusResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDunningStatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDunningStatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDunningStatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDunningStatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListInvoicesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13329,6 +16638,8 @@ type ListInvoicesResponse struct {
 	JSON200 *InvoiceList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13339,6 +16650,11 @@ func (r ListInvoicesResponse) GetJSON200() *InvoiceList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListInvoicesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListInvoicesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13377,6 +16693,8 @@ type GetInvoiceResponse struct {
 	JSON200 *InvoiceDetail
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13389,6 +16707,11 @@ func (r GetInvoiceResponse) GetJSON200() *InvoiceDetail {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetInvoiceResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetInvoiceResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13425,13 +16748,202 @@ func (r GetInvoiceResponse) ContentType() string {
 	return ""
 }
 
+type CreateInvoicePaymentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PayInvoiceResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON200() *PayInvoiceResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateInvoicePaymentResponse) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateInvoicePaymentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateInvoicePaymentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateInvoicePaymentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateInvoicePaymentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ConfirmInvoicePaymentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PayInvoiceResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON200() *PayInvoiceResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ConfirmInvoicePaymentResponse) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ConfirmInvoicePaymentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ConfirmInvoicePaymentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConfirmInvoicePaymentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConfirmInvoicePaymentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadInvoicePDFResponse307Headers the declared response headers of an HTTP 307 response for DownloadInvoicePDF
+type DownloadInvoicePDFResponse307Headers struct {
+	Location *string
+}
+
 type DownloadInvoicePDFResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *NotFound
+	JSON404 *ErrorResponse
+	// Headers307 the parsed response headers for an HTTP 307 response
+	Headers307 *DownloadInvoicePDFResponse307Headers
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -13439,8 +16951,13 @@ func (r DownloadInvoicePDFResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DownloadInvoicePDFResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r DownloadInvoicePDFResponse) GetJSON404() *NotFound {
+func (r DownloadInvoicePDFResponse) GetJSON404() *ErrorResponse {
 	return r.JSON404
 }
 
@@ -13480,6 +16997,8 @@ type ListPaymentMethodsResponse struct {
 	JSON200 *PaymentMethodList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13490,6 +17009,11 @@ func (r ListPaymentMethodsResponse) GetJSON200() *PaymentMethodList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPaymentMethodsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPaymentMethodsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13528,6 +17052,8 @@ type CreatePaymentMethodResponse struct {
 	JSON201 *PaymentMethod
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -13540,6 +17066,11 @@ func (r CreatePaymentMethodResponse) GetJSON201() *PaymentMethod {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreatePaymentMethodResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreatePaymentMethodResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -13581,6 +17112,8 @@ type DeletePaymentMethodResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13588,6 +17121,11 @@ type DeletePaymentMethodResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeletePaymentMethodResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeletePaymentMethodResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13631,6 +17169,8 @@ type GetPaymentMethodResponse struct {
 	JSON200 *PaymentMethod
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13643,6 +17183,11 @@ func (r GetPaymentMethodResponse) GetJSON200() *PaymentMethod {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetPaymentMethodResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetPaymentMethodResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13686,6 +17231,8 @@ type SetDefaultPaymentMethodResponse struct {
 	JSON200 *StatusResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13698,6 +17245,11 @@ func (r SetDefaultPaymentMethodResponse) GetJSON200() *StatusResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r SetDefaultPaymentMethodResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetDefaultPaymentMethodResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -13741,6 +17293,8 @@ type GetUsageResponse struct {
 	JSON200 *UsageSummary
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13751,6 +17305,11 @@ func (r GetUsageResponse) GetJSON200() *UsageSummary {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetUsageResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetUsageResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13789,6 +17348,8 @@ type ListClustersResponse struct {
 	JSON200 *ClusterList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13799,6 +17360,11 @@ func (r ListClustersResponse) GetJSON200() *ClusterList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListClustersResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListClustersResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -13837,8 +17403,10 @@ type CreateClusterResponse struct {
 	JSON202 *Cluster
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON409 the response for an HTTP 409 `application/json` response
-	JSON409 *Conflict
+	JSON409 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 	// JSON503 the response for an HTTP 503 `application/json` response
@@ -13855,8 +17423,13 @@ func (r CreateClusterResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateClusterResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r CreateClusterResponse) GetJSON409() *Conflict {
+func (r CreateClusterResponse) GetJSON409() *ErrorResponse {
 	return r.JSON409
 }
 
@@ -13908,8 +17481,12 @@ type DeleteClusterResponse struct {
 	JSON202 *StatusResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13927,9 +17504,19 @@ func (r DeleteClusterResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteClusterResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteClusterResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteClusterResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -13968,6 +17555,8 @@ type GetClusterResponse struct {
 	JSON200 *Cluster
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -13980,6 +17569,11 @@ func (r GetClusterResponse) GetJSON200() *Cluster {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetClusterResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetClusterResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14023,6 +17617,8 @@ type UpdateClusterResponse struct {
 	JSON200 *Cluster
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -14039,6 +17635,11 @@ func (r UpdateClusterResponse) GetJSON200() *Cluster {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateClusterResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateClusterResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14090,6 +17691,8 @@ type StreamClusterEventsResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14097,6 +17700,11 @@ type StreamClusterEventsResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r StreamClusterEventsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r StreamClusterEventsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14140,6 +17748,8 @@ type GetKubeconfigResponse struct {
 	YAML200 *string
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -14156,6 +17766,11 @@ func (r GetKubeconfigResponse) GetYAML200() *string {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetKubeconfigResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetKubeconfigResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14209,6 +17824,8 @@ type ListLoadBalancersResponse struct {
 	JSON200 *LoadBalancerList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14221,6 +17838,11 @@ func (r ListLoadBalancersResponse) GetJSON200() *LoadBalancerList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListLoadBalancersResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListLoadBalancersResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14264,6 +17886,8 @@ type GetClusterNetworkResponse struct {
 	JSON200 *ClusterNetwork
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14276,6 +17900,11 @@ func (r GetClusterNetworkResponse) GetJSON200() *ClusterNetwork {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetClusterNetworkResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetClusterNetworkResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14319,6 +17948,8 @@ type UpsertClusterNetworkResponse struct {
 	JSON200 *ClusterNetwork
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -14333,6 +17964,11 @@ func (r UpsertClusterNetworkResponse) GetJSON200() *ClusterNetwork {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpsertClusterNetworkResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpsertClusterNetworkResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14381,6 +18017,8 @@ type ListNodePoolsResponse struct {
 	JSON200 *NodePoolList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14393,6 +18031,11 @@ func (r ListNodePoolsResponse) GetJSON200() *NodePoolList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListNodePoolsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListNodePoolsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14438,10 +18081,14 @@ type CreateNodePoolResponse struct {
 	JSON400 *ErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
-	JSON409 *Conflict
+	JSON409 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -14461,14 +18108,24 @@ func (r CreateNodePoolResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateNodePoolResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r CreateNodePoolResponse) GetJSON404() *NotFound {
 	return r.JSON404
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r CreateNodePoolResponse) GetJSON409() *Conflict {
+func (r CreateNodePoolResponse) GetJSON409() *ErrorResponse {
 	return r.JSON409
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r CreateNodePoolResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -14512,6 +18169,8 @@ type DeleteNodePoolResponse struct {
 	JSON202 *StatusResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14524,6 +18183,11 @@ func (r DeleteNodePoolResponse) GetJSON202() *StatusResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteNodePoolResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteNodePoolResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14567,6 +18231,8 @@ type GetNodePoolResponse struct {
 	JSON200 *NodePool
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14579,6 +18245,11 @@ func (r GetNodePoolResponse) GetJSON200() *NodePool {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetNodePoolResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetNodePoolResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14622,8 +18293,12 @@ type UpdateNodePoolResponse struct {
 	JSON200 *NodePool
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -14638,9 +18313,19 @@ func (r UpdateNodePoolResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateNodePoolResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r UpdateNodePoolResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateNodePoolResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -14684,6 +18369,8 @@ type ListNodePoolMachinesResponse struct {
 	JSON200 *MachineList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14696,6 +18383,11 @@ func (r ListNodePoolMachinesResponse) GetJSON200() *MachineList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListNodePoolMachinesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListNodePoolMachinesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14732,11 +18424,213 @@ func (r ListNodePoolMachinesResponse) ContentType() string {
 	return ""
 }
 
+// GetProxyKubeconfigResponse200Headers the declared response headers of an HTTP 200 response for GetProxyKubeconfig
+type GetProxyKubeconfigResponse200Headers struct {
+	XNorkeelTokenId *openapi_types.UUID
+}
+
+type GetProxyKubeconfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// YAML200 the response for an HTTP 200 `application/yaml` response
+	YAML200 *string
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ServiceUnavailable
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetProxyKubeconfigResponse200Headers
+}
+
+// GetYAML200 returns the response for an HTTP 200 `application/yaml` response
+func (r GetProxyKubeconfigResponse) GetYAML200() *string {
+	return r.YAML200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetProxyKubeconfigResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetProxyKubeconfigResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetProxyKubeconfigResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetProxyKubeconfigResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetProxyKubeconfigResponse) GetJSON503() *ServiceUnavailable {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetProxyKubeconfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetProxyKubeconfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetProxyKubeconfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetProxyKubeconfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeProxyTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RevokeProxyTokenResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RevokeProxyTokenResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RevokeProxyTokenResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeProxyTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeProxyTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeProxyTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeProxyTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetProxyTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProxyToken
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetProxyTokenResponse) GetJSON200() *ProxyToken {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetProxyTokenResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetProxyTokenResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetProxyTokenResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetProxyTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetProxyTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetProxyTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetProxyTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type StreamClusterSystemEventsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON503 the response for an HTTP 503 `application/json` response
@@ -14746,6 +18640,11 @@ type StreamClusterSystemEventsResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r StreamClusterSystemEventsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r StreamClusterSystemEventsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14794,6 +18693,8 @@ type UpgradeClusterResponse struct {
 	JSON202 *UpgradeResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -14812,6 +18713,11 @@ func (r UpgradeClusterResponse) GetJSON202() *UpgradeResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpgradeClusterResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpgradeClusterResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -14879,7 +18785,13 @@ type ListClusterVolumesResponse struct {
 
 		// OrgSharedUsedBytes How much of that org-wide pool is occupied — not the sum of this cluster's volumes.
 		OrgSharedUsedBytes int64 `json:"org_shared_used_bytes"`
-		Volumes            []struct {
+
+		// StorageClasses The names of the cluster's two StorageClasses, present whether or not the cluster has a volume: `norkeel-*` on clusters created since the Norkeel rename, `aether-*` on clusters created before. `null` when the API could not read which family the cluster uses; `kubectl get storageclass` shows the names then.
+		StorageClasses *struct {
+			Block  ListClusterVolumes200JSONResponseBodyStorageClassesBlock  `json:"block"`
+			Shared ListClusterVolumes200JSONResponseBodyStorageClassesShared `json:"shared"`
+		} `json:"storage_classes"`
+		Volumes []struct {
 			// BilledOn Which of the two byte figures this volume is charged on.
 			BilledOn  ListClusterVolumes200JSONResponseBodyVolumesBilledOn `json:"billed_on"`
 			CreatedAt time.Time                                            `json:"created_at"`
@@ -14894,7 +18806,9 @@ type ListClusterVolumesResponse struct {
 			ProvisionedBytes int64 `json:"provisioned_bytes"`
 
 			// State The volume's state as reported by the management cluster.
-			State        string                                                   `json:"state"`
+			State string `json:"state"`
+
+			// StorageClass The cluster's StorageClass for this volume: `norkeel-*` on clusters created since the Norkeel rename, `aether-*` on clusters created before. Empty when the API could not read which family the cluster uses (`storage_classes` is then `null`); `kubectl get pvc` shows the class.
 			StorageClass ListClusterVolumes200JSONResponseBodyVolumesStorageClass `json:"storage_class"`
 			Type         ListClusterVolumes200JSONResponseBodyVolumesType         `json:"type"`
 			UsedBytes    int64                                                    `json:"used_bytes"`
@@ -14910,6 +18824,8 @@ type ListClusterVolumesResponse struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -14927,7 +18843,13 @@ func (r ListClusterVolumesResponse) GetJSON200() *struct {
 
 	// OrgSharedUsedBytes How much of that org-wide pool is occupied — not the sum of this cluster's volumes.
 	OrgSharedUsedBytes int64 `json:"org_shared_used_bytes"`
-	Volumes            []struct {
+
+	// StorageClasses The names of the cluster's two StorageClasses, present whether or not the cluster has a volume: `norkeel-*` on clusters created since the Norkeel rename, `aether-*` on clusters created before. `null` when the API could not read which family the cluster uses; `kubectl get storageclass` shows the names then.
+	StorageClasses *struct {
+		Block  ListClusterVolumes200JSONResponseBodyStorageClassesBlock  `json:"block"`
+		Shared ListClusterVolumes200JSONResponseBodyStorageClassesShared `json:"shared"`
+	} `json:"storage_classes"`
+	Volumes []struct {
 		// BilledOn Which of the two byte figures this volume is charged on.
 		BilledOn  ListClusterVolumes200JSONResponseBodyVolumesBilledOn `json:"billed_on"`
 		CreatedAt time.Time                                            `json:"created_at"`
@@ -14942,7 +18864,9 @@ func (r ListClusterVolumesResponse) GetJSON200() *struct {
 		ProvisionedBytes int64 `json:"provisioned_bytes"`
 
 		// State The volume's state as reported by the management cluster.
-		State        string                                                   `json:"state"`
+		State string `json:"state"`
+
+		// StorageClass The cluster's StorageClass for this volume: `norkeel-*` on clusters created since the Norkeel rename, `aether-*` on clusters created before. Empty when the API could not read which family the cluster uses (`storage_classes` is then `null`); `kubectl get pvc` shows the class.
 		StorageClass ListClusterVolumes200JSONResponseBodyVolumesStorageClass `json:"storage_class"`
 		Type         ListClusterVolumes200JSONResponseBodyVolumesType         `json:"type"`
 		UsedBytes    int64                                                    `json:"used_bytes"`
@@ -14965,6 +18889,11 @@ func (r ListClusterVolumesResponse) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListClusterVolumesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListClusterVolumesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15008,6 +18937,8 @@ type ListMembersResponse struct {
 	JSON200 *MemberList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15018,6 +18949,11 @@ func (r ListMembersResponse) GetJSON200() *MemberList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListMembersResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListMembersResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -15056,8 +18992,10 @@ type CreateMemberResponse struct {
 	JSON201 *Member
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON409 the response for an HTTP 409 `application/json` response
-	JSON409 *Conflict
+	JSON409 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -15072,8 +19010,13 @@ func (r CreateMemberResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateMemberResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r CreateMemberResponse) GetJSON409() *Conflict {
+func (r CreateMemberResponse) GetJSON409() *ErrorResponse {
 	return r.JSON409
 }
 
@@ -15116,8 +19059,12 @@ type DeleteMemberResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -15125,9 +19072,19 @@ func (r DeleteMemberResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteMemberResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteMemberResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteMemberResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -15166,6 +19123,8 @@ type GetMemberResponse struct {
 	JSON200 *Member
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -15178,6 +19137,11 @@ func (r GetMemberResponse) GetJSON200() *Member {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetMemberResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMemberResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15219,10 +19183,16 @@ type UpdateMemberResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *Member
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -15232,14 +19202,29 @@ func (r UpdateMemberResponse) GetJSON200() *Member {
 	return r.JSON200
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateMemberResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateMemberResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateMemberResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r UpdateMemberResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateMemberResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -15281,8 +19266,14 @@ type DisableRegistryResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ErrorResponse
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -15290,9 +19281,24 @@ func (r DisableRegistryResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DisableRegistryResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DisableRegistryResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DisableRegistryResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r DisableRegistryResponse) GetJSON502() *ErrorResponse {
+	return r.JSON502
 }
 
 // GetBody returns the raw response body bytes
@@ -15331,6 +19337,10 @@ type GetRegistryResponse struct {
 	JSON200 *GetRegistry200JSONResponseBody
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *RegistryStoreError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15341,6 +19351,16 @@ func (r GetRegistryResponse) GetJSON200() *GetRegistry200JSONResponseBody {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetRegistryResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetRegistryResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetRegistryResponse) GetJSON500() *RegistryStoreError {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -15379,6 +19399,8 @@ type EnableRegistryResponse struct {
 	JSON201 *EnableRegistryResult
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -15395,6 +19417,11 @@ func (r EnableRegistryResponse) GetJSON201() *EnableRegistryResult {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r EnableRegistryResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EnableRegistryResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15448,6 +19475,10 @@ type ListCleanupPoliciesResponse struct {
 	JSON200 *CleanupPolicyList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *RegistryStoreError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15458,6 +19489,16 @@ func (r ListCleanupPoliciesResponse) GetJSON200() *CleanupPolicyList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListCleanupPoliciesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListCleanupPoliciesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListCleanupPoliciesResponse) GetJSON500() *RegistryStoreError {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -15494,10 +19535,16 @@ type CreateCleanupPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CleanupPolicy
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *RegistryStoreError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -15505,14 +19552,29 @@ func (r CreateCleanupPolicyResponse) GetJSON201() *CleanupPolicy {
 	return r.JSON201
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateCleanupPolicyResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateCleanupPolicyResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateCleanupPolicyResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r CreateCleanupPolicyResponse) GetJSON422() *ValidationErrorResponse {
 	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateCleanupPolicyResponse) GetJSON500() *RegistryStoreError {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -15549,8 +19611,12 @@ type DeleteCleanupPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *RegistryStoreError
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -15558,9 +19624,19 @@ func (r DeleteCleanupPolicyResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteCleanupPolicyResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteCleanupPolicyResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteCleanupPolicyResponse) GetJSON500() *RegistryStoreError {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -15597,12 +19673,18 @@ type UpdateCleanupPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CleanupPolicy
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *RegistryStoreError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15610,9 +19692,19 @@ func (r UpdateCleanupPolicyResponse) GetJSON200() *CleanupPolicy {
 	return r.JSON200
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateCleanupPolicyResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateCleanupPolicyResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateCleanupPolicyResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15623,6 +19715,11 @@ func (r UpdateCleanupPolicyResponse) GetJSON404() *NotFound {
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r UpdateCleanupPolicyResponse) GetJSON422() *ValidationErrorResponse {
 	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateCleanupPolicyResponse) GetJSON500() *RegistryStoreError {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -15661,6 +19758,8 @@ type DryRunCleanupPolicyResponse struct {
 	JSON200 *DryRunResult
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -15673,6 +19772,11 @@ func (r DryRunCleanupPolicyResponse) GetJSON200() *DryRunResult {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DryRunCleanupPolicyResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DryRunCleanupPolicyResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15716,6 +19820,8 @@ type RunCleanupPolicyResponse struct {
 	JSON200 *RunPolicyResult
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -15728,6 +19834,11 @@ func (r RunCleanupPolicyResponse) GetJSON200() *RunPolicyResult {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RunCleanupPolicyResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RunCleanupPolicyResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15771,6 +19882,10 @@ type ListRepositoriesResponse struct {
 	JSON200 *RepositoryList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15781,6 +19896,16 @@ func (r ListRepositoriesResponse) GetJSON200() *RepositoryList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListRepositoriesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListRepositoriesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListRepositoriesResponse) GetJSON404() *NotFound {
+	return r.JSON404
 }
 
 // GetBody returns the raw response body bytes
@@ -15817,6 +19942,8 @@ type DeleteRepositoryResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -15824,6 +19951,11 @@ type DeleteRepositoryResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteRepositoryResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteRepositoryResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15867,6 +19999,10 @@ type ListRepositoryTagsResponse struct {
 	JSON200 *TagList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15877,6 +20013,16 @@ func (r ListRepositoryTagsResponse) GetJSON200() *TagList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListRepositoryTagsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListRepositoryTagsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListRepositoryTagsResponse) GetJSON404() *NotFound {
+	return r.JSON404
 }
 
 // GetBody returns the raw response body bytes
@@ -15915,6 +20061,8 @@ type GetTagScanResponse struct {
 	JSON200 *ScanResult
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -15927,6 +20075,11 @@ func (r GetTagScanResponse) GetJSON200() *ScanResult {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetTagScanResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTagScanResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -15968,6 +20121,8 @@ type TriggerTagScanResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -15975,6 +20130,11 @@ type TriggerTagScanResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r TriggerTagScanResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r TriggerTagScanResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16018,6 +20178,10 @@ type ListRobotAccountsResponse struct {
 	JSON200 *RobotAccountList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *RegistryStoreError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16028,6 +20192,16 @@ func (r ListRobotAccountsResponse) GetJSON200() *RobotAccountList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListRobotAccountsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListRobotAccountsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListRobotAccountsResponse) GetJSON500() *RegistryStoreError {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -16064,8 +20238,14 @@ type CreateRobotAccountResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *RobotAccountWithSecret
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -16075,9 +20255,24 @@ func (r CreateRobotAccountResponse) GetJSON201() *RobotAccountWithSecret {
 	return r.JSON201
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateRobotAccountResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateRobotAccountResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateRobotAccountResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateRobotAccountResponse) GetJSON404() *NotFound {
+	return r.JSON404
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -16119,6 +20314,8 @@ type DeleteRobotAccountResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -16126,6 +20323,11 @@ type DeleteRobotAccountResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteRobotAccountResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteRobotAccountResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16169,8 +20371,12 @@ type RotateRobotResponse struct {
 	JSON200 *RobotCredentialsResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16183,9 +20389,19 @@ func (r RotateRobotResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RotateRobotResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r RotateRobotResponse) GetJSON404() *NotFound {
 	return r.JSON404
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r RotateRobotResponse) GetJSON502() *ErrorResponse {
+	return r.JSON502
 }
 
 // GetBody returns the raw response body bytes
@@ -16224,6 +20440,8 @@ type ListTicketsResponse struct {
 	JSON200 *TicketList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16234,6 +20452,11 @@ func (r ListTicketsResponse) GetJSON200() *TicketList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListTicketsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTicketsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -16272,6 +20495,8 @@ type CreateTicketResponse struct {
 	JSON201 *Ticket
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ValidationErrorResponse
 }
@@ -16284,6 +20509,11 @@ func (r CreateTicketResponse) GetJSON201() *Ticket {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateTicketResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateTicketResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -16327,6 +20557,8 @@ type GetTicketResponse struct {
 	JSON200 *Ticket
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -16339,6 +20571,11 @@ func (r GetTicketResponse) GetJSON200() *Ticket {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetTicketResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTicketResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16382,6 +20619,8 @@ type UpdateTicketResponse struct {
 	JSON200 *Ticket
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -16396,6 +20635,11 @@ func (r UpdateTicketResponse) GetJSON200() *Ticket {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateTicketResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateTicketResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16446,6 +20690,8 @@ type ListTicketAttachmentsResponse struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -16463,6 +20709,11 @@ func (r ListTicketAttachmentsResponse) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListTicketAttachmentsResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTicketAttachmentsResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16508,6 +20759,8 @@ type PresignTicketAttachmentUploadResponse struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -16527,6 +20780,11 @@ func (r PresignTicketAttachmentUploadResponse) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PresignTicketAttachmentUploadResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PresignTicketAttachmentUploadResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16580,6 +20838,8 @@ type DownloadTicketAttachmentResponse struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// Headers302 the parsed response headers for an HTTP 302 response
@@ -16594,6 +20854,11 @@ func (r DownloadTicketAttachmentResponse) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DownloadTicketAttachmentResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DownloadTicketAttachmentResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16637,6 +20902,8 @@ type ListTicketMessagesResponse struct {
 	JSON200 *TicketMessageList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -16649,6 +20916,11 @@ func (r ListTicketMessagesResponse) GetJSON200() *TicketMessageList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListTicketMessagesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTicketMessagesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16692,6 +20964,8 @@ type CreateTicketMessageResponse struct {
 	JSON201 *TicketMessage
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -16706,6 +20980,11 @@ func (r CreateTicketMessageResponse) GetJSON201() *TicketMessage {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateTicketMessageResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateTicketMessageResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16754,6 +21033,8 @@ type ListWebhooksResponse struct {
 	JSON200 *WebhookList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16764,6 +21045,11 @@ func (r ListWebhooksResponse) GetJSON200() *WebhookList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListWebhooksResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWebhooksResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -16802,6 +21088,8 @@ type CreateWebhookResponse struct {
 	JSON201 *Webhook
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -16816,6 +21104,11 @@ func (r CreateWebhookResponse) GetJSON201() *Webhook {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateWebhookResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateWebhookResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -16862,6 +21155,8 @@ type DeleteWebhookResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -16869,6 +21164,11 @@ type DeleteWebhookResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteWebhookResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteWebhookResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16912,6 +21212,8 @@ type GetWebhookResponse struct {
 	JSON200 *Webhook
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -16924,6 +21226,11 @@ func (r GetWebhookResponse) GetJSON200() *Webhook {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetWebhookResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWebhookResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -16967,6 +21274,8 @@ type UpdateWebhookResponse struct {
 	JSON200 *Webhook
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -16981,6 +21290,11 @@ func (r UpdateWebhookResponse) GetJSON200() *Webhook {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateWebhookResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWebhookResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -17029,6 +21343,8 @@ type ListWebhookDeliveriesResponse struct {
 	JSON200 *WebhookDeliveryList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -17041,6 +21357,11 @@ func (r ListWebhookDeliveriesResponse) GetJSON200() *WebhookDeliveryList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListWebhookDeliveriesResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWebhookDeliveriesResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -17084,6 +21405,8 @@ type RotateWebhookSecretResponse struct {
 	JSON200 *Webhook
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -17096,6 +21419,11 @@ func (r RotateWebhookSecretResponse) GetJSON200() *Webhook {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RotateWebhookSecretResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RotateWebhookSecretResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -17139,6 +21467,8 @@ type TestWebhookResponse struct {
 	JSON202 *StatusResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OrgForbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -17153,6 +21483,11 @@ func (r TestWebhookResponse) GetJSON202() *StatusResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r TestWebhookResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r TestWebhookResponse) GetJSON403() *OrgForbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -17269,6 +21604,72 @@ func (r ListRegionsResponse) ContentType() string {
 	return ""
 }
 
+// AdminGetDunningWithResponse Get an organization's unpaid-invoice sequence
+//
+// Returns the pause, the suspension mark and the live episode of one organization's unpaid-invoice sequence, with the reason its last step did not complete when there is one. `episode` is `null` when no episode is live. Requires the `platform-admin` or `platform-operator` realm role.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/organizations/{orgID}/dunning (the `AdminGetDunning` operationId).
+func (c *ClientWithResponses) AdminGetDunningWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*AdminGetDunningResponse, error) {
+	rsp, err := c.AdminGetDunning(ctx, orgID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminGetDunningResponse(rsp)
+}
+
+// AdminCancelDunningWithResponse Call an organization's unpaid-invoice sequence off
+//
+// Records the request to end the organization's live episode without payment. The request is carried out within about a minute: if the organization's node pools were scaled to zero they are restored (a fixed pool to the size it had, an autoscaling pool to at least the node minimum its CPU and memory budget derives), and only then is the episode marked cancelled. The invoice stays unpaid and starts no new episode. A repeated request keeps the first one.
+//
+// The request is recorded in the admin audit log. Requires the `platform-admin` realm role.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/organizations/{orgID}/dunning/cancel (the `AdminCancelDunning` operationId).
+func (c *ClientWithResponses) AdminCancelDunningWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*AdminCancelDunningResponse, error) {
+	rsp, err := c.AdminCancelDunning(ctx, orgID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminCancelDunningResponse(rsp)
+}
+
+// AdminSetDunningPauseWithBodyWithResponse Pause or resume an organization's unpaid-invoice sequence
+//
+// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+//
+// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+func (c *ClientWithResponses) AdminSetDunningPauseWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminSetDunningPauseResponse, error) {
+	rsp, err := c.AdminSetDunningPauseWithBody(ctx, orgID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminSetDunningPauseResponse(rsp)
+}
+
+// AdminSetDunningPauseWithResponse Pause or resume an organization's unpaid-invoice sequence
+//
+// While the pause is set no step of the sequence is begun for the organization and no new episode starts. Lifting it moves every date still ahead later by the length of the pause, so the organization keeps the time it had left. A pause does not restore node pools that are already scaled to zero, and an invoice that is paid still ends the episode. Setting a pause that is already set keeps its first moment. A step that is being carried out at the moment the pause is set is completed, and the answer then shows the stage before it; read the state again to see whether one was.
+//
+// The change is recorded in the admin audit log. Requires the `platform-admin` realm role.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/admin/organizations/{orgID}/dunning/pause (the `AdminSetDunningPause` operationId).
+func (c *ClientWithResponses) AdminSetDunningPauseWithResponse(ctx context.Context, orgID OrgID, body AdminSetDunningPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminSetDunningPauseResponse, error) {
+	rsp, err := c.AdminSetDunningPause(ctx, orgID, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminSetDunningPauseResponse(rsp)
+}
+
 // AdminGetSharedStorageQuotaWithResponse Get an organization's shared-storage quota
 //
 // Returns the org's configured shared-storage (CephFS) cap alongside the platform default and, when the management cluster can be reached, the quota ceph is actually enforcing and the bytes already written. The observation is best-effort: an unreachable management cluster leaves both observed members `null` rather than failing the request. Requires the `platform-admin` realm role.
@@ -17320,6 +21721,40 @@ func (c *ClientWithResponses) AdminSetSharedStorageQuotaWithResponse(ctx context
 		return nil, err
 	}
 	return ParseAdminSetSharedStorageQuotaResponse(rsp)
+}
+
+// AdminCreateTicketWithBodyWithResponse Open a ticket for an organization as provider
+//
+// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+//
+// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+func (c *ClientWithResponses) AdminCreateTicketWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminCreateTicketResponse, error) {
+	rsp, err := c.AdminCreateTicketWithBody(ctx, orgID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminCreateTicketResponse(rsp)
+}
+
+// AdminCreateTicketWithResponse Open a ticket for an organization as provider
+//
+// Opens a support ticket in the organization, written by staff: the body becomes the thread's first message (`author_type` = `provider`, `author_id` and the ticket's `created_by` from the caller's JWT subject). The organization's members see the ticket among their own and can reply to it. `first_response_at` is set, because staff wrote first. In the same transaction the `ticket.updated` webhook is enqueued. A notification email to the organization's billing address is sent best-effort after commit; it names the ticket's subject and never its message.
+//
+// The request is recorded in the admin audit log (`ticket.create`). Requires the `platform-admin` or `platform-operator` realm role.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/organizations/{orgID}/tickets (the `AdminCreateTicket` operationId).
+func (c *ClientWithResponses) AdminCreateTicketWithResponse(ctx context.Context, orgID OrgID, body AdminCreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*AdminCreateTicketResponse, error) {
+	rsp, err := c.AdminCreateTicket(ctx, orgID, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdminCreateTicketResponse(rsp)
 }
 
 // AdminGetRateCardWithResponse Get the current effective customer rate card
@@ -17566,7 +22001,7 @@ func (c *ClientWithResponses) AdminWhoamiWithResponse(ctx context.Context, reqEd
 //
 // The Kubernetes versions a cluster can currently be created on or
 // upgraded to. **Public — no authentication required**, so the pre-login
-// portal wizard can populate its picker. Subject to the global rate limit.
+// Bridge wizard can populate its picker. Subject to the global rate limit.
 //
 // This endpoint is the authoritative source for that picker: a version
 // absent from this list is rejected by cluster creation and by upgrade
@@ -17574,7 +22009,7 @@ func (c *ClientWithResponses) AdminWhoamiWithResponse(ctx context.Context, reqEd
 //
 // Each `version` is a **minor** (`"1.37"`), not a full patch version.
 // Create and upgrade accept either form — a bare minor resolves to the
-// latest patch Aether has verified for it, and a full
+// latest patch Norkeel has verified for it, and a full
 // `MAJOR.MINOR.PATCH` is accepted when its minor is offered and the patch
 // is one this platform has resolved (at or below the minor's current
 // `patch`); otherwise `422`.
@@ -17597,7 +22032,7 @@ func (c *ClientWithResponses) AdminWhoamiWithResponse(ctx context.Context, reqEd
 //     patch of an offered minor is runnable by that image, so the cap never
 //     refuses a patch of a minor this endpoint lists.
 //
-// aether-operator accepts the uncapped upstream window, so everything
+// The cluster operator accepts the uncapped upstream window, so everything
 // offered here is provisionable by construction — both components read
 // the same resolver (`github.com/plane-shift/k8s-versions-go`) rather
 // than each deriving a window of its own.
@@ -17624,6 +22059,36 @@ func (c *ClientWithResponses) ListK8sVersionsWithResponse(ctx context.Context, r
 		return nil, err
 	}
 	return ParseListK8sVersionsResponse(rsp)
+}
+
+// AcceptMemberInviteWithBodyWithResponse Accept a pending member invite with its proof
+//
+// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+func (c *ClientWithResponses) AcceptMemberInviteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptMemberInviteResponse, error) {
+	rsp, err := c.AcceptMemberInviteWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptMemberInviteResponse(rsp)
+}
+
+// AcceptMemberInviteWithResponse Accept a pending member invite with its proof
+//
+// Binds the caller's own login to the one pending, non-owner member row whose invite proof hash is the SHA-256 of `proof` and whose email is the caller's verified email, so an invited teammate reaches the organization at first sign-in. Answers `200` with the organization's id, or with a null id when nothing matched (no such invite, already bound, or the caller is already a member of that organization). Only a user login may call it; an API token is refused with `403` `token_not_permitted`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/member-invites/accept (the `AcceptMemberInvite` operationId).
+func (c *ClientWithResponses) AcceptMemberInviteWithResponse(ctx context.Context, body AcceptMemberInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptMemberInviteResponse, error) {
+	rsp, err := c.AcceptMemberInvite(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptMemberInviteResponse(rsp)
 }
 
 // ListOrganizationsWithResponse List organizations
@@ -17669,6 +22134,8 @@ func (c *ClientWithResponses) CreateOrganizationWithResponse(ctx context.Context
 
 // DeleteOrganizationWithResponse Delete an organization
 //
+// Deletes the organization. Requires an `owner` or `admin` Bridge login; a `member` or `viewer` is refused with `403` `insufficient_role`, and API tokens are refused with `403` `token_not_permitted`.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/v1/organizations/{orgID} (the `DeleteOrganization` operationId).
@@ -17695,6 +22162,8 @@ func (c *ClientWithResponses) GetOrganizationWithResponse(ctx context.Context, o
 
 // UpdateOrganizationWithBodyWithResponse Update an organization
 //
+// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/v1/organizations/{orgID} (the `UpdateOrganization` operationId).
@@ -17707,6 +22176,8 @@ func (c *ClientWithResponses) UpdateOrganizationWithBodyWithResponse(ctx context
 }
 
 // UpdateOrganizationWithResponse Update an organization
+//
+// Updates the organization. There is no PATCH: this PUT is also how `payment_mode` is changed. Changing `payment_mode` is restricted to members with the `owner` or `admin` role and is refused for API tokens; switching to `autocharge` additionally requires a default payment method. The change is recorded in the audit log as `organization.payment_mode_changed`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -17721,6 +22192,8 @@ func (c *ClientWithResponses) UpdateOrganizationWithResponse(ctx context.Context
 
 // ListApiTokensWithResponse List API tokens
 //
+// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/v1/organizations/{orgID}/api-tokens (the `ListApiTokens` operationId).
@@ -17734,7 +22207,7 @@ func (c *ClientWithResponses) ListApiTokensWithResponse(ctx context.Context, org
 
 // CreateApiTokenWithBodyWithResponse Create an API token
 //
-// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -17749,7 +22222,7 @@ func (c *ClientWithResponses) CreateApiTokenWithBodyWithResponse(ctx context.Con
 
 // CreateApiTokenWithResponse Create an API token
 //
-// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again.
+// Creates a new API token. The raw `token` secret is returned only in this response and is never retrievable again. Requires the `owner` role on a Bridge login (an API token with role `admin` can grant any member role, so minting one is owner-only); an API token cannot mint a token and is refused with `403` `token_not_permitted`. The token acts with this role in the organization's route policy; `admin` (default) keeps today's behaviour, incl. granting and removing owners. `owner` and `machine` are refused with 422. The scopes `k8s:proxy` and `ccm:*` are reserved for platform-minted tokens and are refused with 422 (`field` `scopes`, `code` `reserved`).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -17764,6 +22237,8 @@ func (c *ClientWithResponses) CreateApiTokenWithResponse(ctx context.Context, or
 
 // DeleteApiTokenWithResponse Revoke an API token
 //
+// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/v1/organizations/{orgID}/api-tokens/{tokenID} (the `DeleteApiToken` operationId).
@@ -17776,6 +22251,8 @@ func (c *ClientWithResponses) DeleteApiTokenWithResponse(ctx context.Context, or
 }
 
 // GetApiTokenWithResponse Get an API token's metadata
+//
+// Requires the `owner` or `admin` role on a Bridge login. Every API token is refused with `403` `token_not_permitted`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17803,7 +22280,7 @@ func (c *ClientWithResponses) ListAuditLogWithResponse(ctx context.Context, orgI
 
 // GetCostBreakdownWithResponse Get the authoritative month-to-date cost breakdown
 //
-// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced autoscaling usage aggregated per node pool and resource type, with a reconciled subtotal in euros. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each autoscaling line carries the server-computed unit_price_eur and amount_eur.
+// Returns the current UTC month's authoritative cost breakdown: flat monthly subscriptions (fixed pools, control plane, packages and package overage, public API endpoints and load balancers) plus server-priced usage — **one line per node pool, resource type and node size, at list price** — with a reconciled subtotal in euros. A pool whose node size changed during the month therefore yields one line per size for the resource that changed; `quantity` on each line is still size × hours (`node_size` × `node_hours`). Storage usage (registry and persistent volumes) rides the same list and has no node dimension. The lines are at list price: `gross_amount_eur` equals `amount_eur` and `discount_eur` is 0 here, because an organization's discount is priced into the invoice when it is issued, not into this month-to-date view. The subtotal reconciles to UsageSummary.total_eur (to display precision; exact-cents parity lands with invoice generation in Phase 4) — this endpoint is the single source of truth for the month's bill (unlike /billing/daily-spend, which is autoscaling-only). Each usage line carries the server-computed unit_price_eur (per resource-hour), unit_price_month_eur (the rate card's per-unit monthly price) and amount_eur.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17889,6 +22366,66 @@ func (c *ClientWithResponses) GetDailySpendWithResponse(ctx context.Context, org
 	return ParseGetDailySpendResponse(rsp)
 }
 
+// GetCurrentDiscountWithResponse Get the organization's current discount
+//
+// Returns an object whose `current` member is the discount the organization holds right now, or `null` when it holds none (the body itself is never `null`; `current` is always present). An organization has at most one active discount; a revoked, superseded or expired one is not returned. Restricted to members with the `owner` or `admin` role — the grant names the member who redeemed it — and API tokens are refused.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/billing/discounts (the `GetCurrentDiscount` operationId).
+func (c *ClientWithResponses) GetCurrentDiscountWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*GetCurrentDiscountResponse, error) {
+	rsp, err := c.GetCurrentDiscount(ctx, orgID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCurrentDiscountResponse(rsp)
+}
+
+// RedeemDiscountWithBodyWithResponse Redeem a discount code
+//
+// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+func (c *ClientWithResponses) RedeemDiscountWithBodyWithResponse(ctx context.Context, orgID OrgID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RedeemDiscountResponse, error) {
+	rsp, err := c.RedeemDiscountWithBody(ctx, orgID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRedeemDiscountResponse(rsp)
+}
+
+// RedeemDiscountWithResponse Redeem a discount code
+//
+// Redeems a discount code for the organization. The terms of the code are copied onto the organization at this moment and do not change if the code is edited or disabled later. The discount applies to invoices issued from now on; to apply a code to an invoice that is already issued, pass it as `discount_code` to the pay endpoint instead. Restricted to members with the `owner` or `admin` role; API tokens are refused. Recorded in the audit log as `discount.redeem` (or `discount.redeem_failed`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/discounts/redeem (the `RedeemDiscount` operationId).
+func (c *ClientWithResponses) RedeemDiscountWithResponse(ctx context.Context, orgID OrgID, body RedeemDiscountJSONRequestBody, reqEditors ...RequestEditorFn) (*RedeemDiscountResponse, error) {
+	rsp, err := c.RedeemDiscount(ctx, orgID, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRedeemDiscountResponse(rsp)
+}
+
+// GetDunningStatusWithResponse Get the org's unpaid-invoice status
+//
+// Returns the unpaid-invoice sequence that is running for the organization, or `null` when none is: the invoice it is about and the two dates the organization was given, the day its worker node pools are scaled to zero and the day its clusters are deleted. Paying the invoice ends the sequence at any point and restores the node pools. A sequence appears here from the moment its overdue notice was sent, and no longer once its invoice is paid.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/billing/dunning (the `GetDunningStatus` operationId).
+func (c *ClientWithResponses) GetDunningStatusWithResponse(ctx context.Context, orgID OrgID, reqEditors ...RequestEditorFn) (*GetDunningStatusResponse, error) {
+	rsp, err := c.GetDunningStatus(ctx, orgID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDunningStatusResponse(rsp)
+}
+
 // ListInvoicesWithResponse List invoices
 //
 // Returns a wrapper object for the known response body format(s).
@@ -17915,7 +22452,172 @@ func (c *ClientWithResponses) GetInvoiceWithResponse(ctx context.Context, orgID 
 	return ParseGetInvoiceResponse(rsp)
 }
 
+// CreateInvoicePaymentWithBodyWithResponse Pay an issued invoice
+//
+// Charges the invoice's `total_cents` to the organization's **default
+// payment method** — the caller cannot name another card. Restricted to
+// members with the `owner` or `admin` role; API tokens are refused.
+//
+// **The invoice that is charged may not be the one in the URL.** If the
+// invoice in the URL is `void` because it was re-issued, the call follows
+// `replaced_by_invoice_id` and pays the live invoice. With a
+// `discount_code`, the code is first redeemed for the organization and the
+// invoice is **voided and re-issued** under the next invoice number at the
+// discounted total, and the replacement is what is charged. In both cases
+// the `invoice` in the response — and `error.invoice_id` in an error — is
+// the live invoice; read the id and number from there, not from the
+// request.
+//
+// A `discount_code` is only consumed once the call can proceed: with no
+// default payment method the answer is `402 payment_method_required` and
+// nothing is redeemed, voided or re-issued. A code that is already this
+// organization's own active discount is accepted (so a retry after a
+// decline with the code still in the form is not blocked). When the
+// invoice already carries that discount, or the code discounts none of
+// its lines, the existing invoice is charged and no re-issue happens. A
+// re-issue whose total is 0 is `paid` at once, with no charge.
+//
+// The answer is always `200` when no error occurred, and `status` says
+// what happened:
+//
+//   - `paid` — the invoice is paid.
+//   - `requires_action` — the card needs the customer (3-D Secure).
+//     Complete it in the browser with `client_secret`, then call
+//     `…/pay/confirm`. A later call to this endpoint while that challenge is
+//     still open returns the **same** `client_secret`.
+//   - `processing` — a payment is in flight and there is nothing the caller
+//     can act on (the payment provider is still processing it, an automatic
+//     charge is under way, or another payment call for this organization is
+//     still running). Nothing new was started; check again later. It is
+//     also the answer when the payment provider **did not answer** after
+//     the attempt was created (a timeout, a provider-side 5xx, a rate
+//     limit): the attempt may still succeed, so it is reported as in
+//     progress rather than as an error — do not start another payment
+//     beside it; check the invoice, or call `…/pay/confirm`.
+//   - `canceled` — the payment provider reports the attempt called off
+//     for a reason that is not a decline (the intent was canceled). Nothing
+//     was recorded against the invoice and it can be paid again.
+//
+// Two concurrent calls for the same invoice produce one charge; the
+// second answers with what it observes, which can be `requires_action` or
+// `processing` rather than `paid`. **Treat the status set as open:**
+// additional values may be added, and a client must treat a value it
+// does not know as `processing`.
+//
+// A declined card is `402 payment_declined` with the decline code in
+// `error.decline_code`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+func (c *ClientWithResponses) CreateInvoicePaymentWithBodyWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvoicePaymentResponse, error) {
+	rsp, err := c.CreateInvoicePaymentWithBody(ctx, orgID, invoiceID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateInvoicePaymentResponse(rsp)
+}
+
+// CreateInvoicePaymentWithResponse Pay an issued invoice
+//
+// Charges the invoice's `total_cents` to the organization's **default
+// payment method** — the caller cannot name another card. Restricted to
+// members with the `owner` or `admin` role; API tokens are refused.
+//
+// **The invoice that is charged may not be the one in the URL.** If the
+// invoice in the URL is `void` because it was re-issued, the call follows
+// `replaced_by_invoice_id` and pays the live invoice. With a
+// `discount_code`, the code is first redeemed for the organization and the
+// invoice is **voided and re-issued** under the next invoice number at the
+// discounted total, and the replacement is what is charged. In both cases
+// the `invoice` in the response — and `error.invoice_id` in an error — is
+// the live invoice; read the id and number from there, not from the
+// request.
+//
+// A `discount_code` is only consumed once the call can proceed: with no
+// default payment method the answer is `402 payment_method_required` and
+// nothing is redeemed, voided or re-issued. A code that is already this
+// organization's own active discount is accepted (so a retry after a
+// decline with the code still in the form is not blocked). When the
+// invoice already carries that discount, or the code discounts none of
+// its lines, the existing invoice is charged and no re-issue happens. A
+// re-issue whose total is 0 is `paid` at once, with no charge.
+//
+// The answer is always `200` when no error occurred, and `status` says
+// what happened:
+//
+//   - `paid` — the invoice is paid.
+//   - `requires_action` — the card needs the customer (3-D Secure).
+//     Complete it in the browser with `client_secret`, then call
+//     `…/pay/confirm`. A later call to this endpoint while that challenge is
+//     still open returns the **same** `client_secret`.
+//   - `processing` — a payment is in flight and there is nothing the caller
+//     can act on (the payment provider is still processing it, an automatic
+//     charge is under way, or another payment call for this organization is
+//     still running). Nothing new was started; check again later. It is
+//     also the answer when the payment provider **did not answer** after
+//     the attempt was created (a timeout, a provider-side 5xx, a rate
+//     limit): the attempt may still succeed, so it is reported as in
+//     progress rather than as an error — do not start another payment
+//     beside it; check the invoice, or call `…/pay/confirm`.
+//   - `canceled` — the payment provider reports the attempt called off
+//     for a reason that is not a decline (the intent was canceled). Nothing
+//     was recorded against the invoice and it can be paid again.
+//
+// Two concurrent calls for the same invoice produce one charge; the
+// second answers with what it observes, which can be `requires_action` or
+// `processing` rather than `paid`. **Treat the status set as open:**
+// additional values may be added, and a client must treat a value it
+// does not know as `processing`.
+//
+// A declined card is `402 payment_declined` with the decline code in
+// `error.decline_code`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay (the `CreateInvoicePayment` operationId).
+func (c *ClientWithResponses) CreateInvoicePaymentWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, body CreateInvoicePaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvoicePaymentResponse, error) {
+	rsp, err := c.CreateInvoicePayment(ctx, orgID, invoiceID, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateInvoicePaymentResponse(rsp)
+}
+
+// ConfirmInvoicePaymentWithResponse Confirm an invoice payment after customer authentication
+//
+// Called with **no request body** after the browser has completed the
+// 3-D Secure challenge of a `requires_action` answer. The server looks
+// up the payment it recorded for this invoice itself and marks the
+// invoice paid only if that payment succeeded for exactly this invoice
+// and amount — the caller supplies nothing, so an invoice can never be
+// pointed at some other payment.
+//
+// Answers with the same `200` shapes as the pay endpoint (`paid`,
+// `requires_action`, `processing`, `canceled`; the status set is open in
+// the same way — treat a value you do not know as `processing`; a
+// provider that does not answer is `processing`, not an error). An
+// invoice that is already `paid` answers `200 paid`. Unlike the pay
+// endpoint it **does not follow a re-issue**: a `void` invoice answers
+// `409 invoice_void`, with the replacement's id in `error.invoice_id`
+// when it has one. Same role restriction as the pay endpoint. The
+// collection switch does not stop a confirm — it only records what a
+// payment already is.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{orgID}/billing/invoices/{invoiceID}/pay/confirm (the `ConfirmInvoicePayment` operationId).
+func (c *ClientWithResponses) ConfirmInvoicePaymentWithResponse(ctx context.Context, orgID OrgID, invoiceID InvoiceID, reqEditors ...RequestEditorFn) (*ConfirmInvoicePaymentResponse, error) {
+	rsp, err := c.ConfirmInvoicePayment(ctx, orgID, invoiceID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmInvoicePaymentResponse(rsp)
+}
+
 // DownloadInvoicePDFWithResponse Download an invoice PDF
+//
+// 307 redirect when a hosted PDF exists; 404 otherwise. The API does not render or stream a PDF itself: when the invoice has a `pdf_url` the answer is a `307 Temporary Redirect` to it, and an invoice without one answers `404` (`not_found`). No invoice carries a hosted PDF today, so expect the 404 and use the invoice's own fields (`getInvoice`) to render the document.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18280,6 +22982,7 @@ func (c *ClientWithResponses) GetNodePoolWithResponse(ctx context.Context, orgID
 // UpdateNodePoolWithBodyWithResponse Update a node pool
 //
 // Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18295,6 +22998,7 @@ func (c *ClientWithResponses) UpdateNodePoolWithBodyWithResponse(ctx context.Con
 // UpdateNodePoolWithResponse Update a node pool
 //
 // Partial update. Any omitted field keeps its stored value. The merged result must satisfy `min_nodes <= desired_nodes <= max_nodes`.
+// A suspended pool (`suspended_at` set) cannot be changed: the request is refused with 409 `pool_suspended` until the unpaid invoice is paid.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18322,9 +23026,80 @@ func (c *ClientWithResponses) ListNodePoolMachinesWithResponse(ctx context.Conte
 	return ParseListNodePoolMachinesResponse(rsp)
 }
 
+// GetProxyKubeconfigWithResponse Download a kubeconfig through the Norkeel API
+//
+// Returns a kubeconfig whose server is this API (`<API URL>/k8s/<clusterID>`), so kubectl reaches the cluster through the Norkeel API, a private cluster included, subject to the cluster's authorized networks. Every call mints a NEW token for this file: pinned to this cluster, usable only on `/k8s/<clusterID>` (it is refused on every `/api/v1` route), and expiring after the environment's token lifetime (90 days by default; `getProxyToken` returns its `expires_at`). The response's `X-Norkeel-Token-Id` header carries the token's id, for `getProxyToken` and `revokeProxyToken`; the token is also listed, and revocable by an admin, under API tokens. Downloadable while the cluster is still provisioning: the file starts working when the cluster does. Answers 503 where kubectl through the Norkeel API is not enabled.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-kubeconfig (the `GetProxyKubeconfig` operationId).
+func (c *ClientWithResponses) GetProxyKubeconfigWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, reqEditors ...RequestEditorFn) (*GetProxyKubeconfigResponse, error) {
+	rsp, err := c.GetProxyKubeconfig(ctx, orgID, clusterID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProxyKubeconfigResponse(rsp)
+}
+
+// RevokeProxyTokenWithResponse Revoke a downloaded kubeconfig's token
+//
+// Revokes the token of one `getProxyKubeconfig` download: new requests with the file are refused within 30 seconds by default, and a watch, exec or port-forward stream already open may outlive that. Open for the role that may download one, so whoever can mint a kubeconfig can take it back. An expired token can be revoked too. 404 for any id that is not the token of a kubeconfig downloaded for this cluster, and for one already revoked. Available whether or not kubectl through the Norkeel API is enabled.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `RevokeProxyToken` operationId).
+func (c *ClientWithResponses) RevokeProxyTokenWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeProxyTokenResponse, error) {
+	rsp, err := c.RevokeProxyToken(ctx, orgID, clusterID, tokenID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeProxyTokenResponse(rsp)
+}
+
+// GetProxyTokenWithResponse Read a downloaded kubeconfig's token
+//
+// Whether the token of one `getProxyKubeconfig` download still works. 404 once it is revoked or expired, and for any id that is not the token of a kubeconfig downloaded for this cluster. Available whether or not kubectl through the Norkeel API is enabled.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{orgID}/clusters/{clusterID}/proxy-tokens/{tokenID} (the `GetProxyToken` operationId).
+func (c *ClientWithResponses) GetProxyTokenWithResponse(ctx context.Context, orgID OrgID, clusterID ClusterID, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetProxyTokenResponse, error) {
+	rsp, err := c.GetProxyToken(ctx, orgID, clusterID, tokenID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProxyTokenResponse(rsp)
+}
+
 // StreamClusterSystemEventsWithResponse Stream cluster system events (SSE)
 //
-// Server-Sent Events stream of harvested system events (CAPI Machine and Proxmox task activity) for the cluster. Returns `503` when the event harvester is disabled.
+// Server-Sent Events stream of the cluster's lifecycle events. On connect
+// the stream replays the cluster's events from the current billing period
+// (oldest first), then delivers new events live.
+//
+// Two kinds of event are served:
+//
+//   - Control-plane component lifecycle:
+//     `ControlPlaneComponentCreated`, `ControlPlaneComponentDeleted`,
+//     `ControlPlaneComponentRestarted`, with a summary such as
+//     `API server deleted`, `Controller manager restarted` or
+//     `Scheduler created`.
+//   - Node lifecycle: `NodeCreated`, `NodeDeleted`, `NodeReady`,
+//     `NodeNotReady`, with a summary such as `node <name> Ready`
+//     or `node created`.
+//
+// Each event is one SSE frame `id: <seq>`, `event: system_event`, and a
+// `data:` line holding a JSON object with the fields `seq` (integer,
+// increasing), `id` (UUID), `source`, `cluster_id`, `node` (present only
+// on node events: the cluster's own node name), `event_type`, `status`,
+// `event_time` (RFC 3339), `summary`, and the optional `correlation_id`
+// (an opaque string; do not parse it). Optional fields are omitted when
+// empty. A `: keepalive` comment is sent every 20 seconds.
+//
+// Platform-internal activity (how and where the control plane and the
+// nodes' virtual machines are run) is not exposed on this stream.
+//
+// Returns `503` when the event harvester is disabled.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18340,7 +23115,7 @@ func (c *ClientWithResponses) StreamClusterSystemEventsWithResponse(ctx context.
 // UpgradeClusterWithBodyWithResponse Upgrade a cluster's Kubernetes version
 //
 // Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18356,7 +23131,7 @@ func (c *ClientWithResponses) UpgradeClusterWithBodyWithResponse(ctx context.Con
 // UpgradeClusterWithResponse Upgrade a cluster's Kubernetes version
 //
 // Initiates a Kubernetes version upgrade across the control plane and worker node pools. Upgrades must be incremental: a patch bump on the same minor or a step to exactly the next minor. The cluster must be `running`.
-// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Aether has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
+// `target_version` accepts the same two forms as cluster creation. A bare minor resolves to the latest patch Norkeel has verified for it; a full `MAJOR.MINOR.PATCH` is accepted only when its minor is offered by `GET /api/v1/k8s-versions` and its patch is one this platform has resolved (at or below that minor's current `patch`) — otherwise 422 `validation_error`. When no version is offered at all (upstream release data has never been reachable) the endpoint answers `503`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18373,7 +23148,7 @@ func (c *ClientWithResponses) UpgradeClusterWithResponse(ctx context.Context, or
 //
 // Read-only inventory of the cluster's PersistentVolumes, read from the organization's `StorageInventory` on the management cluster (nothing here calls the tenant cluster's own apiserver, and there is no delete path — volume lifecycle stays a `kubectl delete pvc` inside the tenant).
 //
-// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: `aether-block` volumes bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), `aether-shared` volumes bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
+// Both byte figures are reported for every volume, and `billed_on` says which of the two is charged: block volumes (`aether-block`, or `norkeel-block` on clusters created since the Norkeel rename) bill on `provisioned_bytes` (RBD space is reserved, so an empty claim costs what a full one does), shared volumes (`aether-shared` / `norkeel-shared`) bill on `used_bytes` (CephFS is thin-provisioned). `used_percent` is computed server-side and is **not** clamped — CephFS enforces its per-subvolume quota lazily, so a value above 100 is legitimate — and is `0` when there is no quota to divide by.
 //
 // When the management read fails, the snapshot is stale or not Ready, or the cluster is not provisioned far enough to be identified, `inventory_available` is `false` and `volumes` is an empty array: "you have no volumes" and "we could not look" are different answers.
 //
@@ -18403,6 +23178,8 @@ func (c *ClientWithResponses) ListMembersWithResponse(ctx context.Context, orgID
 
 // CreateMemberWithBodyWithResponse Invite an organization member
 //
+// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
@@ -18416,6 +23193,8 @@ func (c *ClientWithResponses) CreateMemberWithBodyWithResponse(ctx context.Conte
 
 // CreateMemberWithResponse Invite an organization member
 //
+// Adds a member. Requires the `admin` role. For a Bridge user the requested `role` may not be above the caller's own role (only an owner may add an `owner`) — refused with `403` `insufficient_role`. An organization API token is held to the same bound by its own role, except that a token with role `admin` may grant any role, `owner` included. An email that already belongs to a member of the organization — compared case-insensitively — is refused with `409` `conflict`. `email` must be one plain email address at a host name (no display name, no list, no spaces, ASCII only, at most 254 characters); anything else is a `422`. With no billing email set, an organization's billing mail goes to its oldest owner with such an address.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/organizations/{orgID}/members (the `CreateMember` operationId).
@@ -18428,6 +23207,8 @@ func (c *ClientWithResponses) CreateMemberWithResponse(ctx context.Context, orgI
 }
 
 // DeleteMemberWithResponse Remove an organization member
+//
+// Removes a member. Requires the `admin` role. Removing an owner requires an `owner` login or an organization API token with role `admin` — an admin login is refused with `403` `insufficient_role`. Removing the organization's last owner is refused with `409` `last_owner`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18455,6 +23236,8 @@ func (c *ClientWithResponses) GetMemberWithResponse(ctx context.Context, orgID O
 
 // UpdateMemberWithBodyWithResponse Update an organization member's role
 //
+// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/v1/organizations/{orgID}/members/{memberID} (the `UpdateMember` operationId).
@@ -18467,6 +23250,8 @@ func (c *ClientWithResponses) UpdateMemberWithBodyWithResponse(ctx context.Conte
 }
 
 // UpdateMemberWithResponse Update an organization member's role
+//
+// Changes a member's role. Requires an `owner` or `admin` Bridge login; API tokens are refused with `403` `token_not_permitted`. Changing an owner's role, or granting the `owner` role, requires an `owner` login — an admin is refused with `403` `insufficient_role`. Demoting the organization's last owner is refused with `409` `last_owner`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18481,6 +23266,8 @@ func (c *ClientWithResponses) UpdateMemberWithResponse(ctx context.Context, orgI
 
 // DisableRegistryWithResponse Disable the organization's registry
 //
+// Revokes every robot credential of the registry. The organization keeps its Harbor project, and its repositories unless `purge` is set, so a later enable returns to it. If Harbor refuses to revoke a credential, the call answers 502 and the registry stays enabled; retry it. Deleting the organization tries to revoke the credentials at once; a credential Harbor refuses to revoke then stays valid until the cleanup job, which retries each one, revokes it. The project, repositories included, is removed shortly after, retrying until Harbor allows it; until then no other organization can take the project's name.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/v1/organizations/{orgID}/registry (the `DisableRegistry` operationId).
@@ -18494,7 +23281,7 @@ func (c *ClientWithResponses) DisableRegistryWithResponse(ctx context.Context, o
 
 // GetRegistryWithResponse Get the organization's registry
 //
-// Returns the registry record, or `{"enabled": false}` when no registry has been provisioned for the organization.
+// Returns the registry record, or `{"enabled": false}` when the organization's registry is not enabled: never enabled, or disabled since.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18509,7 +23296,7 @@ func (c *ClientWithResponses) GetRegistryWithResponse(ctx context.Context, orgID
 
 // EnableRegistryWithResponse Enable the organization's registry
 //
-// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response.
+// Provisions the org's Harbor project and a default robot credential. No request body is required. The robot `credentials` are returned only in this response. A registry that was disabled is re-enabled on the Harbor project it had, with the repositories still in it. 409 means the registry is already enabled (`robot_exists`), or that the Harbor project a new registry would get already exists (`registry_project_exists`), which only support can resolve. A new registry's project name is reserved for the organization before the project is created, so an enable that fails part-way (503) can simply be retried.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18629,6 +23416,8 @@ func (c *ClientWithResponses) RunCleanupPolicyWithResponse(ctx context.Context, 
 }
 
 // ListRepositoriesWithResponse List registry repositories
+//
+// The list is empty when the registry is not enabled. A registry disabled while its list is being read answers 404 `no_registry`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18750,6 +23539,8 @@ func (c *ClientWithResponses) DeleteRobotAccountWithResponse(ctx context.Context
 }
 
 // RotateRobotWithResponse Rotate the registry's default robot credential
+//
+// Revokes the current robot credential, then issues a new one. If Harbor refuses to revoke the current credential, the call answers 502 and keeps it, with no new one issued; retry it.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19136,6 +23927,182 @@ func (c *ClientWithResponses) ListRegionsWithResponse(ctx context.Context, reqEd
 	return ParseListRegionsResponse(rsp)
 }
 
+// ParseAdminGetDunningResponse parses an HTTP response from a AdminGetDunningWithResponse call
+func ParseAdminGetDunningResponse(rsp *http.Response) (*AdminGetDunningResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminGetDunningResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminDunningStatus
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminCancelDunningResponse parses an HTTP response from a AdminCancelDunningWithResponse call
+func ParseAdminCancelDunningResponse(rsp *http.Response) (*AdminCancelDunningResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminCancelDunningResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest DunningCancelRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminSetDunningPauseResponse parses an HTTP response from a AdminSetDunningPauseWithResponse call
+func ParseAdminSetDunningPauseResponse(rsp *http.Response) (*AdminSetDunningPauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminSetDunningPauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminDunningStatus
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAdminGetSharedStorageQuotaResponse parses an HTTP response from a AdminGetSharedStorageQuotaWithResponse call
 func ParseAdminGetSharedStorageQuotaResponse(rsp *http.Response) (*AdminGetSharedStorageQuotaResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19245,6 +24212,67 @@ func ParseAdminSetSharedStorageQuotaResponse(rsp *http.Response) (*AdminSetShare
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdminCreateTicketResponse parses an HTTP response from a AdminCreateTicketWithResponse call
+func ParseAdminCreateTicketResponse(rsp *http.Response) (*AdminCreateTicketResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdminCreateTicketResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Ticket
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -19905,6 +24933,53 @@ func ParseListK8sVersionsResponse(rsp *http.Response) (*ListK8sVersionsResponse,
 	return response, nil
 }
 
+// ParseAcceptMemberInviteResponse parses an HTTP response from a AcceptMemberInviteWithResponse call
+func ParseAcceptMemberInviteResponse(rsp *http.Response) (*AcceptMemberInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptMemberInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberInviteAcceptanceResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListOrganizationsResponse parses an HTTP response from a ListOrganizationsWithResponse call
 func ParseListOrganizationsResponse(rsp *http.Response) (*ListOrganizationsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19932,6 +25007,13 @@ func ParseListOrganizationsResponse(rsp *http.Response) (*ListOrganizationsRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -20013,6 +25095,13 @@ func ParseDeleteOrganizationResponse(rsp *http.Response) (*DeleteOrganizationRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20053,6 +25142,13 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20086,12 +25182,33 @@ func ParseUpdateOrganizationResponse(rsp *http.Response) (*UpdateOrganizationRes
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -20147,6 +25264,13 @@ func ParseListApiTokensResponse(rsp *http.Response) (*ListApiTokensResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -20179,6 +25303,13 @@ func ParseCreateApiTokenResponse(rsp *http.Response) (*CreateApiTokenResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -20215,6 +25346,13 @@ func ParseDeleteApiTokenResponse(rsp *http.Response) (*DeleteApiTokenResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -20256,6 +25394,13 @@ func ParseGetApiTokenResponse(rsp *http.Response) (*GetApiTokenResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20296,6 +25441,13 @@ func ParseListAuditLogResponse(rsp *http.Response) (*ListAuditLogResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -20329,6 +25481,13 @@ func ParseGetCostBreakdownResponse(rsp *http.Response) (*GetCostBreakdownRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -20357,6 +25516,13 @@ func ParseDeleteBudgetResponse(rsp *http.Response) (*DeleteBudgetResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -20398,6 +25564,13 @@ func ParseGetBudgetResponse(rsp *http.Response) (*GetBudgetResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20437,6 +25610,13 @@ func ParseSetBudgetResponse(rsp *http.Response) (*SetBudgetResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -20478,6 +25658,170 @@ func ParseGetDailySpendResponse(rsp *http.Response) (*GetDailySpendResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCurrentDiscountResponse parses an HTTP response from a GetCurrentDiscountWithResponse call
+func ParseGetCurrentDiscountResponse(rsp *http.Response) (*GetCurrentDiscountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCurrentDiscountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CurrentDiscount
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRedeemDiscountResponse parses an HTTP response from a RedeemDiscountWithResponse call
+func ParseRedeemDiscountResponse(rsp *http.Response) (*RedeemDiscountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RedeemDiscountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OrgDiscount
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDunningStatusResponse parses an HTTP response from a GetDunningStatusWithResponse call
+func ParseGetDunningStatusResponse(rsp *http.Response) (*GetDunningStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDunningStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Dunning *DunningStatus `json:"dunning"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -20510,6 +25854,13 @@ func ParseListInvoicesResponse(rsp *http.Response) (*ListInvoicesResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -20544,12 +25895,169 @@ func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateInvoicePaymentResponse parses an HTTP response from a CreateInvoicePaymentWithResponse call
+func ParseCreateInvoicePaymentResponse(rsp *http.Response) (*CreateInvoicePaymentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateInvoicePaymentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PayInvoiceResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConfirmInvoicePaymentResponse parses an HTTP response from a ConfirmInvoicePaymentWithResponse call
+func ParseConfirmInvoicePaymentResponse(rsp *http.Response) (*ConfirmInvoicePaymentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConfirmInvoicePaymentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PayInvoiceResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -20570,6 +26078,9 @@ func ParseDownloadInvoicePDFResponse(rsp *http.Response) (*DownloadInvoicePDFRes
 	}
 
 	switch {
+	case rsp.StatusCode == 307:
+		break // No content-type
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20577,13 +26088,33 @@ func ParseDownloadInvoicePDFResponse(rsp *http.Response) (*DownloadInvoicePDFRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest NotFound
+		var dest ErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 307:
+		var headers DownloadInvoicePDFResponse307Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		response.Headers307 = &headers
 	}
 
 	return response, nil
@@ -20617,6 +26148,13 @@ func ParseListPaymentMethodsResponse(rsp *http.Response) (*ListPaymentMethodsRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -20649,6 +26187,13 @@ func ParseCreatePaymentMethodResponse(rsp *http.Response) (*CreatePaymentMethodR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -20685,6 +26230,13 @@ func ParseDeletePaymentMethodResponse(rsp *http.Response) (*DeletePaymentMethodR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -20726,6 +26278,13 @@ func ParseGetPaymentMethodResponse(rsp *http.Response) (*GetPaymentMethodRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20765,6 +26324,13 @@ func ParseSetDefaultPaymentMethodResponse(rsp *http.Response) (*SetDefaultPaymen
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -20806,6 +26372,13 @@ func ParseGetUsageResponse(rsp *http.Response) (*GetUsageResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -20838,6 +26411,13 @@ func ParseListClustersResponse(rsp *http.Response) (*ListClustersResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -20872,8 +26452,15 @@ func ParseCreateClusterResponse(rsp *http.Response) (*CreateClusterResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Conflict
+		var dest ErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -20933,12 +26520,26 @@ func ParseDeleteClusterResponse(rsp *http.Response) (*DeleteClusterResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -20972,6 +26573,13 @@ func ParseGetClusterResponse(rsp *http.Response) (*GetClusterResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21012,6 +26620,13 @@ func ParseUpdateClusterResponse(rsp *http.Response) (*UpdateClusterResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21060,6 +26675,13 @@ func ParseStreamClusterEventsResponse(rsp *http.Response) (*StreamClusterEventsR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21099,6 +26721,13 @@ func ParseGetKubeconfigResponse(rsp *http.Response) (*GetKubeconfigResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21154,6 +26783,13 @@ func ParseListLoadBalancersResponse(rsp *http.Response) (*ListLoadBalancersRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21194,6 +26830,13 @@ func ParseGetClusterNetworkResponse(rsp *http.Response) (*GetClusterNetworkRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21233,6 +26876,13 @@ func ParseUpsertClusterNetworkResponse(rsp *http.Response) (*UpsertClusterNetwor
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21281,6 +26931,13 @@ func ParseListNodePoolsResponse(rsp *http.Response) (*ListNodePoolsResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21328,6 +26985,13 @@ func ParseCreateNodePoolResponse(rsp *http.Response) (*CreateNodePoolResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21336,11 +27000,18 @@ func ParseCreateNodePoolResponse(rsp *http.Response) (*CreateNodePoolResponse, e
 		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Conflict
+		var dest ErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -21382,6 +27053,13 @@ func ParseDeleteNodePoolResponse(rsp *http.Response) (*DeleteNodePoolResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21421,6 +27099,13 @@ func ParseGetNodePoolResponse(rsp *http.Response) (*GetNodePoolResponse, error) 
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21462,12 +27147,26 @@ func ParseUpdateNodePoolResponse(rsp *http.Response) (*UpdateNodePoolResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -21509,6 +27208,177 @@ func ParseListNodePoolMachinesResponse(rsp *http.Response) (*ListNodePoolMachine
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProxyKubeconfigResponse parses an HTTP response from a GetProxyKubeconfigWithResponse call
+func ParseGetProxyKubeconfigResponse(rsp *http.Response) (*GetProxyKubeconfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProxyKubeconfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "yaml") && rsp.StatusCode == 200:
+		var dest string
+		if err := yaml.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.YAML200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetProxyKubeconfigResponse200Headers
+		if values := rsp.Header.Values("X-Norkeel-Token-Id"); len(values) > 0 {
+			var value openapi_types.UUID
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Norkeel-Token-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			}
+			headers.XNorkeelTokenId = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseRevokeProxyTokenResponse parses an HTTP response from a RevokeProxyTokenWithResponse call
+func ParseRevokeProxyTokenResponse(rsp *http.Response) (*RevokeProxyTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeProxyTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProxyTokenResponse parses an HTTP response from a GetProxyTokenWithResponse call
+func ParseGetProxyTokenResponse(rsp *http.Response) (*GetProxyTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProxyTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProxyToken
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21541,6 +27411,13 @@ func ParseStreamClusterSystemEventsResponse(rsp *http.Response) (*StreamClusterS
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21588,6 +27465,13 @@ func ParseUpgradeClusterResponse(rsp *http.Response) (*UpgradeClusterResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21649,7 +27533,13 @@ func ParseListClusterVolumesResponse(rsp *http.Response) (*ListClusterVolumesRes
 
 			// OrgSharedUsedBytes How much of that org-wide pool is occupied — not the sum of this cluster's volumes.
 			OrgSharedUsedBytes int64 `json:"org_shared_used_bytes"`
-			Volumes            []struct {
+
+			// StorageClasses The names of the cluster's two StorageClasses, present whether or not the cluster has a volume: `norkeel-*` on clusters created since the Norkeel rename, `aether-*` on clusters created before. `null` when the API could not read which family the cluster uses; `kubectl get storageclass` shows the names then.
+			StorageClasses *struct {
+				Block  ListClusterVolumes200JSONResponseBodyStorageClassesBlock  `json:"block"`
+				Shared ListClusterVolumes200JSONResponseBodyStorageClassesShared `json:"shared"`
+			} `json:"storage_classes"`
+			Volumes []struct {
 				// BilledOn Which of the two byte figures this volume is charged on.
 				BilledOn  ListClusterVolumes200JSONResponseBodyVolumesBilledOn `json:"billed_on"`
 				CreatedAt time.Time                                            `json:"created_at"`
@@ -21664,7 +27554,9 @@ func ParseListClusterVolumesResponse(rsp *http.Response) (*ListClusterVolumesRes
 				ProvisionedBytes int64 `json:"provisioned_bytes"`
 
 				// State The volume's state as reported by the management cluster.
-				State        string                                                   `json:"state"`
+				State string `json:"state"`
+
+				// StorageClass The cluster's StorageClass for this volume: `norkeel-*` on clusters created since the Norkeel rename, `aether-*` on clusters created before. Empty when the API could not read which family the cluster uses (`storage_classes` is then `null`); `kubectl get pvc` shows the class.
 				StorageClass ListClusterVolumes200JSONResponseBodyVolumesStorageClass `json:"storage_class"`
 				Type         ListClusterVolumes200JSONResponseBodyVolumesType         `json:"type"`
 				UsedBytes    int64                                                    `json:"used_bytes"`
@@ -21694,6 +27586,13 @@ func ParseListClusterVolumesResponse(rsp *http.Response) (*ListClusterVolumesRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -21735,6 +27634,13 @@ func ParseListMembersResponse(rsp *http.Response) (*ListMembersResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -21768,8 +27674,15 @@ func ParseCreateMemberResponse(rsp *http.Response) (*CreateMemberResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Conflict
+		var dest ErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -21811,12 +27724,26 @@ func ParseDeleteMemberResponse(rsp *http.Response) (*DeleteMemberResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -21851,6 +27778,13 @@ func ParseGetMemberResponse(rsp *http.Response) (*GetMemberResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21884,6 +27818,13 @@ func ParseUpdateMemberResponse(rsp *http.Response) (*UpdateMemberResponse, error
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21891,12 +27832,26 @@ func ParseUpdateMemberResponse(rsp *http.Response) (*UpdateMemberResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -21934,12 +27889,33 @@ func ParseDisableRegistryResponse(rsp *http.Response) (*DisableRegistryResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
 
 	}
 
@@ -21974,6 +27950,20 @@ func ParseGetRegistryResponse(rsp *http.Response) (*GetRegistryResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest RegistryStoreError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
@@ -22006,6 +27996,13 @@ func ParseEnableRegistryResponse(rsp *http.Response) (*EnableRegistryResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22061,6 +28058,20 @@ func ParseListCleanupPoliciesResponse(rsp *http.Response) (*ListCleanupPoliciesR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest RegistryStoreError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
@@ -22087,6 +28098,13 @@ func ParseCreateCleanupPolicyResponse(rsp *http.Response) (*CreateCleanupPolicyR
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -22094,12 +28112,26 @@ func ParseCreateCleanupPolicyResponse(rsp *http.Response) (*CreateCleanupPolicyR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest RegistryStoreError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -22130,12 +28162,26 @@ func ParseDeleteCleanupPolicyResponse(rsp *http.Response) (*DeleteCleanupPolicyR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest RegistryStoreError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -22163,12 +28209,26 @@ func ParseUpdateCleanupPolicyResponse(rsp *http.Response) (*UpdateCleanupPolicyR
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22183,6 +28243,13 @@ func ParseUpdateCleanupPolicyResponse(rsp *http.Response) (*UpdateCleanupPolicyR
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest RegistryStoreError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -22216,6 +28283,13 @@ func ParseDryRunCleanupPolicyResponse(rsp *http.Response) (*DryRunCleanupPolicyR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22257,6 +28331,13 @@ func ParseRunCleanupPolicyResponse(rsp *http.Response) (*RunCleanupPolicyRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -22297,6 +28378,20 @@ func ParseListRepositoriesResponse(rsp *http.Response) (*ListRepositoriesRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -22325,6 +28420,13 @@ func ParseDeleteRepositoryResponse(rsp *http.Response) (*DeleteRepositoryRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22366,6 +28468,20 @@ func ParseListRepositoryTagsResponse(rsp *http.Response) (*ListRepositoryTagsRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -22398,6 +28514,13 @@ func ParseGetTagScanResponse(rsp *http.Response) (*GetTagScanResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22434,6 +28557,13 @@ func ParseTriggerTagScanResponse(rsp *http.Response) (*TriggerTagScanResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22475,6 +28605,20 @@ func ParseListRobotAccountsResponse(rsp *http.Response) (*ListRobotAccountsRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest RegistryStoreError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
@@ -22501,12 +28645,33 @@ func ParseCreateRobotAccountResponse(rsp *http.Response) (*CreateRobotAccountRes
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -22543,6 +28708,13 @@ func ParseDeleteRobotAccountResponse(rsp *http.Response) (*DeleteRobotAccountRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22584,12 +28756,26 @@ func ParseRotateRobotResponse(rsp *http.Response) (*RotateRobotResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
 
 	}
 
@@ -22624,6 +28810,13 @@ func ParseListTicketsResponse(rsp *http.Response) (*ListTicketsResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -22656,6 +28849,13 @@ func ParseCreateTicketResponse(rsp *http.Response) (*CreateTicketResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationErrorResponse
@@ -22697,6 +28897,13 @@ func ParseGetTicketResponse(rsp *http.Response) (*GetTicketResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -22736,6 +28943,13 @@ func ParseUpdateTicketResponse(rsp *http.Response) (*UpdateTicketResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22791,6 +29005,13 @@ func ParseListTicketAttachmentsResponse(rsp *http.Response) (*ListTicketAttachme
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -22837,6 +29058,13 @@ func ParsePresignTicketAttachmentUploadResponse(rsp *http.Response) (*PresignTic
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22890,6 +29118,13 @@ func ParseDownloadTicketAttachmentResponse(rsp *http.Response) (*DownloadTicketA
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -22947,6 +29182,13 @@ func ParseListTicketMessagesResponse(rsp *http.Response) (*ListTicketMessagesRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -22986,6 +29228,13 @@ func ParseCreateTicketMessageResponse(rsp *http.Response) (*CreateTicketMessageR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -23034,6 +29283,13 @@ func ParseListWebhooksResponse(rsp *http.Response) (*ListWebhooksResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -23066,6 +29322,13 @@ func ParseCreateWebhookResponse(rsp *http.Response) (*CreateWebhookResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest ErrorResponse
@@ -23110,6 +29373,13 @@ func ParseDeleteWebhookResponse(rsp *http.Response) (*DeleteWebhookResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -23150,6 +29420,13 @@ func ParseGetWebhookResponse(rsp *http.Response) (*GetWebhookResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -23189,6 +29466,13 @@ func ParseUpdateWebhookResponse(rsp *http.Response) (*UpdateWebhookResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -23237,6 +29521,13 @@ func ParseListWebhookDeliveriesResponse(rsp *http.Response) (*ListWebhookDeliver
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -23277,6 +29568,13 @@ func ParseRotateWebhookSecretResponse(rsp *http.Response) (*RotateWebhookSecretR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -23316,6 +29614,13 @@ func ParseTestWebhookResponse(rsp *http.Response) (*TestWebhookResponse, error) 
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OrgForbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound

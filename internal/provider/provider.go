@@ -275,6 +275,7 @@ func (p *norkeelProvider) Resources(context.Context) []func() resource.Resource 
 	return []func() resource.Resource{NewClusterResource, NewNodePoolResource, NewClusterNetworkResource,
 		NewOrganizationResource, NewOrganizationMemberResource, NewWebhookResource,
 		NewRegistryResource, NewRegistryRobotAccountResource, NewRegistryCleanupPolicyResource,
+		NewAPIKubeconfigResource,
 		NewBillingBudgetResource}
 }
 

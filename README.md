@@ -1,7 +1,7 @@
 # Terraform / OpenTofu provider for Norkeel
 
 Manage [Norkeel](https://bridge.norkeel.com) managed Kubernetes clusters, node pools,
-network policy, organization membership, webhooks, the container registry and the billing
+network policy, kubeconfigs for kubectl through the Norkeel API, organization membership, webhooks, the container registry and the billing
 budget as code. The provider works with **Terraform 1.5+** and **OpenTofu 1.6+** and is
 published under the same address, `norkeel/norkeel`, on both registries.
 
@@ -66,7 +66,7 @@ Platform incidents and maintenance are published at [status.norkeel.com](https:/
 ## ⚠ State contains secrets
 
 Terraform/OpenTofu state stores, in plain text: the cluster admin kubeconfig
-(`data.norkeel_kubeconfig`), registry robot-account secrets, the registry's default robot
+(`data.norkeel_kubeconfig`), the kubeconfigs of `norkeel_api_kubeconfig`, registry robot-account secrets, the registry's default robot
 credential (`norkeel_registry.robot_secret`) and webhook signing secrets. Use an encrypted
 remote backend with restricted access, and never commit state files.
 
@@ -75,7 +75,10 @@ remote backend with restricted access, and never commit state files.
 The provider was built against measured API behaviour, not only the OpenAPI document. Read
 the resource page before relying on these:
 
-- **`norkeel_cluster`** — `public_endpoint` defaults to `true` and bills one public IP per month.
+- **`norkeel_cluster`** — `public_endpoint` defaults to `true` and bills one public IP per month;
+  `false` makes a private cluster, reached with `norkeel_api_kubeconfig`.
+- **`norkeel_api_kubeconfig`** — each one mints its own token, revoked on destroy; a token revoked
+  elsewhere or expired is replaced on the next apply.
 - **`norkeel_node_pool`** — a vCPU/memory budget with max above min makes the pool autoscaling
   (hourly billing); `name`, `vcpus`, `memory_gb`, `disk_gb` replace the pool;
   `drain_timeout_seconds` cannot be removed once set (taint to recreate).

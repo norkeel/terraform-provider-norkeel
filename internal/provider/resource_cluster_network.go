@@ -95,9 +95,9 @@ func rateLimitInt64(desc string) schema.Int64Attribute {
 // Schema defines norkeel_cluster_network.
 func (r *clusterNetworkResource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "The network policy of an `norkeel_cluster`: which source addresses may reach its public control-plane endpoint, and the API-server connection rate limit. There is exactly one policy per cluster. " +
+		MarkdownDescription: "The network policy of an `norkeel_cluster`: which source addresses may reach its control plane, both through its public endpoint and through kubectl via the Norkeel API (`norkeel_api_kubeconfig`), and the API-server connection rate limit. There is exactly one policy per cluster. " +
 			"Creating this resource OVERWRITES whatever policy the cluster has (for example one set in the Bridge) with the configuration; import to adopt an existing policy instead. " +
-			"Destroying this resource OPENS the cluster's public endpoint to any source address and resets the API-server rate limit to the platform default. " +
+			"Destroying this resource OPENS the cluster's control plane (both paths) to any source address and resets the API-server rate limit to the platform default. " +
 			"The platform applies the policy asynchronously; this resource never waits for enforcement. " +
 			"Do not set `create_before_destroy` on this resource: a replacement of the same cluster would run the destroy, which opens the endpoint, after the create.",
 		Attributes: map[string]schema.Attribute{

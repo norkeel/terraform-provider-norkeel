@@ -10,6 +10,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
+// introducedAfterRename lists the resources added after the move to
+// norkeel/norkeel: plane-shift/aether never had them, so there is no aether_<x>
+// state to move and they implement no mover.
+var introducedAfterRename = map[string]bool{
+	"norkeel_api_kubeconfig": true,
+}
+
 // Every resource accepts its own aether_<x> state from plane-shift/aether
 // and nothing else.
 func TestMoveState_EveryResourceAcceptsItsAetherName(t *testing.T) {
@@ -19,6 +26,12 @@ func TestMoveState_EveryResourceAcceptsItsAetherName(t *testing.T) {
 		var meta, legacy resource.MetadataResponse
 		r.Metadata(ctx, resource.MetadataRequest{ProviderTypeName: "norkeel"}, &meta)
 		r.Metadata(ctx, resource.MetadataRequest{ProviderTypeName: legacyTypeName}, &legacy)
+		if introducedAfterRename[meta.TypeName] {
+			if _, ok := r.(resource.ResourceWithMoveState); ok {
+				t.Errorf("%s is listed as introduced after the rename but implements a mover", meta.TypeName)
+			}
+			continue
+		}
 		t.Run(meta.TypeName, func(t *testing.T) {
 			mover, ok := r.(resource.ResourceWithMoveState)
 			if !ok {
