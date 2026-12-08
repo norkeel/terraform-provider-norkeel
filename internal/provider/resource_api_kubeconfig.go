@@ -1,14 +1,11 @@
 package provider
 
 import (
-	"bytes"
 	"context"
 	"fmt"
-	"io"
 	"net/http"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -100,9 +97,9 @@ func (r *apiKubeconfigResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 	defer hr.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(hr.Body, maxKubeconfigBytes+1))
-	if err != nil {
-		resp.Diagnostics.AddError("Cannot create the kubeconfig", fmt.Sprintf("Reading the response body of GET %s: %s", hr.Request.URL, err))
+	body, problem := readKubeconfigBody(hr)
+	if problem != "" {
+		resp.Diagnostics.AddError("Cannot create the kubeconfig", problem)
 		return
 	}
 	switch hr.StatusCode {
@@ -116,7 +113,7 @@ func (r *apiKubeconfigResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 
-	tokenID, err := uuid.Parse(hr.Header.Get(proxyTokenIDHeader))
+	tokenID, err := parseID(hr.Header.Get(proxyTokenIDHeader))
 	if err != nil {
 		resp.Diagnostics.AddError("Norkeel API did not name the kubeconfig's token",
 			fmt.Sprintf("GET %s returned a kubeconfig without a valid %s header (%q), so its token cannot be tracked or revoked on destroy. "+
@@ -127,13 +124,12 @@ func (r *apiKubeconfigResource) Create(ctx context.Context, req resource.CreateR
 	plan.ID = types.StringValue(tokenID.String())
 	plan.Name = types.StringNull()
 	plan.ExpiresAt = types.StringNull()
-	if len(body) > maxKubeconfigBytes || !bytes.Contains(body, []byte("apiVersion")) {
+	if problem := notKubeconfig(hr, body); problem != "" {
 		// Keep the token in state (tainted) so the next apply revokes it.
 		plan.Content = types.StringNull()
 		resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 		resp.Diagnostics.AddError("Norkeel API answered 200 without a kubeconfig",
-			fmt.Sprintf("GET %s returned %s with content type %q and a body that is not a kubeconfig (%d bytes). Its token is kept in state so the next apply revokes it.",
-				hr.Request.URL, hr.Status, hr.Header.Get("Content-Type"), len(body)))
+			problem+" Its token is kept in state so the next apply revokes it.")
 		return
 	}
 	plan.Content = types.StringValue(string(body))
@@ -217,7 +213,7 @@ func (r *apiKubeconfigResource) Delete(ctx context.Context, req resource.DeleteR
 }
 
 // readToken reads the kubeconfig's token: found false on 404.
-func (r *apiKubeconfigResource) readToken(ctx context.Context, clusterID client.ClusterID, tokenID uuid.UUID) (*client.ProxyToken, bool, diag.Diagnostics) {
+func (r *apiKubeconfigResource) readToken(ctx context.Context, clusterID client.ClusterID, tokenID client.OrgID) (*client.ProxyToken, bool, diag.Diagnostics) {
 	var diags diag.Diagnostics
 	res, err := r.pd.Client.GetProxyTokenWithResponse(ctx, r.pd.orgID, clusterID, tokenID)
 	if err != nil {
@@ -246,16 +242,16 @@ func flattenProxyToken(tok *client.ProxyToken, m *apiKubeconfigModel) {
 }
 
 // apiKubeconfigIDs parses the cluster and token ids held in state.
-func apiKubeconfigIDs(m *apiKubeconfigModel, diags *diag.Diagnostics) (client.ClusterID, uuid.UUID, bool) {
-	clusterID, err := parseID(m.ClusterID.ValueString())
+func apiKubeconfigIDs(m *apiKubeconfigModel, diags *diag.Diagnostics) (cluster, token client.OrgID, ok bool) {
+	cluster, err := parseID(m.ClusterID.ValueString())
 	if err != nil {
-		diags.AddError("Invalid state", fmt.Sprintf("cluster_id %q in state is not a UUID.", m.ClusterID.ValueString()))
-		return clusterID, uuid.UUID{}, false
+		diags.AddAttributeError(path.Root("cluster_id"), "Invalid cluster_id in state", err.Error())
+		return cluster, token, false
 	}
-	tokenID, err := uuid.Parse(m.ID.ValueString())
+	token, err = parseID(m.ID.ValueString())
 	if err != nil {
-		diags.AddError("Invalid state", fmt.Sprintf("id %q in state is not a UUID.", m.ID.ValueString()))
-		return clusterID, uuid.UUID{}, false
+		diags.AddAttributeError(path.Root("id"), "Invalid id in state", err.Error())
+		return cluster, token, false
 	}
-	return clusterID, tokenID, true
+	return cluster, token, true
 }

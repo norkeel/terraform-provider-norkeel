@@ -30,8 +30,8 @@ var (
 const ProxyTokenTTL = 90 * 24 * time.Hour
 
 type proxyToken struct {
-	id, org, cluster, name string
-	expiresAt              time.Time
+	id, cluster, name string
+	expiresAt         time.Time
 }
 
 // proxyStore is embedded by value in Server; its zero value is usable.
@@ -104,10 +104,7 @@ func (s *Server) routeProxyKubeconfig(w http.ResponseWriter, r *http.Request, pa
 		apiError(w, http.StatusNotFound, "not_found", "organization not found")
 		return true
 	}
-	s.clusters.mu.Lock()
-	c, ok := s.clusters.clusters[cid]
-	s.clusters.mu.Unlock()
-	if !ok || c.orgID != org {
+	if !s.clusterInOrg(org, cid) {
 		apiError(w, http.StatusNotFound, "not_found", "cluster not found")
 		return true
 	}
@@ -125,7 +122,7 @@ func (s *Server) routeProxyKubeconfig(w http.ResponseWriter, r *http.Request, pa
 			return true
 		}
 		s.proxy.seq++
-		t := &proxyToken{id: uuid.NewString(), org: org, cluster: cid,
+		t := &proxyToken{id: uuid.NewString(), cluster: cid,
 			name:      fmt.Sprintf("kubectl-c-20261208-%06x", s.proxy.seq),
 			expiresAt: time.Now().UTC().Add(ProxyTokenTTL).Truncate(time.Second)}
 		s.proxy.tokens[t.id] = t
@@ -140,7 +137,7 @@ func (s *Server) routeProxyKubeconfig(w http.ResponseWriter, r *http.Request, pa
 	}
 
 	t, ok := s.proxy.tokens[tid]
-	if !ok || t.cluster != cid || t.org != org || !time.Now().Before(t.expiresAt) {
+	if !ok || t.cluster != cid || !time.Now().Before(t.expiresAt) {
 		apiError(w, http.StatusNotFound, "not_found", "Resource not found")
 		return true
 	}

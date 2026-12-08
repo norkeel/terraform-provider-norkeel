@@ -71,9 +71,9 @@ func (d *kubeconfigDataSource) Read(ctx context.Context, req datasource.ReadRequ
 		return
 	}
 	defer hr.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(hr.Body, maxKubeconfigBytes+1))
-	if err != nil {
-		resp.Diagnostics.AddError("Cannot read the kubeconfig", fmt.Sprintf("Reading the response body of GET %s: %s", hr.Request.URL, err))
+	body, problem := readKubeconfigBody(hr)
+	if problem != "" {
+		resp.Diagnostics.AddError("Cannot read the kubeconfig", problem)
 		return
 	}
 	switch {
@@ -85,19 +85,37 @@ func (d *kubeconfigDataSource) Read(ctx context.Context, req datasource.ReadRequ
 		apierr.ToDiagnostics(apierr.Parse(hr.StatusCode, hr.Header, body), &resp.Diagnostics, path.Empty())
 		return
 	}
-	if len(body) > maxKubeconfigBytes {
-		resp.Diagnostics.AddError("Norkeel API answered 200 without a kubeconfig",
-			fmt.Sprintf("GET %s returned a body larger than %d bytes, which is not a kubeconfig.", hr.Request.URL, maxKubeconfigBytes))
-		return
-	}
-	if len(bytes.TrimSpace(body)) == 0 || !bytes.Contains(body, []byte("apiVersion")) {
-		resp.Diagnostics.AddError("Norkeel API answered 200 without a kubeconfig",
-			fmt.Sprintf("GET %s returned %s with content type %q and a body that is not a kubeconfig (%d bytes, no `apiVersion`).",
-				hr.Request.URL, hr.Status, hr.Header.Get("Content-Type"), len(body)))
+	if problem := notKubeconfig(hr, body); problem != "" {
+		resp.Diagnostics.AddError("Norkeel API answered 200 without a kubeconfig", problem)
 		return
 	}
 	out := kubeconfigModel{ClusterID: cfg.ClusterID, Content: types.StringValue(string(body))}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &out)...)
+}
+
+// readKubeconfigBody reads a kubeconfig download, at most one byte past
+// maxKubeconfigBytes so notKubeconfig can tell an oversized body apart. It
+// returns the problem as diagnostic detail, or "".
+func readKubeconfigBody(hr *http.Response) ([]byte, string) {
+	body, err := io.ReadAll(io.LimitReader(hr.Body, maxKubeconfigBytes+1))
+	if err != nil {
+		return nil, fmt.Sprintf("Reading the response body of GET %s: %s", hr.Request.URL, err)
+	}
+	return body, ""
+}
+
+// notKubeconfig says why a 200 body is not a kubeconfig, or "" when it is
+// one. Shared by data.norkeel_kubeconfig and norkeel_api_kubeconfig so the
+// two cannot drift on what counts as a kubeconfig.
+func notKubeconfig(hr *http.Response, body []byte) string {
+	if len(body) > maxKubeconfigBytes {
+		return fmt.Sprintf("GET %s returned a body larger than %d bytes, which is not a kubeconfig.", hr.Request.URL, maxKubeconfigBytes)
+	}
+	if len(bytes.TrimSpace(body)) == 0 || !bytes.Contains(body, []byte("apiVersion")) {
+		return fmt.Sprintf("GET %s returned %s with content type %q and a body that is not a kubeconfig (%d bytes, no `apiVersion`).",
+			hr.Request.URL, hr.Status, hr.Header.Get("Content-Type"), len(body))
+	}
+	return ""
 }
 
 // kubeconfigConflictDetail renders the API's 409, which has two causes:
