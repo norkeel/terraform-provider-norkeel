@@ -339,3 +339,29 @@ func TestRetries5xxOnGetButNotOnPost(t *testing.T) {
 		t.Fatalf("posts = %d, want 1 (POST is not retried on 5xx)", posts)
 	}
 }
+
+// A GET marked NotIdempotent (one that mints something on every call) is
+// retried like a POST: a 5xx is final, since the server may have acted.
+func TestNotIdempotentGetIsNotRetriedOn5xx(t *testing.T) {
+	var gets int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&gets, 1)
+		w.WriteHeader(503)
+	}))
+	defer srv.Close()
+	tr := New("t", http.DefaultTransport).(*retryTransport)
+	tr.backoff = func(int) time.Duration { return 0 }
+	c := &http.Client{Transport: tr}
+	req, err := http.NewRequestWithContext(NotIdempotent(context.Background()), http.MethodGet, srv.URL, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := c.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 503 || atomic.LoadInt32(&gets) != 1 {
+		t.Fatalf("status %d after %d GETs, want 503 after 1 (a NotIdempotent GET is not retried on 5xx)", resp.StatusCode, gets)
+	}
+}

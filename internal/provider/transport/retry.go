@@ -83,7 +83,7 @@ func (t *retryTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	// Never replay a body that cannot be re-opened: the second attempt would
 	// send an empty or half-consumed payload, which is worse than the failure.
 	replayable := !hasBody || req.GetBody != nil
-	idempotent := isIdempotent(req.Method)
+	idempotent := isIdempotent(req.Method) && req.Context().Value(notIdempotentKey{}) == nil
 
 	for attempt := 0; ; attempt++ {
 		if attempt > 0 && hasBody {
@@ -150,6 +150,17 @@ func (t *retryTransport) retryAfter(resp *http.Response, attempt int, idempotent
 	default:
 		return 0, false
 	}
+}
+
+type notIdempotentKey struct{}
+
+// NotIdempotent marks the requests made with the returned context as having a
+// side effect even though their method is idempotent - GET …/proxy-kubeconfig
+// mints a new token on every call. The transport then retries them like a
+// POST: not on a 5xx, and after a transport error only when nothing reached
+// the server. Replaying one would mint a second token and leak the first.
+func NotIdempotent(ctx context.Context) context.Context {
+	return context.WithValue(ctx, notIdempotentKey{}, true)
 }
 
 func isIdempotent(method string) bool {

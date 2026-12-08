@@ -7,8 +7,9 @@ package fakeapi
 //	DELETE /organizations/{org}/clusters/{id}/proxy-tokens/{tokenID}  204 | 404
 //
 // Every download mints a NEW token (two downloads are two tokens). A token
-// reads 404 once revoked or expired, or when it belongs to another cluster.
-// Unlike …/kubeconfig, the download does not depend on the cluster's status.
+// reads 404 once revoked or expired, or when it belongs to another cluster;
+// an expired token can still be revoked (204), as the API documents. Unlike
+// …/kubeconfig, the download does not depend on the cluster's status.
 
 import (
 	"fmt"
@@ -65,7 +66,8 @@ func (s *Server) SetProxyOmitTokenID(omit bool) {
 	s.proxy.noHeader = omit
 }
 
-// ProxyTokenIDs returns the ids of the live proxy tokens, sorted.
+// ProxyTokenIDs returns the ids of the unrevoked proxy tokens (expired ones
+// included, since the API still revokes those), sorted.
 func (s *Server) ProxyTokenIDs() []string {
 	s.proxy.mu.Lock()
 	defer s.proxy.mu.Unlock()
@@ -137,12 +139,16 @@ func (s *Server) routeProxyKubeconfig(w http.ResponseWriter, r *http.Request, pa
 	}
 
 	t, ok := s.proxy.tokens[tid]
-	if !ok || t.cluster != cid || !time.Now().Before(t.expiresAt) {
+	if !ok || t.cluster != cid {
 		apiError(w, http.StatusNotFound, "not_found", "Resource not found")
 		return true
 	}
 	switch r.Method {
 	case http.MethodGet:
+		if !time.Now().Before(t.expiresAt) { // an expired token reads 404 but can still be revoked
+			apiError(w, http.StatusNotFound, "not_found", "Resource not found")
+			return true
+		}
 		writeJSON(w, http.StatusOK, map[string]any{"id": t.id, "name": t.name, "expires_at": t.expiresAt.Format(time.RFC3339)})
 	case http.MethodDelete:
 		delete(s.proxy.tokens, tid)

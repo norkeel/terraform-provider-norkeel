@@ -139,7 +139,7 @@ func (r *clusterResource) Schema(ctx context.Context, _ resource.SchemaRequest, 
 			// default stays true, like the Bridge's switch, so omitting the
 			// attribute still produces a cluster reachable without it. The API's own create
 			// request schema still defaults it to false (CreateClusterRequest.
-			// public_endpoint, api/openapi.yaml:3716-3717 - the Cluster response
+			// public_endpoint, api/openapi.yaml:5406-5408 - the Cluster response
 			// object carries no default at all), so the provider always sends
 			// the value explicitly on create rather than relying on the API to
 			// default it. The owner

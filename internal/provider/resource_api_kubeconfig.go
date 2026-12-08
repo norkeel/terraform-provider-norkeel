@@ -16,6 +16,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/norkeel/terraform-provider-norkeel/internal/client"
+	"github.com/norkeel/terraform-provider-norkeel/internal/provider/apierr"
+	"github.com/norkeel/terraform-provider-norkeel/internal/provider/transport"
 )
 
 var (
@@ -91,30 +93,49 @@ func (r *apiKubeconfigResource) Create(ctx context.Context, req resource.CreateR
 	if !ok {
 		return
 	}
-	hr, err := r.pd.Client.GetProxyKubeconfig(ctx, r.pd.orgID, clusterID)
+	// Every download mints a token, so the GET must not be replayed: a retry
+	// after a 5xx or a lost answer would mint a second token and leak the first.
+	hr, err := r.pd.Client.GetProxyKubeconfig(transport.NotIdempotent(ctx), r.pd.orgID, clusterID)
 	if err != nil {
 		resp.Diagnostics.AddError("Cannot create the kubeconfig", err.Error())
 		return
 	}
 	defer hr.Body.Close()
-	body, problem := readKubeconfigBody(hr)
-	if problem != "" {
-		resp.Diagnostics.AddError("Cannot create the kubeconfig", problem)
+	// A body that fails to read on a 200 is still a minted token: it is
+	// handled below, once the header has named that token.
+	body, readProblem := readKubeconfigBody(hr)
+	switch {
+	case hr.StatusCode == http.StatusOK:
+	case readProblem != "":
+		resp.Diagnostics.AddError("Cannot create the kubeconfig", readProblem)
 		return
-	}
-	switch hr.StatusCode {
-	case http.StatusOK:
-	case http.StatusServiceUnavailable:
+	case hr.StatusCode == http.StatusServiceUnavailable:
+		e := apierr.Parse(hr.StatusCode, hr.Header, body)
+		rid := ""
+		if e.RequestID != "" {
+			rid = ", request id " + e.RequestID
+		}
 		resp.Diagnostics.AddError("kubectl through the Norkeel API is not available",
-			"The Norkeel API answered 503: kubectl through the Norkeel API is not enabled on this platform, so it cannot issue this kubeconfig. Use the `norkeel_kubeconfig` data source for a cluster with a public API endpoint.")
+			fmt.Sprintf("The Norkeel API answered 503 (%s%s): kubectl through the Norkeel API is not enabled on this platform, or a service it depends on is down, so it cannot issue this kubeconfig. "+
+				"Where it is not enabled, use the `norkeel_kubeconfig` data source for a cluster with a public API endpoint.", apierr.Truncate(e.Message, 200), rid))
 		return
 	default:
 		addAPIError(&resp.Diagnostics, hr.StatusCode, hr.Header, body, path.Empty())
 		return
 	}
 
+	problem := readProblem
+	if problem == "" {
+		problem = notKubeconfig(hr, body)
+	}
 	tokenID, err := parseID(hr.Header.Get(proxyTokenIDHeader))
 	if err != nil {
+		if problem != "" {
+			// Neither a token id nor a kubeconfig: nothing says this answer
+			// came from an API that minted anything.
+			resp.Diagnostics.AddError("Norkeel API answered 200 without a kubeconfig", problem)
+			return
+		}
 		resp.Diagnostics.AddError("Norkeel API did not name the kubeconfig's token",
 			fmt.Sprintf("GET %s returned a kubeconfig without a valid %s header (%q), so its token cannot be tracked or revoked on destroy. "+
 				"The API is older than this provider needs. A token named kubectl-<cluster>-<date>-<hex> was minted and is not in state: an admin can revoke it under API tokens in the Bridge.",
@@ -124,12 +145,15 @@ func (r *apiKubeconfigResource) Create(ctx context.Context, req resource.CreateR
 	plan.ID = types.StringValue(tokenID.String())
 	plan.Name = types.StringNull()
 	plan.ExpiresAt = types.StringNull()
-	if problem := notKubeconfig(hr, body); problem != "" {
+	if problem != "" {
 		// Keep the token in state (tainted) so the next apply revokes it.
 		plan.Content = types.StringNull()
 		resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
-		resp.Diagnostics.AddError("Norkeel API answered 200 without a kubeconfig",
-			problem+" Its token is kept in state so the next apply revokes it.")
+		title := "Norkeel API answered 200 without a kubeconfig"
+		if readProblem != "" {
+			title = "Cannot create the kubeconfig"
+		}
+		resp.Diagnostics.AddError(title, problem+" Its token is kept in state so the next apply revokes it.")
 		return
 	}
 	plan.Content = types.StringValue(string(body))
@@ -213,7 +237,7 @@ func (r *apiKubeconfigResource) Delete(ctx context.Context, req resource.DeleteR
 }
 
 // readToken reads the kubeconfig's token: found false on 404.
-func (r *apiKubeconfigResource) readToken(ctx context.Context, clusterID client.ClusterID, tokenID client.OrgID) (*client.ProxyToken, bool, diag.Diagnostics) {
+func (r *apiKubeconfigResource) readToken(ctx context.Context, clusterID client.ClusterID, tokenID client.TokenID) (*client.ProxyToken, bool, diag.Diagnostics) {
 	var diags diag.Diagnostics
 	res, err := r.pd.Client.GetProxyTokenWithResponse(ctx, r.pd.orgID, clusterID, tokenID)
 	if err != nil {
@@ -242,7 +266,7 @@ func flattenProxyToken(tok *client.ProxyToken, m *apiKubeconfigModel) {
 }
 
 // apiKubeconfigIDs parses the cluster and token ids held in state.
-func apiKubeconfigIDs(m *apiKubeconfigModel, diags *diag.Diagnostics) (cluster, token client.OrgID, ok bool) {
+func apiKubeconfigIDs(m *apiKubeconfigModel, diags *diag.Diagnostics) (cluster client.ClusterID, token client.TokenID, ok bool) {
 	cluster, err := parseID(m.ClusterID.ValueString())
 	if err != nil {
 		diags.AddAttributeError(path.Root("cluster_id"), "Invalid cluster_id in state", err.Error())
