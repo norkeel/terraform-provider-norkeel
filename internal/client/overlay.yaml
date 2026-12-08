@@ -37,3 +37,30 @@ actions:
   - target: "$.paths['/api/v1/admin/organizations/{orgID}/storage-quota'].put.requestBody.content['application/json'].schema.properties.quota_gb"
     update:
       x-omitempty: false
+  - target: "$.components.schemas.APIToken.properties['created_by_email','created_by_member_id']"
+    update:
+      x-omitempty: false
+  - target: "$.components.schemas.AdminDunningEpisode.properties['cancel_requested_at','cancel_requested_by','delete_at','deleted_at','last_error','next_transition_at','paused_at','started_at','suspend_at','suspended_at']"
+    update:
+      x-omitempty: false
+  - target: "$.components.schemas.AdminDunningStatus.properties['episode','paused_at','suspended_unpaid_at']"
+    update:
+      x-omitempty: false
+  - target: "$.components.schemas.CurrentDiscount.properties['current']"
+    update:
+      x-omitempty: false
+  - target: "$.components.schemas.DunningStatus.properties['deleted_at','paused_at','suspended_at']"
+    update:
+      x-omitempty: false
+  - target: "$.components.schemas.MemberInviteAcceptanceResult.properties['org_id']"
+    update:
+      x-omitempty: false
+  - target: "$.components.schemas.OrgDiscount.properties['code_id','expires_at','revoked_at','superseded_at']"
+    update:
+      x-omitempty: false
+  - target: "$.paths['/api/v1/organizations/{orgID}/billing/dunning'].get.responses['200'].content['application/json'].schema.properties.dunning"
+    update:
+      x-omitempty: false
+  - target: "$.paths['/api/v1/organizations/{orgID}/clusters/{clusterID}/volumes'].get.responses['200'].content['application/json'].schema.properties.storage_classes"
+    update:
+      x-omitempty: false

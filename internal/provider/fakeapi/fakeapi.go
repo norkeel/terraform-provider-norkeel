@@ -64,6 +64,7 @@ type Server struct {
 	k8sVersions  k8sVersionsStore // see regions.go; own lock
 	regionsEmpty bool             // see regions.go SetRegionsEmpty; protected by mu
 	kubeconfigs  kubeconfigStore  // see kubeconfig.go; own lock
+	proxy        proxyStore       // see proxy_kubeconfig.go; own lock
 	lbs          lbStore          // see loadbalancers.go; own lock
 	volumes      volumeStore      // see volumes.go; own lock
 	machines     machineStore     // see machines.go; own lock
@@ -211,6 +212,8 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request) {
 		// served by networks.go
 	case s.routeKubeconfig(w, r, path, body):
 		// served by kubeconfig.go
+	case s.routeProxyKubeconfig(w, r, path):
+		// served by proxy_kubeconfig.go
 	case s.routeLoadBalancers(w, r, path, body):
 		// served by loadbalancers.go
 	case s.routeVolumes(w, r, path, body):

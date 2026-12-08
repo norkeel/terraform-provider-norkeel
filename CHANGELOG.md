@@ -3,6 +3,25 @@
 Release notes for the GitHub Release are written from this file; GoReleaser's
 generated changelog is disabled (`.goreleaser.yml`).
 
+## 0.3.0 (Unreleased)
+
+FEATURES:
+
+* **New resource:** `norkeel_api_kubeconfig`, a kubeconfig for kubectl through
+  the Norkeel API. It reaches a private cluster (`public_endpoint = false`) as
+  well as a public one. Creating it mints a token for that file only;
+  destroying it revokes the token, and a token revoked elsewhere or expired is
+  replaced on the next apply. Needs a platform where kubectl through the
+  Norkeel API is enabled.
+
+ENHANCEMENTS:
+
+* resource/norkeel_cluster: `public_endpoint = false` is documented as a
+  private cluster reached through `norkeel_api_kubeconfig`. The default stays
+  `true`.
+* resource/norkeel_cluster_network: documents that the authorized networks
+  also apply to kubectl through the Norkeel API.
+
 ## 0.2.1 (2026-11-30)
 
 NOTES:

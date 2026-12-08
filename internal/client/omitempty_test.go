@@ -22,15 +22,42 @@ import (
 // properties - so these tests pin the generated client that results.
 
 // requiredNullable maps every property in the vendored spec that is both
-// required and nullable to the generated field it becomes, written
-// "GoType.json_name". Each one needs an `x-omitempty: false` action in
-// overlay.yaml.
-var requiredNullable = map[string]string{
-	"components.schemas.SharedStorageQuota.configured_gb":        "SharedStorageQuota.configured_gb",
-	"components.schemas.SharedStorageQuota.observed_quota_bytes": "SharedStorageQuota.observed_quota_bytes",
-	"components.schemas.SharedStorageQuota.observed_used_bytes":  "SharedStorageQuota.observed_used_bytes",
+// required and nullable to the generated fields it becomes, written
+// "GoType.json_name": usually one, more when another schema embeds it through
+// allOf (APIToken in APITokenWithSecret). Each property needs an
+// `x-omitempty: false` action in overlay.yaml.
+var requiredNullable = map[string][]string{
+	"components.schemas.APIToken.created_by_email":               {"APIToken.created_by_email", "APITokenWithSecret.created_by_email"},
+	"components.schemas.APIToken.created_by_member_id":           {"APIToken.created_by_member_id", "APITokenWithSecret.created_by_member_id"},
+	"components.schemas.AdminDunningEpisode.cancel_requested_at": {"AdminDunningEpisode.cancel_requested_at"},
+	"components.schemas.AdminDunningEpisode.cancel_requested_by": {"AdminDunningEpisode.cancel_requested_by"},
+	"components.schemas.AdminDunningEpisode.delete_at":           {"AdminDunningEpisode.delete_at"},
+	"components.schemas.AdminDunningEpisode.deleted_at":          {"AdminDunningEpisode.deleted_at"},
+	"components.schemas.AdminDunningEpisode.last_error":          {"AdminDunningEpisode.last_error"},
+	"components.schemas.AdminDunningEpisode.next_transition_at":  {"AdminDunningEpisode.next_transition_at"},
+	"components.schemas.AdminDunningEpisode.paused_at":           {"AdminDunningEpisode.paused_at"},
+	"components.schemas.AdminDunningEpisode.started_at":          {"AdminDunningEpisode.started_at"},
+	"components.schemas.AdminDunningEpisode.suspend_at":          {"AdminDunningEpisode.suspend_at"},
+	"components.schemas.AdminDunningEpisode.suspended_at":        {"AdminDunningEpisode.suspended_at"},
+	"components.schemas.AdminDunningStatus.episode":              {"AdminDunningStatus.episode"},
+	"components.schemas.AdminDunningStatus.paused_at":            {"AdminDunningStatus.paused_at"},
+	"components.schemas.AdminDunningStatus.suspended_unpaid_at":  {"AdminDunningStatus.suspended_unpaid_at"},
+	"components.schemas.CurrentDiscount.current":                 {"CurrentDiscount.current"},
+	"components.schemas.DunningStatus.deleted_at":                {"DunningStatus.deleted_at"},
+	"components.schemas.DunningStatus.paused_at":                 {"DunningStatus.paused_at"},
+	"components.schemas.DunningStatus.suspended_at":              {"DunningStatus.suspended_at"},
+	"components.schemas.MemberInviteAcceptanceResult.org_id":     {"MemberInviteAcceptanceResult.org_id"},
+	"components.schemas.OrgDiscount.code_id":                     {"OrgDiscount.code_id"},
+	"components.schemas.OrgDiscount.expires_at":                  {"OrgDiscount.expires_at"},
+	"components.schemas.OrgDiscount.revoked_at":                  {"OrgDiscount.revoked_at"},
+	"components.schemas.OrgDiscount.superseded_at":               {"OrgDiscount.superseded_at"},
+	"components.schemas.SharedStorageQuota.configured_gb":        {"SharedStorageQuota.configured_gb"},
+	"components.schemas.SharedStorageQuota.observed_quota_bytes": {"SharedStorageQuota.observed_quota_bytes"},
+	"components.schemas.SharedStorageQuota.observed_used_bytes":  {"SharedStorageQuota.observed_used_bytes"},
 
-	"paths./api/v1/admin/organizations/{orgID}/storage-quota.put.requestBody.content.application/json.schema.quota_gb": "AdminSetSharedStorageQuotaJSONBody.quota_gb",
+	"paths./api/v1/admin/organizations/{orgID}/storage-quota.put.requestBody.content.application/json.schema.quota_gb":                   {"AdminSetSharedStorageQuotaJSONBody.quota_gb"},
+	"paths./api/v1/organizations/{orgID}/billing/dunning.get.responses.200.content.application/json.schema.dunning":                      {"GetDunningStatusResponse.dunning"},
+	"paths./api/v1/organizations/{orgID}/clusters/{clusterID}/volumes.get.responses.200.content.application/json.schema.storage_classes": {"ListClusterVolumesResponse.storage_classes"},
 }
 
 func isNullable(prop map[string]any) bool {
@@ -154,8 +181,8 @@ func pointerFieldsWithoutOmitempty(t *testing.T) []string {
 // required nullable property with no `x-omitempty: false` action.
 func TestContract_OnlyRequiredNullableFieldsLackOmitempty(t *testing.T) {
 	var want []string
-	for _, field := range requiredNullable {
-		want = append(want, field)
+	for _, fields := range requiredNullable {
+		want = append(want, fields...)
 	}
 	sort.Strings(want)
 	got := pointerFieldsWithoutOmitempty(t)

@@ -132,10 +132,12 @@ func (r *clusterResource) Schema(ctx context.Context, _ resource.SchemaRequest, 
 			// and with RequiresReplace it is a REPLACEMENT; if state holds true it
 			// is a no-op. The description says so.
 			//
-			// The default is true by owner ruling 2026-09-22: the platform
-			// currently has no supported access path to a cluster without the
-			// public endpoint (the vendored OpenAPI's I-14), so omitting the
-			// attribute must produce a usable cluster. The API's own create
+			// The default is true by owner ruling 2026-09-22, made when a
+			// cluster without the public endpoint had no access path at all.
+			// kubectl through the Norkeel API (norkeel_api_kubeconfig) now
+			// reaches a private cluster where the platform offers it; the
+			// default stays true, like the Bridge's switch, so omitting the
+			// attribute still produces a cluster reachable without it. The API's own create
 			// request schema still defaults it to false (CreateClusterRequest.
 			// public_endpoint, api/openapi.yaml:3716-3717 - the Cluster response
 			// object carries no default at all), so the provider always sends
@@ -149,7 +151,7 @@ func (r *clusterResource) Schema(ctx context.Context, _ resource.SchemaRequest, 
 			"public_endpoint": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true),
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.RequiresReplace()},
 				MarkdownDescription: "Expose the API server on a public IPv4 address and DNS name. Defaults to `true` — the public API endpoint, billed as one public IP per month (see the platform's pricing); omitting the attribute therefore creates the endpoint and incurs that charge. " +
-					"`false` is still accepted by the API but is not a supported configuration (vendored OpenAPI, tracked internally as I-14): the cluster has NO supported access path from outside the platform (no laptop or CI access). " +
+					"`false` creates a private cluster: no public address and no endpoint charge. Reach it with kubectl through the Norkeel API (`norkeel_api_kubeconfig`); where the platform does not offer that, a private cluster has no access path from outside the platform. " +
 					"Immutable: changing it replaces the cluster. Removing it from the configuration plans the default (`true`), which replaces a cluster created with `false` — including an imported cluster that reads `false`; set `public_endpoint = false` explicitly to keep it."},
 			// plan is Optional and NOT Computed: what the configuration says is
 			// what state holds. Measured in aether-api@8e9045a: an omitted plan
@@ -628,7 +630,7 @@ func flattenCluster(c *client.Cluster, m *clusterModel) {
 	// list (measured in api/openapi.yaml), so it can legitimately be absent.
 	// The API always echoes the key in practice (measured), so absent never
 	// happens today. Absent still maps to FALSE here, matching the API's own
-	// reading of a cluster with no public endpoint (the gap it calls I-14)
+	// reading of a cluster with no public endpoint (a private cluster)
 	// rather than a third state - but with Default now `true`, an absent key
 	// would contradict a planned `true` and surface as "Provider produced
 	// inconsistent result after apply" rather than silently pass. Do NOT use
