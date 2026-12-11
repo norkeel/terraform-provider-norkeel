@@ -3,7 +3,7 @@
 Release notes for the GitHub Release are written from this file; GoReleaser's
 generated changelog is disabled (`.goreleaser.yml`).
 
-## 0.3.0 (Unreleased)
+## 0.3.0 (2026-12-11)
 
 FEATURES:
 
