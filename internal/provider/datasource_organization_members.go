@@ -39,7 +39,7 @@ func (d *organizationMembersDataSource) Metadata(_ context.Context, req datasour
 
 func (d *organizationMembersDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Every membership of the provider's organization, including those the person has not accepted yet (`accepted_at` is null).",
+		MarkdownDescription: "Every membership of the provider's organization, including those the person has not accepted yet.",
 		Attributes: map[string]schema.Attribute{
 			"members": schema.ListNestedAttribute{Computed: true,
 				MarkdownDescription: "The memberships, in the API's order (by membership id).",

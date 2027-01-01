@@ -3,12 +3,12 @@
 page_title: "norkeel_organization_members Data Source - norkeel"
 subcategory: ""
 description: |-
-  Every membership of the provider's organization, including those the person has not accepted yet (accepted_at is null).
+  Every membership of the provider's organization, including those the person has not accepted yet.
 ---
 
 # norkeel_organization_members (Data Source)
 
-Every membership of the provider's organization, including those the person has not accepted yet (`accepted_at` is null).
+Every membership of the provider's organization, including those the person has not accepted yet.
 
 
 
