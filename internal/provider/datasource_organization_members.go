@@ -39,7 +39,7 @@ func (d *organizationMembersDataSource) Metadata(_ context.Context, req datasour
 
 func (d *organizationMembersDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Every membership of the provider's organization.",
+		MarkdownDescription: "Every membership of the provider's organization, including those the person has not accepted yet (`accepted_at` is null).",
 		Attributes: map[string]schema.Attribute{
 			"members": schema.ListNestedAttribute{Computed: true,
 				MarkdownDescription: "The memberships, in the API's order (by membership id).",
@@ -48,7 +48,7 @@ func (d *organizationMembersDataSource) Schema(_ context.Context, _ datasource.S
 					"email":       schema.StringAttribute{Computed: true, MarkdownDescription: "Login email address of the member."},
 					"role":        schema.StringAttribute{Computed: true, MarkdownDescription: "`owner`, `admin`, `member` or `viewer`."},
 					"invited_by":  schema.StringAttribute{Computed: true, MarkdownDescription: "UUID of the user who invited the member; null when not recorded (always for memberships created through the API)."},
-					"accepted_at": schema.StringAttribute{Computed: true, MarkdownDescription: "Time the invitation was accepted (RFC 3339); null when not recorded."},
+					"accepted_at": schema.StringAttribute{Computed: true, MarkdownDescription: "Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to."},
 					"created_at":  schema.StringAttribute{Computed: true, MarkdownDescription: "Creation time of the membership (RFC 3339)."},
 				}}},
 		},

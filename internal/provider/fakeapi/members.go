@@ -1,34 +1,36 @@
 package fakeapi
 
-// Member routes of the fake, reproducing what aether-api DOES (measured at
-// aether-api 8e9045a; SDD task-9-measured-contract.md §7-§10):
+// Member routes of the fake, reproducing what aether-api DOES at 14e9a26 for an
+// API token with role admin:
 //
 //	GET    /organizations/{org}/members         200 {items[], next_cursor?}
-//	POST   /organizations/{org}/members         201 Member | 400 | 409 | 422
+//	POST   /organizations/{org}/members         201 Member | 400 | 403 | 409 | 422
 //	GET    /organizations/{org}/members/{mid}   200 Member | 404
-//	PUT    /organizations/{org}/members/{mid}   403 token_not_permitted, ALWAYS
-//	DELETE /organizations/{org}/members/{mid}   204 | 404
+//	PUT    /organizations/{org}/members/{mid}   200 Member | 400 | 403 | 404 | 409
+//	DELETE /organizations/{org}/members/{mid}   204 | 404 | 409
 //
 // Behaviours that matter and that the fake copies:
-//   - POST creates an immediately effective MEMBERSHIP row (no invitation, no
-//     Keycloak account). The body is exactly {email, role}, both required; an
+//   - POST creates a membership that WAITS for the person: pending is true and
+//     accepted_at absent until they accept in the Bridge (AcceptMember). The
+//     body is exactly {email, role}, both required; an
 //     unknown key is 400. 422 details: email/required/"Email is required",
 //     role/required/"Role is required", role/invalid/"Role must be one of:
 //     owner, admin, member, viewer". The email is stored VERBATIM and
 //     uniqueness is case-INSENSITIVE, as aether-api's organization role
 //     enforcement compares member emails (lower(email) on both sides): an
 //     address equal to an existing member's in any letter case is 409
-//     conflict "Member already exists". No role gate: an organization token
-//     may add any role, owner included;
+//     conflict "Member already exists". Role owner is 403
+//     token_not_permitted, decided before the uniqueness check;
 //   - the response Member carries id (the membership row id), org_id, email,
-//     role, created_at and NEVER invited_by / accepted_at (no code path writes
-//     them on API-created rows);
-//   - PUT is 403 token_not_permitted "API tokens may not modify member roles
-//     - use an owner or admin login" for EVERY token, decided before the body
-//     is read or the member looked up (§8). The API's 500 for an invalid role
-//     on PUT is therefore unreachable with a token and is not modelled;
+//     role, pending, created_at, accepted_at once accepted, and NEVER
+//     invited_by (no code path writes it on API-created rows);
+//   - PUT changes the role and keeps the row, its id and its acceptance. An
+//     invalid role is 400 bad_request. The role the member already has changes
+//     nothing and is allowed, owner included; changing another role to owner is
+//     403 token_not_permitted; demoting the last owner is ALWAYS 409
+//     last_owner, because every API that admits a token here refuses it;
 //   - GET/DELETE of a missing member, or another org's member, is 404. DELETE
-//     answers 204 and a second DELETE 404. By default there is no
+//     answers 204 and a second DELETE 404. By default DELETE has no
 //     last-owner guard (an API that does not refuse it: the provider's own
 //     guard is what is under test); SetLastOwnerEnforced turns on the API's
 //     409 last_owner refusal;
@@ -57,6 +59,7 @@ var memberRoles = map[string]bool{"owner": true, "admin": true, "member": true, 
 type fakeMember struct {
 	id, email, role string
 	created         int // creation order, for a monotonic created_at
+	accepted        bool
 }
 
 // memberStore is guarded by the enclosing orgStore.mu.
@@ -77,7 +80,11 @@ type memberStore struct {
 
 // lastOwnerMessage is aether-api's 409 last_owner message
 // (internal/api/handler/member.go writeMemberChangeError).
-const lastOwnerMessage = "The organization's last owner cannot be removed or demoted — add another owner first"
+const lastOwnerMessage = "The organization's last owner who can sign in cannot be removed or demoted — add another owner first, and let them accept"
+
+// ownerGrantMessage is aether-api's answer to a token that asks for role owner
+// (internal/api/handler/role_gate.go writeRoleAboveOwn).
+const ownerGrantMessage = "An API token may not make anyone an owner. An owner signs in to the Bridge and does it there"
 
 func (ms *memberStore) add(org, email, role string) *fakeMember {
 	if ms.byOrg == nil {
@@ -98,10 +105,12 @@ func (ms *memberStore) find(org, id string) (*fakeMember, int) {
 	return nil, -1
 }
 
-// otherOwner reports whether org has an owner other than id.
-func (ms *memberStore) otherOwner(org, id string) bool {
+// otherOwner reports whether org keeps an owner without target. An owner who
+// has not accepted counts only when target has not either (aether-api's
+// refuseLastOwner).
+func (ms *memberStore) otherOwner(org string, target *fakeMember) bool {
 	for _, m := range ms.byOrg[org] {
-		if m.id != id && m.role == "owner" {
+		if m.id != target.id && m.role == "owner" && (m.accepted || !target.accepted) {
 			return true
 		}
 	}
@@ -109,10 +118,15 @@ func (ms *memberStore) otherOwner(org, id string) bool {
 }
 
 func memberJSON(org string, m *fakeMember) map[string]any {
-	return map[string]any{
-		"id": m.id, "org_id": org, "email": m.email, "role": m.role,
-		"created_at": orgEpoch.Add(time.Duration(m.created) * time.Second).Format(time.RFC3339),
+	created := orgEpoch.Add(time.Duration(m.created) * time.Second)
+	out := map[string]any{
+		"id": m.id, "org_id": org, "email": m.email, "role": m.role, "pending": !m.accepted,
+		"created_at": created.Format(time.RFC3339),
 	}
+	if m.accepted {
+		out["accepted_at"] = created.Add(time.Hour).Format(time.RFC3339)
+	}
+	return out
 }
 
 // SeedMember adds a membership out of band (no request is recorded) and
@@ -143,6 +157,20 @@ func (s *Server) SetMemberRole(org, id, role string) bool {
 		return false
 	}
 	m.role = role
+	return true
+}
+
+// AcceptMember accepts a membership out of band (no request is recorded), as
+// the person does in the Bridge: pending turns false and accepted_at is set an
+// hour after created_at. It reports whether the member exists.
+func (s *Server) AcceptMember(org, id string) bool {
+	s.orgStore.mu.Lock()
+	defer s.orgStore.mu.Unlock()
+	m, _ := s.orgStore.members.find(org, id)
+	if m == nil {
+		return false
+	}
+	m.accepted = true
 	return true
 }
 
@@ -236,16 +264,14 @@ func (s *Server) routeMembers(w http.ResponseWriter, r *http.Request, path strin
 		}
 		writeJSON(w, http.StatusOK, memberJSON(org, m))
 	case http.MethodPut:
-		// Before the body and before any lookup: a nonexistent member id gets
-		// the same 403 (§8).
-		apiError(w, http.StatusForbidden, "token_not_permitted", "API tokens may not modify member roles — use an owner or admin login")
+		s.updateMember(w, org, mid, body)
 	case http.MethodDelete:
 		// Find AND remove under ONE lock section: two concurrent DELETEs of
 		// the same member must yield exactly one 204 and one 404, as the real
 		// API's single DELETE ... statement does.
 		s.orgStore.mu.Lock()
 		m, i := s.orgStore.members.find(org, mid)
-		if m != nil && s.orgStore.members.lastOwner[org] && m.role == "owner" && !s.orgStore.members.otherOwner(org, mid) {
+		if m != nil && s.orgStore.members.lastOwner[org] && m.role == "owner" && !s.orgStore.members.otherOwner(org, m) {
 			s.orgStore.mu.Unlock()
 			apiError(w, http.StatusConflict, "last_owner", lastOwnerMessage)
 			return true
@@ -264,6 +290,39 @@ func (s *Server) routeMembers(w http.ResponseWriter, r *http.Request, path strin
 		apiError(w, http.StatusMethodNotAllowed, "method_not_allowed", "no route "+r.Method+" "+path)
 	}
 	return true
+}
+
+func (s *Server) updateMember(w http.ResponseWriter, org, mid string, body []byte) {
+	var req struct {
+		Role *string `json:"role"`
+	}
+	if !decodeStrict(body, &req) {
+		apiError(w, http.StatusBadRequest, "bad_request", "Invalid JSON body")
+		return
+	}
+	if req.Role != nil && !memberRoles[*req.Role] {
+		apiError(w, http.StatusBadRequest, "bad_request", "Role must be one of: owner, admin, member, viewer")
+		return
+	}
+	s.orgStore.mu.Lock()
+	defer s.orgStore.mu.Unlock()
+	m, _ := s.orgStore.members.find(org, mid)
+	if m == nil {
+		apiError(w, http.StatusNotFound, "not_found", "Member not found")
+		return
+	}
+	if req.Role != nil && *req.Role != m.role {
+		if *req.Role == "owner" {
+			apiError(w, http.StatusForbidden, "token_not_permitted", ownerGrantMessage)
+			return
+		}
+		if m.role == "owner" && !s.orgStore.members.otherOwner(org, m) {
+			apiError(w, http.StatusConflict, "last_owner", lastOwnerMessage)
+			return
+		}
+		m.role = *req.Role
+	}
+	writeJSON(w, http.StatusOK, memberJSON(org, m))
 }
 
 func (s *Server) createMember(w http.ResponseWriter, org string, body []byte) {
@@ -287,6 +346,10 @@ func (s *Server) createMember(w http.ResponseWriter, org string, body []byte) {
 	}
 	if details != nil {
 		validationError(w, details)
+		return
+	}
+	if req.Role == "owner" {
+		apiError(w, http.StatusForbidden, "token_not_permitted", ownerGrantMessage)
 		return
 	}
 	s.orgStore.mu.Lock()

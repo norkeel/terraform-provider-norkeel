@@ -3,12 +3,12 @@
 page_title: "norkeel_organization_members Data Source - norkeel"
 subcategory: ""
 description: |-
-  Every membership of the provider's organization.
+  Every membership of the provider's organization, including those the person has not accepted yet (accepted_at is null).
 ---
 
 # norkeel_organization_members (Data Source)
 
-Every membership of the provider's organization.
+Every membership of the provider's organization, including those the person has not accepted yet (`accepted_at` is null).
 
 
 
@@ -24,7 +24,7 @@ Every membership of the provider's organization.
 
 Read-Only:
 
-- `accepted_at` (String) Time the invitation was accepted (RFC 3339); null when not recorded.
+- `accepted_at` (String) Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to.
 - `created_at` (String) Creation time of the membership (RFC 3339).
 - `email` (String) Login email address of the member.
 - `id` (String) Membership UUID (not a user id).

@@ -24,6 +24,7 @@ var (
 	_ resource.Resource                = &organizationMemberResource{}
 	_ resource.ResourceWithConfigure   = &organizationMemberResource{}
 	_ resource.ResourceWithImportState = &organizationMemberResource{}
+	_ resource.ResourceWithModifyPlan  = &organizationMemberResource{}
 	_ resource.ResourceWithMoveState   = &organizationMemberResource{}
 )
 
@@ -39,7 +40,7 @@ const memberListMaxPages = 100
 // (T9-4). The API refuses the same removal with 409 last_owner where it
 // enforces organization roles; the provider check stays so the refusal comes
 // before any DELETE is sent, and against an API that does not refuse it.
-const lastOwnerRefusal = "refusing to remove the last owner: the organization would become unmanageable (roles and deletion need an owner login)"
+const lastOwnerRefusal = "refusing to remove the last owner: the organization would become unmanageable (making an owner and deleting the organization need an owner login)"
 
 // NewOrganizationMemberResource returns the norkeel_organization_member resource.
 func NewOrganizationMemberResource() resource.Resource { return &organizationMemberResource{} }
@@ -50,11 +51,11 @@ func (r *organizationMemberResource) MoveState(ctx context.Context) []resource.S
 }
 
 // organizationMemberResource manages one membership of the provider's
-// organization. There is no in-place update: the API refuses every member PUT
-// made with an API token (403 token_not_permitted), so both attributes force a
-// replacement (DELETE, then POST). An organization API token may add a member
-// with any role, owner included, and may remove an owner - except the last one
-// (409 last_owner).
+// organization. A new membership gives no access until the person accepts it in
+// the Bridge, so a role change must keep the row: it is a PUT, never a
+// replacement. An organization API token with role admin may set every role
+// except owner (403 token_not_permitted), and may demote or remove an owner -
+// except the last one who can sign in (409 last_owner).
 type organizationMemberResource struct{ pd *providerData }
 
 // organizationMemberModel is the norkeel_organization_member state.
@@ -76,26 +77,31 @@ func (r *organizationMemberResource) Metadata(_ context.Context, req resource.Me
 func (r *organizationMemberResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "A member of the provider's organization. " +
-			"The API creates the membership only. The address must already have a Norkeel login account (created through the Bridge invitation flow; aether-api #302), otherwise the member cannot sign in. Destroying the resource removes the membership and leaves the login account in place. " +
-			"There is no in-place update: changing `email` or `role` replaces the membership (it is removed, then created again with a new `id`). Do not set `create_before_destroy`: the new membership would be created while the old one still holds the address, which the API refuses (409). " +
-			"Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409). " +
-			"Removing or replacing the organization's last `owner` is refused, because nobody could change roles or delete the organization afterwards. The provider checks the member's current role before sending the removal, serialised within a single run; the API also refuses to remove the last owner (409 `last_owner`), which covers a concurrent removal in the Bridge or another run. " +
-			"An API token is not tied to the member who created it: after removing an owner (or replacing their membership with a lower role), revoke the API tokens they created in the Bridge (**Settings → API Tokens**). " +
-			"Transferring ownership takes two applies: add the new owner first, then demote or remove the old one in a second apply. Doing both in a single apply is refused by the last-owner guard or depends on the order in which Terraform happens to run the two changes.",
+			"**A new member has no access until they accept.** The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Until they accept, `accepted_at` is null. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. " +
+			"Changing `role` updates the membership in place: the person keeps their access and the membership keeps its `id`. Changing `email` replaces the membership, and the person at the new address has to accept it. Destroying the resource removes the membership and leaves the login account in place. " +
+			"**Only an organization owner, signed in to the Bridge, can make someone an owner.** A plan that adds a member with role `owner`, or changes another role to `owner`, is refused. To manage an owner here, make the person an owner in the Bridge first, then set `role = \"owner\"`, and import the membership if it is not in the state yet. An owner can be demoted and removed from Terraform. " +
+			"Removing or demoting the organization's last `owner`, or the last one who has accepted, is refused (409 `last_owner`), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. " +
+			"An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (**Settings → API Tokens**). " +
+			"Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).",
 		Attributes: map[string]schema.Attribute{
-			"id": immutableComputed("Membership UUID (not a user id). It changes when the membership is replaced."),
+			"id": immutableComputed("Membership UUID (not a user id). It changes only when the membership is replaced."),
 			"email": schema.StringAttribute{Required: true,
-				MarkdownDescription: "Login email address of the member, written in lower case (the canonical form the provider manages). The API compares member emails case-insensitively, so an address that differs from an existing member's only in letter case is refused (409). Changing it replaces the membership.",
-				PlanModifiers:       []planmodifier.String{stringplanmodifier.RequiresReplace()},
-				Validators:          []validator.String{memberEmailValidator{}}},
+				MarkdownDescription: "Login email address of the member, written in lower case (the canonical form the provider manages). The API compares member emails case-insensitively, so an address that differs from an existing member's only in letter case is refused (409). Changing it replaces the membership, except when only the letter case differs, as for an imported member whose address is stored with capitals.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplaceIf(otherAddress,
+					"Replaces the membership when the address is another one, not only written in another letter case.",
+					"Replaces the membership when the address is another one, not only written in another letter case.")},
+				Validators: []validator.String{memberEmailValidator{}}},
 			"role": schema.StringAttribute{Required: true,
-				MarkdownDescription: "One of `owner`, `admin`, `member`, `viewer`. Changing it replaces the membership: a DELETE followed by a POST, which gives the membership a new `id`. " +
-					"The Bridge never offers `owner`. An `owner` can be demoted from Terraform like any other role; only the last owner is protected, and removing or replacing it is refused.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-				Validators:    []validator.String{stringvalidator.OneOf("owner", "admin", "member", "viewer")}},
-			"invited_by":  immutableComputed("UUID of the user who invited the member. Always null for a membership created through the API."),
-			"accepted_at": immutableComputed("Time the invitation was accepted (RFC 3339). Always null for a membership created through the API."),
-			"created_at":  immutableComputed("Creation time of the membership (RFC 3339)."),
+				MarkdownDescription: "One of `owner`, `admin`, `member`, `viewer`. Changing it updates the membership in place. " +
+					"`owner` is accepted only for a member who is an owner already: an owner signed in to the Bridge makes another owner. The last owner cannot be demoted.",
+				Validators: []validator.String{stringvalidator.OneOf("owner", "admin", "member", "viewer")}},
+			"invited_by": immutableComputed("UUID of the user who invited the member. Always null for a membership created through the API."),
+			// The person can accept between the plan and the apply of a role
+			// change, so a null must not be promised as the value after it.
+			"accepted_at": schema.StringAttribute{Computed: true,
+				MarkdownDescription: "Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to.",
+				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()}},
+			"created_at": immutableComputed("Creation time of the membership (RFC 3339)."),
 		},
 	}
 }
@@ -129,6 +135,37 @@ func (memberEmailValidator) ValidateString(_ context.Context, req validator.Stri
 		resp.Diagnostics.AddAttributeError(req.Path, "Invalid email",
 			fmt.Sprintf("%q must contain exactly one @.", s))
 	}
+}
+
+// otherAddress asks for a replacement unless the planned address is the one in
+// state in another letter case: the API compares addresses that way, and a
+// replacement would take the person's access away until they accept again.
+func otherAddress(_ context.Context, req planmodifier.StringRequest, resp *stringplanmodifier.RequiresReplaceIfFuncResponse) {
+	resp.RequiresReplace = !strings.EqualFold(req.StateValue.ValueString(), req.PlanValue.ValueString())
+}
+
+// ModifyPlan refuses to make someone an owner, which the API refuses to every
+// API token. Without it a replacement (another email, or a tainted membership)
+// would remove the owner first and only then learn that it may not add one.
+// Terraform plans the create half of a replacement with a null prior state, so
+// the one check covers it. A member who is an owner already plans as usual.
+func (r *organizationMemberResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.Plan.Raw.IsNull() {
+		return // destroy
+	}
+	var planned, prior types.String
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("role"), &planned)...)
+	if !req.State.Raw.IsNull() {
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("role"), &prior)...)
+	}
+	const owner = string(client.MemberRoleOwner)
+	if resp.Diagnostics.HasError() || planned.ValueString() != owner || prior.ValueString() == owner {
+		return
+	}
+	resp.Diagnostics.AddAttributeError(path.Root("role"), "Only an owner signed in to the Bridge can make someone an owner",
+		"An API token may not add an owner or change a member's role to owner. Nothing was changed. "+
+			"Add the person with another role, let them accept, and make them an owner in the Bridge (Team & Access). "+
+			"After that, role = \"owner\" here matches the membership; import it if it is not in the state yet.")
 }
 
 // Configure receives the provider's client and organization.
@@ -199,15 +236,40 @@ func (r *organizationMemberResource) Read(ctx context.Context, req resource.Read
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
-// Update is never reached with a change to make: every configurable attribute
-// forces a replacement, and a member PUT is always 403 for an API token. It
-// therefore sends nothing and keeps the planned (= prior) values.
+// Update changes the role with one PUT of exactly {role}. The membership is
+// never removed and added again instead, whatever the API answers: that would
+// take the person's access away until they accept again. The API refuses
+// demoting the last owner (409 last_owner) inside its own transaction, so
+// there is no check before the PUT. An update that changes only the letter
+// case of the email sends the role the member already has, which changes
+// nothing.
 func (r *organizationMemberResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	var plan organizationMemberModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	id, err := parseID(plan.ID.ValueString())
+	if err != nil {
+		resp.Diagnostics.AddAttributeError(path.Root("id"), "Invalid id in state", err.Error())
+		return
+	}
+	role := client.UpdateMemberRequestRole(plan.Role.ValueString())
+	res, err := r.pd.Client.UpdateMemberWithResponse(ctx, r.pd.orgID, id, client.UpdateMemberRequest{Role: &role})
+	if err != nil {
+		resp.Diagnostics.AddError("Cannot change the organization member's role", err.Error())
+		return
+	}
+	if res.StatusCode() != http.StatusOK {
+		addAPIError(&resp.Diagnostics, res.StatusCode(), res.HTTPResponse.Header, res.Body, path.Empty())
+		return
+	}
+	if res.JSON200 == nil {
+		resp.Diagnostics.AddError("Norkeel API accepted the role change but returned no usable body",
+			describeNonJSON(res.HTTPResponse, res.Status())+". The role was probably changed, but state still holds the previous one: apply again (the change is idempotent).")
+		return
+	}
+	flattenMember(res.JSON200, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
@@ -274,9 +336,10 @@ func (r *organizationMemberResource) Delete(ctx context.Context, req resource.De
 
 // guardLastOwner lists every member (following next_cursor; a repeated cursor
 // or more than memberListMaxPages pages is an error) and refuses with an error when no owner OTHER
-// than id exists: an organization without an owner can no longer change roles
-// or be deleted (the API refuses it too, with 409 last_owner; checking first
-// means no DELETE is sent). gone reports that the
+// than id exists: an organization without an owner can no longer make one or be
+// deleted (the API refuses it too, with 409 last_owner; checking first means no
+// DELETE is sent). An owner who has not accepted yet counts here, and the API
+// then refuses the DELETE itself. gone reports that the
 // membership is already gone - a 404 during the check, or id absent from the
 // complete list - so there is nothing to delete and no owner to lose. The
 // caller holds providerData.ownerDeleteMu.
@@ -336,7 +399,7 @@ func (r *organizationMemberResource) guardLastOwner(ctx context.Context, id clie
 		return true, diags
 	}
 	diags.AddAttributeError(path.Root("role"), "Cannot remove the organization's last owner", lastOwnerRefusal+
-		". Add another owner first (in the Bridge, or with another norkeel_organization_member), or remove this membership in the Bridge.")
+		". Make another member an owner first: an owner does that, signed in to the Bridge.")
 	return false, diags
 }
 
@@ -352,11 +415,15 @@ func (r *organizationMemberResource) ImportState(ctx context.Context, req resour
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), id.String())...)
 }
 
-// flattenMember copies an API member into the model. invited_by and
-// accepted_at are absent on API-created memberships and stay null.
+// flattenMember copies an API member into the model. invited_by is absent on
+// API-created memberships, and accepted_at until the person accepts; they are
+// null then. An email the model already holds in another letter case is kept,
+// because the configuration holds the lower-case form (see otherAddress).
 func flattenMember(m *client.Member, s *organizationMemberModel) {
 	s.ID = types.StringValue(m.Id.String())
-	s.Email = types.StringValue(m.Email)
+	if !strings.EqualFold(s.Email.ValueString(), m.Email) {
+		s.Email = types.StringValue(m.Email)
+	}
 	s.Role = types.StringValue(string(m.Role))
 	s.InvitedBy = types.StringNull()
 	if m.InvitedBy != nil {
