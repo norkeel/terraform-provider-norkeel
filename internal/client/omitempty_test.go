@@ -46,6 +46,10 @@ var requiredNullable = map[string][]string{
 	"components.schemas.DunningStatus.deleted_at":                {"DunningStatus.deleted_at"},
 	"components.schemas.DunningStatus.paused_at":                 {"DunningStatus.paused_at"},
 	"components.schemas.DunningStatus.suspended_at":              {"DunningStatus.suspended_at"},
+	"components.schemas.Invoice.fx_rate":                         {"Invoice.fx_rate", "InvoiceDetail.fx_rate"},
+	"components.schemas.Invoice.fx_rate_date":                    {"Invoice.fx_rate_date", "InvoiceDetail.fx_rate_date"},
+	"components.schemas.Invoice.fx_source":                       {"Invoice.fx_source", "InvoiceDetail.fx_source"},
+	"components.schemas.MemberAccountUsage.login_id":             {"MemberAccountUsage.login_id"},
 	"components.schemas.MemberInviteAcceptanceResult.org_id":     {"MemberInviteAcceptanceResult.org_id"},
 	"components.schemas.OrgDiscount.code_id":                     {"OrgDiscount.code_id"},
 	"components.schemas.OrgDiscount.expires_at":                  {"OrgDiscount.expires_at"},
@@ -56,7 +60,9 @@ var requiredNullable = map[string][]string{
 	"components.schemas.SharedStorageQuota.observed_used_bytes":  {"SharedStorageQuota.observed_used_bytes"},
 
 	"paths./api/v1/admin/organizations/{orgID}/storage-quota.put.requestBody.content.application/json.schema.quota_gb":                   {"AdminSetSharedStorageQuotaJSONBody.quota_gb"},
+	"paths./api/v1/fx-rate.get.responses.200.content.application/json.schema.fx_rate":                                                    {"GetPublicFXRateResponse.fx_rate"},
 	"paths./api/v1/organizations/{orgID}/billing/dunning.get.responses.200.content.application/json.schema.dunning":                      {"GetDunningStatusResponse.dunning"},
+	"paths./api/v1/organizations/{orgID}/billing/fx-rate.get.responses.200.content.application/json.schema.fx_rate":                      {"GetFXRateResponse.fx_rate"},
 	"paths./api/v1/organizations/{orgID}/clusters/{clusterID}/volumes.get.responses.200.content.application/json.schema.storage_classes": {"ListClusterVolumesResponse.storage_classes"},
 }
 
