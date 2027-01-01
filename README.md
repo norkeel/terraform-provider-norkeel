@@ -34,7 +34,7 @@ same address on `registry.opentofu.org`. No other change is needed to switch eng
 
 ## Prerequisite: an API token
 
-Create an API token in the Bridge, the Norkeel web console at [bridge.norkeel.com](https://bridge.norkeel.com) (Settings → API Tokens). Choose the role **Admin** (the default): the provider manages members, including owners, and an admin token is the only role that may. Pass it as
+Create an API token in the Bridge, the Norkeel web console at [bridge.norkeel.com](https://bridge.norkeel.com) (Settings → API Tokens). Choose the role **Admin** (the default): the provider manages members, and an admin token is the only role that may. Pass it as
 `api_token` or `NORKEEL_API_TOKEN`. A token belongs to one organization, and the provider
 manages that organization's resources (`organization_id` is resolved from the token; setting
 it explicitly is validated against the token). Tokens are created and revoked in the Bridge
@@ -42,12 +42,13 @@ only — there is deliberately no `norkeel_api_token` resource.
 
 Only an organization **owner** can create an API token. The API enforces organization roles:
 a token acts with the role chosen when it is created (Viewer, Member or Admin; Admin is the
-default). The provider needs an Admin token because it manages members, including owners: it
-may add members with any role (`owner` included) and remove owners — except the last owner
-(`409 last_owner`). A token is not tied to the member who created it, so after removing an
-owner, revoke the tokens they created. Refusals surface as `The API token's organization role
-does not allow this operation` (`403 insufficient_role`) or `API tokens cannot perform this
-operation` (`403 token_not_permitted`), with the API message and request id in the detail. For `insufficient_role`, use an API token with the Admin role (Settings → API Tokens); changing a member's role is open to no token and must be done in the Bridge, signed in as an organization owner.
+default). The provider needs an Admin token because it manages members: it may add members with
+any role except `owner`, change roles, and demote or remove owners — except the last owner
+(`409 last_owner`). Only an owner signed in to the Bridge can make someone an owner. A token is
+not tied to the member who created it, so after removing or demoting an owner, revoke the tokens
+they created. Refusals surface as `The API token's organization role does not allow this operation`
+(`403 insufficient_role`; use an API token with the Admin role) or `API tokens cannot perform
+this operation` (`403 token_not_permitted`), with the API message and request id in the detail.
 
 ## Endpoint
 
@@ -84,9 +85,11 @@ the resource page before relying on these:
   `drain_timeout_seconds` cannot be removed once set (taint to recreate).
 - **`norkeel_cluster_network`** — creating it overwrites any policy set in the Bridge; destroying it opens
   the endpoint to every source address.
-- **`norkeel_organization`** — import-only; **`norkeel_organization_member`** role changes replace
-  the membership, the last owner cannot be removed (checked by the provider and refused by the
-  API), and emails are compared case-insensitively (a case variant of an existing member is a
+- **`norkeel_organization`** — import-only.
+- **`norkeel_organization_member`** — a new member has no access until they sign in to the Bridge
+  and accept. A `role` change keeps the membership; an `email` change replaces it. Only an owner
+  signed in to the Bridge can make someone an owner, and the last owner cannot be demoted or
+  removed. Emails are compared case-insensitively (a case variant of an existing member is a
   `409`).
 - **`norkeel_webhook`** — the secret is returned only on create/rotation; rotate with `rotate_secret`.
 - **`norkeel_registry`** — destroying it deletes every robot account; images are deleted only with

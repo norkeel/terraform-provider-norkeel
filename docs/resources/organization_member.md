@@ -3,20 +3,29 @@
 page_title: "norkeel_organization_member Resource - norkeel"
 subcategory: ""
 description: |-
-  A member of the provider's organization. The API creates the membership only. The address must already have a Norkeel login account (created through the Bridge invitation flow; aether-api #302), otherwise the member cannot sign in. Destroying the resource removes the membership and leaves the login account in place. There is no in-place update: changing email or role replaces the membership (it is removed, then created again with a new id). Do not set create_before_destroy: the new membership would be created while the old one still holds the address, which the API refuses (409). Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409). Removing or replacing the organization's last owner is refused, because nobody could change roles or delete the organization afterwards. The provider checks the member's current role before sending the removal, serialised within a single run; the API also refuses to remove the last owner (409 last_owner), which covers a concurrent removal in the Bridge or another run. An API token is not tied to the member who created it: after removing an owner (or replacing their membership with a lower role), revoke the API tokens they created in the Bridge (Settings → API Tokens). Transferring ownership takes two applies: add the new owner first, then demote or remove the old one in a second apply. Doing both in a single apply is refused by the last-owner guard or depends on the order in which Terraform happens to run the two changes.
+  A member of the provider's organization. Destroying the resource removes the membership and leaves the login account in place.
+  A new member has no access until they accept. The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing role keeps the membership and the person's access. Changing email replaces the membership, and the person at the new address has to accept it.
+  Only an owner signed in to the Bridge can make someone an owner. A plan that adds a member with role owner, or changes another role to owner, is refused. To manage an owner here, make the person an owner in the Bridge first, then set role = "owner", and import the membership if it is not in the state yet. terraform destroy plans the configuration first and is refused for the same reason: set another role, then destroy.
+  Removing or demoting the organization's last owner, or the last one who has accepted, is refused (409 last_owner), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (Settings → API Tokens).
+  Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).
 ---
 
 # norkeel_organization_member (Resource)
 
-A member of the provider's organization. The API creates the membership only. The address must already have a Norkeel login account (created through the Bridge invitation flow; aether-api #302), otherwise the member cannot sign in. Destroying the resource removes the membership and leaves the login account in place. There is no in-place update: changing `email` or `role` replaces the membership (it is removed, then created again with a new `id`). Do not set `create_before_destroy`: the new membership would be created while the old one still holds the address, which the API refuses (409). Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409). Removing or replacing the organization's last `owner` is refused, because nobody could change roles or delete the organization afterwards. The provider checks the member's current role before sending the removal, serialised within a single run; the API also refuses to remove the last owner (409 `last_owner`), which covers a concurrent removal in the Bridge or another run. An API token is not tied to the member who created it: after removing an owner (or replacing their membership with a lower role), revoke the API tokens they created in the Bridge (**Settings → API Tokens**). Transferring ownership takes two applies: add the new owner first, then demote or remove the old one in a second apply. Doing both in a single apply is refused by the last-owner guard or depends on the order in which Terraform happens to run the two changes.
+A member of the provider's organization. Destroying the resource removes the membership and leaves the login account in place.
+
+**A new member has no access until they accept.** The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing `role` keeps the membership and the person's access. Changing `email` replaces the membership, and the person at the new address has to accept it.
+
+**Only an owner signed in to the Bridge can make someone an owner.** A plan that adds a member with role `owner`, or changes another role to `owner`, is refused. To manage an owner here, make the person an owner in the Bridge first, then set `role = "owner"`, and import the membership if it is not in the state yet. `terraform destroy` plans the configuration first and is refused for the same reason: set another role, then destroy.
+
+Removing or demoting the organization's last `owner`, or the last one who has accepted, is refused (409 `last_owner`), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (**Settings → API Tokens**).
+
+Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).
 
 ## Example Usage
 
 ```terraform
-# The address must already have a Norkeel login (Bridge invitation flow).
-# Changing role REPLACES the membership; the last owner cannot be removed.
-# Write the email in lower case; the API compares member emails case-insensitively.
-# After removing an owner, revoke the API tokens they created (the Bridge, Settings → API Tokens).
+# The person has no access until they sign in to the Bridge with this address and accept.
 resource "norkeel_organization_member" "ops" {
   email = "ops@example.com"
   role  = "admin"
@@ -28,12 +37,12 @@ resource "norkeel_organization_member" "ops" {
 
 ### Required
 
-- `email` (String) Login email address of the member, written in lower case (the canonical form the provider manages). The API compares member emails case-insensitively, so an address that differs from an existing member's only in letter case is refused (409). Changing it replaces the membership.
-- `role` (String) One of `owner`, `admin`, `member`, `viewer`. Changing it replaces the membership: a DELETE followed by a POST, which gives the membership a new `id`. The Bridge never offers `owner`. An `owner` can be demoted from Terraform like any other role; only the last owner is protected, and removing or replacing it is refused.
+- `email` (String) Login email address of the member, written in lower case (the canonical form the provider manages). Changing it replaces the membership.
+- `role` (String) One of `owner`, `admin`, `member`, `viewer`. Changing it updates the membership in place. `owner` is accepted only for a member who is an owner already.
 
 ### Read-Only
 
-- `accepted_at` (String) Time the invitation was accepted (RFC 3339). Always null for a membership created through the API.
+- `accepted_at` (String) Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to.
 - `created_at` (String) Creation time of the membership (RFC 3339).
-- `id` (String) Membership UUID (not a user id). It changes when the membership is replaced.
+- `id` (String) Membership UUID (not a user id). It changes only when the membership is replaced.
 - `invited_by` (String) UUID of the user who invited the member. Always null for a membership created through the API.

@@ -3,6 +3,33 @@
 Release notes for the GitHub Release are written from this file; GoReleaser's
 generated changelog is disabled (`.goreleaser.yml`).
 
+## Unreleased
+
+Needs the platform release that lets people accept a membership in the Bridge.
+On an older platform a role change is refused with `403 token_not_permitted`
+and nothing is changed.
+
+BREAKING CHANGES:
+
+* resource/norkeel_organization_member: `role = "owner"` is refused when the
+  plan would add an owner or make a member one. The platform no longer lets an
+  API token do that: make the person an owner in the Bridge, signed in as an
+  owner, then import the membership if it is not in the state yet. Owners
+  already in the state plan as before, and can be demoted and removed.
+
+ENHANCEMENTS:
+
+* resource/norkeel_organization_member: a `role` change updates the membership
+  in place. It used to remove the member and add them again, which now takes
+  their access away until they accept again. **Upgrade before you change a
+  role**: 0.3.0 and older still replace the membership.
+* resource/norkeel_organization_member, data-source/norkeel_organization_members:
+  `email` is always in lower case. An imported member whose address is stored
+  with capitals is no longer replaced.
+* resource/norkeel_organization_member: documents that a new member has no
+  access until they sign in to the Bridge and accept, and that `accepted_at` is
+  null until then.
+
 ## 0.3.0 (2026-12-11)
 
 FEATURES:

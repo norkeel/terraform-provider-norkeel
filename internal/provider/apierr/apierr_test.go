@@ -163,8 +163,8 @@ func TestToDiagnostics_NilHeaderParseOmitsRequestIDSuffix(t *testing.T) {
 // internal/api/handler/member.go).
 const (
 	insufficientRoleBody  = `{"error":{"code":"insufficient_role","message":"Your role in this organization does not permit this action"}}`
-	tokenNotPermittedBody = `{"error":{"code":"token_not_permitted","message":"API tokens may not perform this action — use an owner or admin login"}}`
-	lastOwnerBody         = `{"error":{"code":"last_owner","message":"The organization's last owner cannot be removed or demoted — add another owner first"}}`
+	tokenNotPermittedBody = `{"error":{"code":"token_not_permitted","message":"An API token may not make anyone an owner. An owner signs in to the Bridge and does it there"}}`
+	lastOwnerBody         = `{"error":{"code":"last_owner","message":"The organization's last owner who can sign in cannot be removed or demoted — add another owner first, and let them accept"}}`
 )
 
 func oneDiag(t *testing.T, status int, h http.Header, body string) diag.Diagnostic {
@@ -182,33 +182,35 @@ func oneDiag(t *testing.T, status int, h http.Header, body string) diag.Diagnost
 
 // Fails if one of the three role-enforcement refusals loses its dedicated
 // summary (e.g. falls back to the generic auth or Conflict diagnostic), if the
-// detail drops the API's own message, or if a present request id is not
-// surfaced.
+// detail drops the API's own message, if a present request id is not surfaced,
+// or if the advice after it changes. Advice that is no longer true (a role
+// change needs the Bridge, a token can add another owner) must not come back,
+// so the whole detail is compared.
 func TestToDiagnostics_RoleEnforcementRefusalsHaveDedicatedSummaries(t *testing.T) {
 	for _, c := range []struct {
-		name, body, summary, apiMessage string
-		status                          int
+		name, body, summary, apiMessage, remedy string
+		status                                  int
 	}{
 		{"403 insufficient_role", insufficientRoleBody,
 			"The API token's organization role does not allow this operation",
-			"Your role in this organization does not permit this action", http.StatusForbidden},
+			"Your role in this organization does not permit this action",
+			". Use an API token with the Admin role (Settings → API Tokens).", http.StatusForbidden},
 		{"403 token_not_permitted", tokenNotPermittedBody,
 			"API tokens cannot perform this operation",
-			"API tokens may not perform this action — use an owner or admin login", http.StatusForbidden},
+			"An API token may not make anyone an owner. An owner signs in to the Bridge and does it there",
+			". Perform this operation in the Bridge, signed in with an account that has the required organization role.", http.StatusForbidden},
 		{"409 last_owner", lastOwnerBody,
-			"Cannot remove the organization's last owner",
-			"The organization's last owner cannot be removed or demoted — add another owner first", http.StatusConflict},
+			"Cannot remove or demote the organization's last owner",
+			"The organization's last owner who can sign in cannot be removed or demoted — add another owner first, and let them accept",
+			". An owner signed in to the Bridge makes another member an owner; then apply again.", http.StatusConflict},
 	} {
 		t.Run(c.name+"/with request id", func(t *testing.T) {
 			d := oneDiag(t, c.status, headerWithRequestID("req-42"), c.body)
 			if d.Summary() != c.summary {
 				t.Fatalf("summary = %q, want %q", d.Summary(), c.summary)
 			}
-			if !strings.Contains(d.Detail(), c.apiMessage) {
-				t.Fatalf("detail = %q, want it to carry the API message %q", d.Detail(), c.apiMessage)
-			}
-			if !strings.Contains(d.Detail(), "(request id req-42)") {
-				t.Fatalf("detail = %q, want the request id surfaced", d.Detail())
+			if want := c.apiMessage + " (request id req-42)" + c.remedy; d.Detail() != want {
+				t.Fatalf("detail = %q, want %q", d.Detail(), want)
 			}
 		})
 		t.Run(c.name+"/without request id", func(t *testing.T) {
@@ -216,11 +218,8 @@ func TestToDiagnostics_RoleEnforcementRefusalsHaveDedicatedSummaries(t *testing.
 			if d.Summary() != c.summary {
 				t.Fatalf("summary = %q, want %q", d.Summary(), c.summary)
 			}
-			if !strings.Contains(d.Detail(), c.apiMessage) {
-				t.Fatalf("detail = %q, want it to carry the API message %q", d.Detail(), c.apiMessage)
-			}
-			if strings.Contains(d.Detail(), "(request id") {
-				t.Fatalf("detail = %q, want no request id suffix when the response carried no X-Request-Id header", d.Detail())
+			if want := c.apiMessage + c.remedy; d.Detail() != want {
+				t.Fatalf("detail = %q, want %q (and no request id, which the response did not carry)", d.Detail(), want)
 			}
 		})
 	}

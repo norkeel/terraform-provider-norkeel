@@ -13,21 +13,21 @@ Works with Terraform 1.5+ and OpenTofu 1.6+.
 
 ## Prerequisite: an API token
 
-Create a token in the Bridge, the Norkeel web console at [bridge.norkeel.com](https://bridge.norkeel.com) (Settings → API Tokens). Choose the role **Admin** (the default): the provider manages members, including owners, and an admin token is the only role that may. Only an organization **owner** can create API tokens. The token belongs to one organization; the provider uses that organization for every resource. Tokens are managed in the Bridge only — this provider has no resource for them.
+Create a token in the Bridge, the Norkeel web console at [bridge.norkeel.com](https://bridge.norkeel.com) (Settings → API Tokens). Choose the role **Admin** (the default): the provider manages members, and an admin token is the only role that may. Only an organization **owner** can create API tokens. The token belongs to one organization; the provider uses that organization for every resource. Tokens are managed in the Bridge only — this provider has no resource for them.
 
 ### What a token may do
 
-The API enforces organization roles on every request. An API token acts with the role chosen when it is created (Viewer, Member or Admin; Admin is the default). The provider needs an Admin token because it manages members, including owners: an Admin token may add a member with any role (`owner` included) and remove an owner — except the organization's last owner. A few operations are open only to a signed-in Bridge user; the API refuses them for any token. The provider reports refusals with a dedicated diagnostic:
+The API enforces organization roles on every request. An API token acts with the role chosen when it is created (Viewer, Member or Admin; Admin is the default). The provider needs an Admin token because it manages members: an Admin token may add a member with any role except `owner`, change roles, and demote or remove an owner — except the organization's last owner. Only an owner signed in to the Bridge can make someone an owner. A few operations are open only to a signed-in Bridge user; the API refuses them for any token. The provider reports refusals with a dedicated diagnostic:
 
 | Diagnostic | API answer | Meaning |
 |---|---|---|
-| `The API token's organization role does not allow this operation` | `403 insufficient_role` | The operation needs a higher organization role than the caller has. Use an API token with the Admin role (Settings → API Tokens); changing a member's role is open to no token and needs the Bridge, signed in as an owner. |
-| `API tokens cannot perform this operation` | `403 token_not_permitted` | The operation is open to signed-in Bridge users only. |
-| `Cannot remove the organization's last owner` | `409 last_owner` | Add another owner first, then remove or replace this one in a later apply. |
+| `The API token's organization role does not allow this operation` | `403 insufficient_role` | The operation needs a higher organization role than the caller has. Use an API token with the Admin role (Settings → API Tokens). |
+| `API tokens cannot perform this operation` | `403 token_not_permitted` | The operation is open to signed-in Bridge users only, for example making someone an owner. |
+| `Cannot remove or demote the organization's last owner` | `409 last_owner` | The organization would be left without an owner who can sign in. An owner signed in to the Bridge makes another member an owner first; then apply again. |
 
 The diagnostic detail carries the API's message and the request id; quote the request id when contacting support.
 
-An API token is not tied to the member who created it: removing that member, or lowering their role, leaves the token working. After removing an owner, revoke the API tokens they created (Settings → API Tokens).
+An API token is not tied to the member who created it: removing that member, or lowering their role, leaves the token working. After removing or demoting an owner, revoke the API tokens they created (Settings → API Tokens).
 
 ## Endpoint
 

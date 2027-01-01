@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
+	"time"
 )
 
 const membersPath = orgPath + "/members"
@@ -16,8 +17,22 @@ func postMember(t *testing.T, s *Server, body string) (*http.Response, map[strin
 
 func detailsOf(m map[string]any) []any { return m["error"].(map[string]any)["details"].([]any) }
 
-// Fails if POST answers other than 201, echoes the wrong shape, or leaks
-// invited_by/accepted_at (never written on API-created rows).
+func putMember(t *testing.T, s *Server, id, body string) (int, map[string]any) {
+	t.Helper()
+	resp, b := call(t, s, http.MethodPut, membersPath+"/"+id, body)
+	return resp.StatusCode, decode(t, b)
+}
+
+func messageOf(m map[string]any) any { return m["error"].(map[string]any)["message"] }
+
+const (
+	ownerGrant = "An API token may not make anyone an owner. An owner signs in to the Bridge and does it there"
+	lastOwner  = "The organization's last owner who can sign in cannot be removed or demoted — add another owner first, and let them accept"
+)
+
+// Fails if POST answers other than 201, echoes the wrong shape, adds a member
+// who does not have to accept (pending must be true), or leaks invited_by or
+// accepted_at (never written on API-created rows).
 func TestMemberPostIs201WithTheExactKeySet(t *testing.T) {
 	s := newClusterFake(t)
 	resp, m := postMember(t, s, `{"email":"a@x.io","role":"admin"}`)
@@ -28,7 +43,7 @@ func TestMemberPostIs201WithTheExactKeySet(t *testing.T) {
 	for k := range m {
 		got[k] = true
 	}
-	for _, k := range []string{"id", "org_id", "email", "role", "created_at"} {
+	for _, k := range []string{"id", "org_id", "email", "role", "pending", "created_at"} {
 		if !got[k] {
 			t.Fatalf("missing %s: %v", k, m)
 		}
@@ -37,7 +52,7 @@ func TestMemberPostIs201WithTheExactKeySet(t *testing.T) {
 	if len(got) != 0 {
 		t.Fatalf("extra keys %v in %v: invited_by/accepted_at must never appear", got, m)
 	}
-	if m["org_id"] != testOrg || m["email"] != "a@x.io" || m["role"] != "admin" {
+	if m["org_id"] != testOrg || m["email"] != "a@x.io" || m["role"] != "admin" || m["pending"] != true {
 		t.Fatalf("body = %v", m)
 	}
 }
@@ -102,29 +117,171 @@ func TestMemberDuplicateIsCaseInsensitive409(t *testing.T) {
 	}
 }
 
-// Fails if PUT is ever allowed, if the 403 depends on the body/role/member
-// existing, or if the message drifts.
-func TestMemberPutIsAlways403TokenNotPermitted(t *testing.T) {
+// Fails if a token can add an owner, if the refusal is not the API's 403, if it
+// depends on the address being free, or if it stores anything.
+func TestMemberPostOfAnOwnerIs403TokenNotPermitted(t *testing.T) {
 	s := newClusterFake(t)
-	_, m := postMember(t, s, `{"email":"a@x.io","role":"viewer"}`)
-	id := m["id"].(string)
-	for _, c := range []struct{ name, path, body string }{
-		{"valid role", membersPath + "/" + id, `{"role":"admin"}`},
-		{"invalid role", membersPath + "/" + id, `{"role":"root"}`},
-		{"no body", membersPath + "/" + id, ``},
-		{"unknown member", membersPath + "/00000000-0000-4000-8000-000000000000", `{"role":"admin"}`},
-	} {
-		t.Run(c.name, func(t *testing.T) {
-			resp, b := call(t, s, http.MethodPut, c.path, c.body)
-			mm := decode(t, b)
-			if resp.StatusCode != http.StatusForbidden || errCode(mm) != "token_not_permitted" ||
-				mm["error"].(map[string]any)["message"] != "API tokens may not modify member roles — use an owner or admin login" {
-				t.Fatalf("PUT = %d %s, want 403 token_not_permitted with the measured message", resp.StatusCode, b)
+	s.SeedMember(testOrg, "taken@x.io", "viewer")
+	for _, email := range []string{"new@x.io", "taken@x.io"} {
+		resp, m := postMember(t, s, `{"email":"`+email+`","role":"owner"}`)
+		if resp.StatusCode != http.StatusForbidden || errCode(m) != "token_not_permitted" || messageOf(m) != ownerGrant {
+			t.Fatalf("POST owner %s = %d %v, want 403 token_not_permitted %q", email, resp.StatusCode, m, ownerGrant)
+		}
+	}
+	if got := s.MemberRoles(testOrg); len(got) != 1 || got["taken@x.io"] != "viewer" {
+		t.Fatalf("stored = %v, want only the seeded viewer", got)
+	}
+}
+
+// Fails if PUT replaces the row instead of changing its role: the id,
+// created_at, the address and the acceptance must stay, for a member who
+// accepted and for one who did not, and the answer must be what GET serves.
+func TestMemberPutChangesTheRoleAndKeepsTheRow(t *testing.T) {
+	for _, accepted := range []bool{false, true} {
+		t.Run(fmt.Sprintf("accepted=%v", accepted), func(t *testing.T) {
+			s := newClusterFake(t)
+			id := s.SeedMember(testOrg, "A@x.io", "viewer")
+			if accepted {
+				s.AcceptMember(testOrg, id)
+			}
+			_, b := call(t, s, http.MethodGet, membersPath+"/"+id, "")
+			want := decode(t, b)
+			for _, role := range []string{"member", "admin", "admin", "viewer"} { // the same role twice changes nothing
+				want["role"] = role
+				code, got := putMember(t, s, id, `{"role":"`+role+`"}`)
+				if code != http.StatusOK || fmt.Sprint(got) != fmt.Sprint(want) {
+					t.Fatalf("PUT %s = %d %v, want 200 %v", role, code, got, want)
+				}
+				_, b := call(t, s, http.MethodGet, membersPath+"/"+id, "")
+				if got := decode(t, b); fmt.Sprint(got) != fmt.Sprint(want) {
+					t.Fatalf("GET after PUT %s = %v, want %v", role, got, want)
+				}
+			}
+			if got := s.MemberRoles(testOrg); len(got) != 1 {
+				t.Fatalf("members = %v, want the one row", got)
 			}
 		})
 	}
-	if got := s.MemberRoles(testOrg)["a@x.io"]; got != "viewer" {
-		t.Fatalf("role became %q: a refused PUT must not modify anything", got)
+}
+
+// Fails if any refusal of PUT drifts in status, code or message, or changes the
+// stored role. Making an owner is refused; an owner who stays one is not.
+func TestMemberPutRefusals(t *testing.T) {
+	s := newClusterFake(t)
+	viewer := s.SeedMember(testOrg, "v@x.io", "viewer")
+	owner := s.SeedMember(testOrg, "o@x.io", "owner")
+	const other = "33333333-3333-4333-8333-333333333333"
+	s.AddOrg(other, "Other", "other")
+	foreign := s.SeedMember(other, "z@x.io", "viewer")
+	for _, c := range []struct {
+		name, id, body string
+		status         int
+		code, msg      string
+	}{
+		{"to owner", viewer, `{"role":"owner"}`, http.StatusForbidden, "token_not_permitted", ownerGrant},
+		{"invalid role", viewer, `{"role":"root"}`, http.StatusBadRequest, "bad_request", "Role must be one of: owner, admin, member, viewer"},
+		{"upper-case role", viewer, `{"role":"Admin"}`, http.StatusBadRequest, "bad_request", "Role must be one of: owner, admin, member, viewer"},
+		{"no body", viewer, ``, http.StatusBadRequest, "bad_request", "Invalid JSON body"},
+		{"an email", viewer, `{"role":"admin","email":"w@x.io"}`, http.StatusBadRequest, "bad_request", "Invalid JSON body"},
+		{"unknown member", "00000000-0000-4000-8000-000000000000", `{"role":"admin"}`, http.StatusNotFound, "not_found", "Member not found"},
+		{"another org's member", foreign, `{"role":"admin"}`, http.StatusNotFound, "not_found", "Member not found"},
+		{"the last owner", owner, `{"role":"admin"}`, http.StatusConflict, "last_owner", lastOwner},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			code, m := putMember(t, s, c.id, c.body)
+			if code != c.status || errCode(m) != c.code || messageOf(m) != c.msg {
+				t.Fatalf("PUT = %d %v, want %d %s %q", code, m, c.status, c.code, c.msg)
+			}
+		})
+	}
+	if got := s.MemberRoles(testOrg); got["v@x.io"] != "viewer" || got["o@x.io"] != "owner" {
+		t.Fatalf("stored = %v: a refused PUT must not modify anything", got)
+	}
+	if got := s.MemberRoles(other); got["z@x.io"] != "viewer" {
+		t.Fatalf("the other org stores %v: a refused PUT must not modify anything", got)
+	}
+	if code, m := putMember(t, s, owner, `{"role":"owner"}`); code != http.StatusOK || m["role"] != "owner" {
+		t.Fatalf("PUT owner on an owner = %d %v, want 200 and no change", code, m)
+	}
+}
+
+// Fails if demoting or removing an owner does not follow the API's rule on who
+// counts as another owner: one who accepted always does, one who has not only
+// when the target has not either.
+func TestMemberLastOwnerRuleCountsOnlyOwnersWhoCanSignIn(t *testing.T) {
+	for _, c := range []struct {
+		name                  string
+		targetAccepted        bool
+		other                 string // the other member's role
+		otherAccepted, refuse bool
+	}{
+		{"another owner who accepted", true, "owner", true, false},
+		{"another owner who did not accept", true, "owner", false, true},
+		{"neither accepted", false, "owner", false, false},
+		{"an admin who accepted is no owner", true, "admin", true, true},
+	} {
+		for _, method := range []string{http.MethodPut, http.MethodDelete} {
+			t.Run(c.name+"/"+method, func(t *testing.T) {
+				s := newClusterFake(t)
+				s.SetLastOwnerEnforced(testOrg)
+				target := s.SeedMember(testOrg, "o@x.io", "owner")
+				if c.targetAccepted {
+					s.AcceptMember(testOrg, target)
+				}
+				if id := s.SeedMember(testOrg, "other@x.io", c.other); c.otherAccepted {
+					s.AcceptMember(testOrg, id)
+				}
+				body, done := "", http.StatusNoContent
+				if method == http.MethodPut {
+					body, done = `{"role":"viewer"}`, http.StatusOK
+				}
+				resp, b := call(t, s, method, membersPath+"/"+target, body)
+				if !c.refuse {
+					if resp.StatusCode != done || s.MemberRoles(testOrg)["o@x.io"] == "owner" {
+						t.Fatalf("%s = %d %s, members %v: want it done", method, resp.StatusCode, b, s.MemberRoles(testOrg))
+					}
+					return
+				}
+				if m := decode(t, b); resp.StatusCode != http.StatusConflict || errCode(m) != "last_owner" || messageOf(m) != lastOwner {
+					t.Fatalf("%s = %d %s, want 409 last_owner", method, resp.StatusCode, b)
+				}
+				if got := s.MemberRoles(testOrg)["o@x.io"]; got != "owner" {
+					t.Fatalf("the refused owner is stored as %q", got)
+				}
+			})
+		}
+	}
+}
+
+// Fails if AcceptMember does not end the wait (pending false, accepted_at an
+// hour after created_at), if it is recorded as a request, or if it claims
+// success for a missing member.
+func TestAcceptMemberEndsTheWaitOutOfBand(t *testing.T) {
+	s := newClusterFake(t)
+	id := s.SeedMember(testOrg, "a@x.io", "viewer")
+	get := func() map[string]any {
+		_, b := call(t, s, http.MethodGet, membersPath+"/"+id, "")
+		return decode(t, b)
+	}
+	if m := get(); m["pending"] != true || m["accepted_at"] != nil {
+		t.Fatalf("before accepting = %v, want pending and no accepted_at", m)
+	}
+	if !s.AcceptMember(testOrg, id) {
+		t.Fatal("AcceptMember reported a missing member")
+	}
+	m := get()
+	created, err := time.Parse(time.RFC3339, m["created_at"].(string))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := created.Add(time.Hour).Format(time.RFC3339); m["pending"] != false || m["accepted_at"] != want {
+		t.Fatalf("after accepting = %v, want pending false and accepted_at %s", m, want)
+	}
+	if s.AcceptMember(testOrg, "00000000-0000-4000-8000-000000000000") {
+		t.Fatal("AcceptMember claimed success for a missing member")
+	}
+	if n := len(s.Requests()); n != 2 {
+		t.Fatalf("%d requests recorded, want only the two GETs", n)
 	}
 }
 
@@ -156,8 +313,8 @@ func TestMemberGetAndDeleteLifecycle(t *testing.T) {
 // the provider's own guard is what the resource tests exercise.
 func TestMemberDeleteHasNoLastOwnerGuard(t *testing.T) {
 	s := newClusterFake(t)
-	_, m := postMember(t, s, `{"email":"o@x.io","role":"owner"}`)
-	if resp, _ := call(t, s, http.MethodDelete, membersPath+"/"+m["id"].(string), ""); resp.StatusCode != http.StatusNoContent {
+	id := s.SeedMember(testOrg, "o@x.io", "owner")
+	if resp, _ := call(t, s, http.MethodDelete, membersPath+"/"+id, ""); resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("deleting the only owner = %d, want 204", resp.StatusCode)
 	}
 }
@@ -345,7 +502,7 @@ func TestMemberDeleteOfTheLastOwnerIs409WhenEnforced(t *testing.T) {
 	resp, b := call(t, s, http.MethodDelete, membersPath+"/"+only, "")
 	m := decode(t, b)
 	if resp.StatusCode != http.StatusConflict || errCode(m) != "last_owner" ||
-		m["error"].(map[string]any)["message"] != "The organization's last owner cannot be removed or demoted — add another owner first" {
+		messageOf(m) != lastOwner {
 		t.Fatalf("deleting the only owner = %d %s, want 409 last_owner with the API's message", resp.StatusCode, b)
 	}
 	if got := s.MemberRoles(testOrg)["o@x.io"]; got != "owner" {

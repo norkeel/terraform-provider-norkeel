@@ -41,8 +41,15 @@ const (
 	// CodeTokenNotPermitted: 403, the operation refuses API-token callers.
 	CodeTokenNotPermitted = "token_not_permitted"
 	// CodeLastOwner: 409, the request would remove or demote the
-	// organization's last owner.
+	// organization's last owner, or its last owner who can sign in.
 	CodeLastOwner = "last_owner"
+)
+
+// The last-owner refusal, worded once for the API's 409 and for the check the
+// provider makes before it removes an owner.
+const (
+	LastOwnerSummary = "Cannot remove or demote the organization's last owner"
+	LastOwnerRemedy  = "An owner signed in to the Bridge makes another member an owner; then apply again."
 )
 
 // FieldError is one entry of the 422 error.details list.
@@ -137,7 +144,7 @@ func ToDiagnostics(err error, diags *diag.Diagnostics, attrPrefix path.Path) {
 	// other 401/403 keeps the token hint below.
 	case e.Status == http.StatusForbidden && e.Code == CodeInsufficientRole:
 		diags.AddError("The API token's organization role does not allow this operation",
-			fmt.Sprintf("%s%s. Use an API token with the Admin role (Settings → API Tokens); changing a member's role is open to no token and must be done in the Bridge, signed in as an organization owner.", e.Message, rid))
+			fmt.Sprintf("%s%s. Use an API token with the Admin role (Settings → API Tokens).", e.Message, rid))
 	case e.Status == http.StatusForbidden && e.Code == CodeTokenNotPermitted:
 		diags.AddError("API tokens cannot perform this operation",
 			fmt.Sprintf("%s%s. Perform this operation in the Bridge, signed in with an account that has the required organization role.", e.Message, rid))
@@ -150,8 +157,7 @@ func ToDiagnostics(err error, diags *diag.Diagnostics, attrPrefix path.Path) {
 				fmt.Sprintf("%s (%s)%s", f.Message, f.Code, rid))
 		}
 	case e.Status == http.StatusConflict && e.Code == CodeLastOwner:
-		diags.AddError("Cannot remove the organization's last owner",
-			fmt.Sprintf("%s%s. Add another owner first, then remove or replace this one in a later apply.", e.Message, rid))
+		diags.AddError(LastOwnerSummary, fmt.Sprintf("%s%s. %s", e.Message, rid, LastOwnerRemedy))
 	case e.Status == http.StatusConflict:
 		diags.AddError("Conflict", e.Message+rid)
 	default:

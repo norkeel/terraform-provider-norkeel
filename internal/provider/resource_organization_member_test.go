@@ -19,9 +19,16 @@ import (
 // tofu) binary against the in-process fake (fakeapi/members.go), under the
 // controller rulings T9-1..T9-4, T9-9 and T9-10 of task-9-brief-amended.md.
 //
-// The fake answers every member PUT with 403 token_not_permitted (contract
-// §8), so a provider that ever tries an in-place role change fails loudly.
-// A role or email change is therefore a REPLACE: DELETE then POST.
+// A new membership gives no access until the person accepts it, so a role
+// change must keep the row: it is ONE PUT of exactly {"role": ...} and never a
+// DELETE and a POST. An email change is a REPLACE: DELETE then POST. An API
+// token may not make anyone an owner (the fake answers 403
+// token_not_permitted), so a plan that would do it is refused before anything
+// is written. Tests that need an owner therefore seed one in the fake and
+// import it (importOwner), as a practitioner has to.
+//
+// The role change, the owner refusal and the acceptance are in
+// resource_organization_member_role_test.go.
 //
 // The harness teardown destroy runs AFTER resource.UnitTest returns and
 // re-applies the provider's own Delete against whatever state is left: tests
@@ -108,7 +115,7 @@ func TestMemberResource_CreateSendsExactBodyAndStateHasNullInvitedByAndAcceptedA
 						return fmt.Errorf("POST body = %s, want exactly %s", got, want)
 					}
 					if p := requestsMatching(api, http.MethodPut, memberOneRE); len(p) != 0 {
-						return fmt.Errorf("a member PUT was sent (always 403 for tokens): %v", p)
+						return fmt.Errorf("Create sent a member PUT; the POST alone carries the role: %v", p)
 					}
 					if l := listCalls(api, 0); l != 0 {
 						return fmt.Errorf("Create listed members %d time(s); only an owner delete may", l)
@@ -120,56 +127,10 @@ func TestMemberResource_CreateSendsExactBodyAndStateHasNullInvitedByAndAcceptedA
 	})
 }
 
-// ---------------------------------------------------------------- 13
-
-// Fails if a role change is planned in place (the apply would then PUT and
-// get the fake's 403), if the replacement is POST-before-DELETE (409
-// duplicate email), or if the membership id is reused.
-func TestMemberResource_RoleChangePlansReplaceAndAppliesDeleteThenPost(t *testing.T) {
-	api := setupFake(t)
-	var oldID string
-	var seen int
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:               true,
-		ProtoV6ProviderFactories: factories(),
-		Steps: []resource.TestStep{
-			{
-				Config: memberHCL("alice@example.com", "viewer"),
-				Check: func(s *terraform.State) error {
-					oldID = s.RootModule().Resources[memberResource].Primary.Attributes["id"]
-					return nil
-				},
-			},
-			{
-				PreConfig: func() { seen = len(api.Requests()) },
-				Config:    memberHCL("alice@example.com", "admin"),
-				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{
-					plancheck.ExpectResourceAction(memberResource, plancheck.ResourceActionReplace),
-				}},
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(memberResource, "role", "admin"),
-					func(s *terraform.State) error {
-						if got := strings.Join(memberWrites(api, seen), ","); got != "DELETE,POST" {
-							return fmt.Errorf("apply wrote %q, want DELETE,POST in that order and no PUT", got)
-						}
-						if id := s.RootModule().Resources[memberResource].Primary.Attributes["id"]; id == oldID || id == "" {
-							return fmt.Errorf("id = %q after replace, was %q: the membership row is new", id, oldID)
-						}
-						if got := api.MemberRoles(testOrg)["alice@example.com"]; got != "admin" {
-							return fmt.Errorf("fake stores role %q, want admin", got)
-						}
-						return nil
-					},
-				),
-			},
-		},
-	})
-}
-
 // ---------------------------------------------------------------- 14
 
-// Fails if an email change is an in-place update (no such PUT exists) or
-// leaves the old address's membership behind.
+// Fails if an email change is an in-place update (the API's PUT takes a role
+// only) or leaves the old address's membership behind.
 func TestMemberResource_EmailChangePlansReplaceAndRemovesTheOldMembership(t *testing.T) {
 	api := setupFake(t)
 	var seen int
@@ -257,19 +218,6 @@ func TestMemberResource_RoleOutsideTheFourValuesIsRefusedAtPlan(t *testing.T) {
 	}
 }
 
-// Fails if owner is refused: the validator allows all four roles (T9-2).
-func TestMemberResource_OwnerRoleIsAccepted(t *testing.T) {
-	setupFake(t).SeedMember(testOrg, "keep@example.com", "owner") // a second owner, so teardown's guard passes
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:               true,
-		ProtoV6ProviderFactories: factories(),
-		Steps: []resource.TestStep{{
-			Config: memberHCL("boss@example.com", "owner"),
-			Check:  resource.TestCheckResourceAttr(memberResource, "role", "owner"),
-		}},
-	})
-}
-
 // ---------------------------------------------------------------- 16
 
 // Fails if deleting a non-owner lists members first (the guard applies to
@@ -309,12 +257,13 @@ func TestMemberResource_DeletingANonOwnerIsOneDeleteAndNoList(t *testing.T) {
 func TestMemberResource_DeletingAnOwnerWithAnotherOwnerListsThenDeletes(t *testing.T) {
 	api := setupFake(t)
 	api.SeedMember(testOrg, "second-owner@example.com", "owner")
+	first := seedOwner(t, api, "first-owner@example.com")
 	var seen int
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			{Config: memberHCL("first-owner@example.com", "owner")},
+			importOwner("first-owner@example.com", first),
 			{
 				PreConfig: func() { seen = len(api.Requests()) },
 				Config:    providerOnlyHCL,
@@ -350,11 +299,12 @@ func TestMemberResource_LastOwnerGuardPaginatesToFindAnotherOwner(t *testing.T) 
 		api.SeedMember(testOrg, fmt.Sprintf("viewer%03d@example.com", i), "viewer")
 	}
 	api.SeedMemberWithID(testOrg, "ffffffff-ffff-4fff-8fff-ffffffffffff", "far-owner@example.com", "owner")
+	first := seedOwner(t, api, "first-owner@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			{Config: memberHCL("first-owner@example.com", "owner")},
+			importOwner("first-owner@example.com", first),
 			{
 				Config: providerOnlyHCL,
 				Check: func(*terraform.State) error {
@@ -379,16 +329,17 @@ func TestMemberResource_LastOwnerGuardPaginatesToFindAnotherOwner(t *testing.T) 
 // refusal. Recovery afterwards proves the state was left intact.
 func TestMemberResource_DeletingTheLastOwnerIsRefusedAndSendsNoDelete(t *testing.T) {
 	api := setupFake(t)
+	only := seedOwner(t, api, "only-owner@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			{Config: memberHCL("only-owner@example.com", "owner")},
+			importOwner("only-owner@example.com", only),
 			{
 				Config: providerOnlyHCL,
-				ExpectError: summaryThenDetail("Cannot remove the organization's last owner",
-					"refusing to remove the last owner: the organization would become unmanageable "+
-						"(roles and deletion need an owner login)"),
+				ExpectError: summaryThenDetail("Cannot remove or demote the organization's last owner",
+					"refusing to remove the last owner: making an owner and deleting the organization need an owner login.",
+					"An owner signed in to the Bridge makes another member an owner; then apply again."),
 			},
 			{
 				PreConfig: func() {
@@ -407,23 +358,26 @@ func TestMemberResource_DeletingTheLastOwnerIsRefusedAndSendsNoDelete(t *testing
 	})
 }
 
-// Fails if a REPLACE of the last owner (role change owner -> admin) bypasses
-// the guard: replace = delete first, so the org would lose its only owner.
+// Fails if a REPLACE of the last owner (another address, with a role a token
+// may give) bypasses the guard: replace = delete first, so the org would lose
+// its only owner. Nothing may be written, the POST of the new address included.
 func TestMemberResource_ReplacingTheLastOwnerIsRefusedToo(t *testing.T) {
 	api := setupFake(t)
+	only := seedOwner(t, api, "only-owner@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			{Config: memberHCL("only-owner@example.com", "owner")},
+			importOwner("only-owner@example.com", only),
 			{
-				Config:      memberHCL("only-owner@example.com", "admin"),
-				ExpectError: loose("refusing to remove the last owner"),
+				Config: memberHCL("successor@example.com", "admin"),
+				ExpectError: summaryThenDetail("Cannot remove or demote the organization's last owner",
+					"refusing to remove the last owner"),
 			},
 			{
 				PreConfig: func() {
-					if d := requestsMatching(api, http.MethodDelete, `.*`); len(d) != 0 {
-						t.Errorf("a DELETE was sent although the last owner was refused: %v", d)
+					if w := memberWrites(api, 0); len(w) != 0 {
+						t.Errorf("wrote %v although the last owner was refused", w)
 					}
 					api.SeedMember(testOrg, "second-owner@example.com", "owner")
 				},
@@ -649,14 +603,22 @@ func listPage(cursor string) map[string]any {
 	return page
 }
 
-// createSoleOwner is step 1 of the guard-path tests: one owner, the only one.
-func createSoleOwner(api *fakeapi.Server, idOut *string) resource.TestStep {
+// seedOwner adds an owner who has accepted, out of band: only an owner signed
+// in to the Bridge can make one.
+func seedOwner(t *testing.T, api *fakeapi.Server, email string) string {
+	t.Helper()
+	id := api.SeedMember(testOrg, email, "owner")
+	if !api.AcceptMember(testOrg, id) {
+		t.Fatalf("member %s missing from the fake", id)
+	}
+	return id
+}
+
+// importOwner is a first step that puts an existing owner into the state.
+func importOwner(email, id string) resource.TestStep {
 	return resource.TestStep{
-		Config: memberHCL("solo@example.com", "owner"),
-		Check: func(s *terraform.State) error {
-			*idOut = s.RootModule().Resources[memberResource].Primary.Attributes["id"]
-			return nil
-		},
+		ResourceName: memberResource, ImportState: true, ImportStatePersist: true,
+		Config: memberHCL(email, "owner"), ImportStateId: id,
 	}
 }
 
@@ -683,12 +645,12 @@ func recoverStep(t *testing.T, api *fakeapi.Server, id string) resource.TestStep
 // only the guard's re-read sees the 404.
 func TestMemberResource_GuardTreatsALiveReReadOf404AsAlreadyGone(t *testing.T) {
 	api := setupFake(t)
-	var id string
+	id := seedOwner(t, api, "solo@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			createSoleOwner(api, &id),
+			importOwner("solo@example.com", id),
 			{
 				PreConfig: func() {
 					roles := make([]string, 0, destroyStepRefreshGets+1)
@@ -716,12 +678,12 @@ func TestMemberResource_GuardTreatsALiveReReadOf404AsAlreadyGone(t *testing.T) {
 // readable a moment ago) is refused or DELETEd: it is already gone.
 func TestMemberResource_GuardTreatsAMemberMissingFromTheListAsAlreadyGone(t *testing.T) {
 	api := setupFake(t)
-	var id string
+	id := seedOwner(t, api, "solo@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			createSoleOwner(api, &id),
+			importOwner("solo@example.com", id),
 			{
 				PreConfig: func() {
 					api.Handlers[memberListRoute] = func(w http.ResponseWriter, r *http.Request) {
@@ -748,12 +710,12 @@ func TestMemberResource_GuardTreatsAMemberMissingFromTheListAsAlreadyGone(t *tes
 // error and send no DELETE.
 func TestMemberResource_GuardListFailureIsAnErrorWithNoDelete(t *testing.T) {
 	api := setupFake(t)
-	var id string
+	id := seedOwner(t, api, "solo@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			createSoleOwner(api, &id),
+			importOwner("solo@example.com", id),
 			{
 				PreConfig: func() {
 					api.Handlers[memberListRoute] = func(w http.ResponseWriter, r *http.Request) {
@@ -772,14 +734,14 @@ func TestMemberResource_GuardListFailureIsAnErrorWithNoDelete(t *testing.T) {
 // ignored (a DELETE would follow): the guard must error, after one list call.
 func TestMemberResource_GuardUnparseableCursorIsAnErrorWithNoDelete(t *testing.T) {
 	api := setupFake(t)
-	var id string
+	id := seedOwner(t, api, "solo@example.com")
 	var mu sync.Mutex
 	calls := 0
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			createSoleOwner(api, &id),
+			importOwner("solo@example.com", id),
 			{
 				PreConfig: func() {
 					api.Handlers[memberListRoute] = func(w http.ResponseWriter, r *http.Request) {
@@ -808,14 +770,14 @@ func TestMemberResource_GuardUnparseableCursorIsAnErrorWithNoDelete(t *testing.T
 // failure instead of hanging it.
 func TestMemberResource_GuardNonAdvancingCursorDoesNotLoop(t *testing.T) {
 	api := setupFake(t)
-	var id string
+	id := seedOwner(t, api, "solo@example.com")
 	var mu sync.Mutex
 	calls := 0
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			createSoleOwner(api, &id),
+			importOwner("solo@example.com", id),
 			{
 				PreConfig: func() {
 					api.Handlers[memberListRoute] = func(w http.ResponseWriter, r *http.Request) {
@@ -945,18 +907,12 @@ func TestMemberResource_ConcurrentLastOwnerRemovalSurfacesTheAPIRefusalAndKeepsS
 	api.SetLastOwnerEnforced(testOrg)
 	const secondID = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
 	api.SeedMemberWithID(testOrg, secondID, "second-owner@example.com", "owner")
-	var id string
+	id := seedOwner(t, api, "first-owner@example.com")
 	resource.UnitTest(t, resource.TestCase{
 		IsUnitTest:               true,
 		ProtoV6ProviderFactories: factories(),
 		Steps: []resource.TestStep{
-			{
-				Config: memberHCL("first-owner@example.com", "owner"),
-				Check: func(s *terraform.State) error {
-					id = s.RootModule().Resources[memberResource].Primary.Attributes["id"]
-					return nil
-				},
-			},
+			importOwner("first-owner@example.com", id),
 			{
 				PreConfig: func() {
 					api.Handlers[memberListRoute] = func(w http.ResponseWriter, r *http.Request) {
@@ -968,9 +924,9 @@ func TestMemberResource_ConcurrentLastOwnerRemovalSurfacesTheAPIRefusalAndKeepsS
 					}
 				},
 				Config: providerOnlyHCL,
-				ExpectError: summaryThenDetail("Cannot remove the organization's last owner",
-					"The organization's last owner cannot be removed or demoted — add another owner first",
-					"Add another owner first, then remove or replace this one in a later apply."),
+				ExpectError: summaryThenDetail("Cannot remove or demote the organization's last owner",
+					"The organization's last owner who can sign in cannot be removed or demoted",
+					"An owner signed in to the Bridge makes another member an owner; then apply again."),
 			},
 			{
 				PreConfig: func() {
@@ -981,7 +937,8 @@ func TestMemberResource_ConcurrentLastOwnerRemovalSurfacesTheAPIRefusalAndKeepsS
 					if got := api.MemberRoles(testOrg)["first-owner@example.com"]; got != "owner" {
 						t.Errorf("fake role = %q, want the refused owner still present", got)
 					}
-					api.SeedMember(testOrg, "third-owner@example.com", "owner") // lets the teardown destroy pass
+					third := api.SeedMember(testOrg, "third-owner@example.com", "owner") // passes the provider's guard at teardown
+					api.AcceptMember(testOrg, third)                                     // and the API's check
 				},
 				// State kept: the same configuration plans nothing.
 				Config: memberHCL("first-owner@example.com", "owner"), PlanOnly: true, ExpectNonEmptyPlan: false,
@@ -1041,12 +998,13 @@ func TestMemberResource_InsufficientRoleOnAWriteSurfacesTheRoleDiagnosticNotTheT
 	msg := got.Error()
 	if re := summaryThenDetail("The API token's organization role does not allow this operation",
 		"Your role in this organization does not permit this action",
-		"Use an API token with the Admin role (Settings → API Tokens); changing a member's role is open to no token and must be done in the Bridge, signed in as an organization owner."); !re.MatchString(msg) {
+		"Use an API token with the Admin role (Settings → API Tokens)."); !re.MatchString(msg) {
 		t.Fatalf("error lacks the role diagnostic (%s):\n%s", re, msg)
 	}
-	for _, generic := range []string{"api_token", "Norkeel API rejected the request"} {
+	// "open to no token": a token with the Admin role may change roles now.
+	for _, generic := range []string{"api_token", "Norkeel API rejected the request", "open to no token"} {
 		if strings.Contains(msg, generic) {
-			t.Fatalf("error carries the generic token diagnostic %q:\n%s", generic, msg)
+			t.Fatalf("error carries the generic or the retired text %q:\n%s", generic, msg)
 		}
 	}
 	if posts := requestsMatching(api, http.MethodPost, membersListRE); len(posts) != 1 {
