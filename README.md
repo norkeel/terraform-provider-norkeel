@@ -45,8 +45,8 @@ a token acts with the role chosen when it is created (Viewer, Member or Admin; A
 default). The provider needs an Admin token because it manages members: it may add members with
 any role except `owner`, change roles, and demote or remove owners — except the last owner
 (`409 last_owner`). Only an owner signed in to the Bridge can make someone an owner. A token is
-not tied to the member who created it, so after removing an owner, revoke the tokens they
-created. Refusals surface as `The API token's organization role does not allow this operation`
+not tied to the member who created it, so after removing or demoting an owner, revoke the tokens
+they created. Refusals surface as `The API token's organization role does not allow this operation`
 (`403 insufficient_role`; use an API token with the Admin role) or `API tokens cannot perform
 this operation` (`403 token_not_permitted`), with the API message and request id in the detail.
 

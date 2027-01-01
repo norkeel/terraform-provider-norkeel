@@ -2023,13 +2023,13 @@ type Invoice struct {
 	DueClockStartAt time.Time `json:"due_clock_start_at"`
 
 	// FxRate The exchange rate the total was converted at: units of `currency` per 1 EUR, a decimal string (for example `1.105884`), based on the `fx_source` reference rate of `fx_rate_date`. `null` for EUR.
-	FxRate *string `json:"fx_rate,omitempty"`
+	FxRate *string `json:"fx_rate"`
 
 	// FxRateDate The day of the reference rate `fx_rate` is based on (`YYYY-MM-DD`); `null` for EUR.
-	FxRateDate *openapi_types.Date `json:"fx_rate_date,omitempty"`
+	FxRateDate *openapi_types.Date `json:"fx_rate_date"`
 
 	// FxSource The publisher of the reference rate `fx_rate` is based on, `ECB` (the euro foreign exchange reference rates); `null` for EUR.
-	FxSource *string            `json:"fx_source,omitempty"`
+	FxSource *string            `json:"fx_source"`
 	Id       openapi_types.UUID `json:"id"`
 
 	// InvoiceNumber The customer-facing identity, `AE-YYYY-NNNN`, from a gapless series. Assigned once at issue and never reused; a re-issue gets the next number and the voided invoice keeps its own.
@@ -2123,13 +2123,13 @@ type InvoiceDetail struct {
 	DueClockStartAt time.Time `json:"due_clock_start_at"`
 
 	// FxRate The exchange rate the total was converted at: units of `currency` per 1 EUR, a decimal string (for example `1.105884`), based on the `fx_source` reference rate of `fx_rate_date`. `null` for EUR.
-	FxRate *string `json:"fx_rate,omitempty"`
+	FxRate *string `json:"fx_rate"`
 
 	// FxRateDate The day of the reference rate `fx_rate` is based on (`YYYY-MM-DD`); `null` for EUR.
-	FxRateDate *openapi_types.Date `json:"fx_rate_date,omitempty"`
+	FxRateDate *openapi_types.Date `json:"fx_rate_date"`
 
 	// FxSource The publisher of the reference rate `fx_rate` is based on, `ECB` (the euro foreign exchange reference rates); `null` for EUR.
-	FxSource *string            `json:"fx_source,omitempty"`
+	FxSource *string            `json:"fx_source"`
 	Id       openapi_types.UUID `json:"id"`
 
 	// InvoiceNumber The customer-facing identity, `AE-YYYY-NNNN`, from a gapless series. Assigned once at issue and never reused; a re-issue gets the next number and the voided invoice keeps its own.
@@ -2352,7 +2352,7 @@ type MemberRole string
 // MemberAccountUsage defines model for MemberAccountUsage.
 type MemberAccountUsage struct {
 	// LoginId The member's login (Keycloak user id), or null unless the member accepted the invitation or is the caller.
-	LoginId *string `json:"login_id,omitempty"`
+	LoginId *string `json:"login_id"`
 
 	// OtherMembership True when any other member row, in any organization, is bound to the login or carries the member's email. Always true for a member who has not accepted the invitation, who is not looked up.
 	OtherMembership bool `json:"other_membership"`
@@ -17493,13 +17493,13 @@ type GetPublicFXRateResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		FxRate *FXRate `json:"fx_rate,omitempty"`
+		FxRate *FXRate `json:"fx_rate"`
 	}
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetPublicFXRateResponse) GetJSON200() *struct {
-	FxRate *FXRate `json:"fx_rate,omitempty"`
+	FxRate *FXRate `json:"fx_rate"`
 } {
 	return r.JSON200
 }
@@ -18954,7 +18954,7 @@ type GetFXRateResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		FxRate *FXRate `json:"fx_rate,omitempty"`
+		FxRate *FXRate `json:"fx_rate"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *BadRequest
@@ -18966,7 +18966,7 @@ type GetFXRateResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFXRateResponse) GetJSON200() *struct {
-	FxRate *FXRate `json:"fx_rate,omitempty"`
+	FxRate *FXRate `json:"fx_rate"`
 } {
 	return r.JSON200
 }
@@ -28159,7 +28159,7 @@ func ParseGetPublicFXRateResponse(rsp *http.Response) (*GetPublicFXRateResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			FxRate *FXRate `json:"fx_rate,omitempty"`
+			FxRate *FXRate `json:"fx_rate"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -29265,7 +29265,7 @@ func ParseGetFXRateResponse(rsp *http.Response) (*GetFXRateResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			FxRate *FXRate `json:"fx_rate,omitempty"`
+			FxRate *FXRate `json:"fx_rate"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err

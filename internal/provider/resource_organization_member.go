@@ -73,7 +73,7 @@ func (r *organizationMemberResource) Schema(_ context.Context, _ resource.Schema
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "A member of the provider's organization. Destroying the resource removes the membership and leaves the login account in place.\n\n" +
 			"**A new member has no access until they accept.** The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing `role` keeps the membership and the person's access. Changing `email` replaces the membership, and the person at the new address has to accept it.\n\n" +
-			"**Only an owner signed in to the Bridge can make someone an owner.** A plan that adds a member with role `owner`, or changes another role to `owner`, is refused. To manage an owner here, make the person an owner in the Bridge first, then set `role = \"owner\"`, and import the membership if it is not in the state yet.\n\n" +
+			"**Only an owner signed in to the Bridge can make someone an owner.** A plan that adds a member with role `owner`, or changes another role to `owner`, is refused. To manage an owner here, make the person an owner in the Bridge first, then set `role = \"owner\"`, and import the membership if it is not in the state yet. `terraform destroy` plans the configuration first and is refused for the same reason: set another role, then destroy.\n\n" +
 			"Removing or demoting the organization's last `owner`, or the last one who has accepted, is refused (409 `last_owner`), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. " +
 			"An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (**Settings → API Tokens**).\n\n" +
 			"Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).",
@@ -88,11 +88,10 @@ func (r *organizationMemberResource) Schema(_ context.Context, _ resource.Schema
 				Validators:          []validator.String{stringvalidator.OneOf("owner", "admin", "member", "viewer")}},
 			"invited_by": immutableComputed("UUID of the user who invited the member. Always null for a membership created through the API."),
 			// The person can accept between the plan and the apply of a role
-			// change, so a null must not be promised as the value after it.
-			"accepted_at": schema.StringAttribute{Computed: true,
-				MarkdownDescription: "Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to.",
-				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()}},
-			"created_at": immutableComputed("Creation time of the membership (RFC 3339)."),
+			// change. That sets a null, and replaces the time on an owner row
+			// the platform added itself, so neither is promised.
+			"accepted_at": observedComputed("Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to."),
+			"created_at":  immutableComputed("Creation time of the membership (RFC 3339)."),
 		},
 	}
 }
@@ -131,21 +130,37 @@ func (memberEmailValidator) ValidateString(_ context.Context, req validator.Stri
 // would remove the owner first and only then learn that it may not add one.
 // Terraform plans the create half of a replacement with a null prior state, so
 // the one check covers it. A member who is an owner already plans as usual.
+//
+// A role that is unknown until the apply passes that check, and Terraform plans
+// again only after it has removed the old membership. An email change with such
+// a role is therefore refused while the prior state is still in the request.
 func (r *organizationMemberResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	if req.Plan.Raw.IsNull() {
 		return // destroy
 	}
-	var planned, prior types.String
+	var planned, prior, plannedEmail, priorEmail types.String
 	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("role"), &planned)...)
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("role"), &prior)...) // null on create
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("email"), &plannedEmail)...)
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("email"), &priorEmail)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if planned.IsUnknown() && !req.State.Raw.IsNull() && !plannedEmail.Equal(priorEmail) {
+		resp.Diagnostics.AddAttributeError(path.Root("role"), "The role must be known before the membership is replaced",
+			"Changing the email removes the membership and adds a new one. The role is not known until the apply, and if it turned out to be owner, "+
+				"the old membership would be removed and the new one refused. Apply what the role depends on first, or change the email in a later apply.")
+		return
+	}
 	const owner = string(client.MemberRoleOwner)
-	if resp.Diagnostics.HasError() || planned.ValueString() != owner || prior.ValueString() == owner {
+	if planned.ValueString() != owner || prior.ValueString() == owner {
 		return
 	}
 	resp.Diagnostics.AddAttributeError(path.Root("role"), "Only an owner signed in to the Bridge can make someone an owner",
-		"An API token may not add an owner or change a member's role to owner. Nothing was changed. "+
+		"An API token may not add an owner or change a member's role to owner. "+
 			"Add the person with another role, let them accept, and make them an owner in the Bridge (Team & Access). "+
-			"After that, role = \"owner\" here matches the membership; import it if it is not in the state yet.")
+			"After that, role = \"owner\" here matches the membership; import it if it is not in the state yet. "+
+			"A destroy plans the configuration first and is refused too: set another role, then destroy.")
 }
 
 // Configure receives the provider's client and organization.

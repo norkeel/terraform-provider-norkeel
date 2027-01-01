@@ -27,7 +27,7 @@ The API enforces organization roles on every request. An API token acts with the
 
 The diagnostic detail carries the API's message and the request id; quote the request id when contacting support.
 
-An API token is not tied to the member who created it: removing that member, or lowering their role, leaves the token working. After removing an owner, revoke the API tokens they created (Settings → API Tokens).
+An API token is not tied to the member who created it: removing that member, or lowering their role, leaves the token working. After removing or demoting an owner, revoke the API tokens they created (Settings → API Tokens).
 
 ## Endpoint
 
