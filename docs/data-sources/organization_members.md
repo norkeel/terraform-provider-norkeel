@@ -26,7 +26,7 @@ Read-Only:
 
 - `accepted_at` (String) Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to.
 - `created_at` (String) Creation time of the membership (RFC 3339).
-- `email` (String) Login email address of the member.
+- `email` (String) Login email address of the member, in lower case.
 - `id` (String) Membership UUID (not a user id).
 - `invited_by` (String) UUID of the user who invited the member; null when not recorded (always for memberships created through the API).
 - `role` (String) `owner`, `admin`, `member` or `viewer`.

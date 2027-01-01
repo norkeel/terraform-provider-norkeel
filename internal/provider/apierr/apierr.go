@@ -45,6 +45,13 @@ const (
 	CodeLastOwner = "last_owner"
 )
 
+// The last-owner refusal, worded once for the API's 409 and for the check the
+// provider makes before it removes an owner.
+const (
+	LastOwnerSummary = "Cannot remove or demote the organization's last owner"
+	LastOwnerRemedy  = "An owner signed in to the Bridge makes another member an owner; then apply again."
+)
+
 // FieldError is one entry of the 422 error.details list.
 type FieldError struct {
 	Field   string
@@ -150,8 +157,7 @@ func ToDiagnostics(err error, diags *diag.Diagnostics, attrPrefix path.Path) {
 				fmt.Sprintf("%s (%s)%s", f.Message, f.Code, rid))
 		}
 	case e.Status == http.StatusConflict && e.Code == CodeLastOwner:
-		diags.AddError("Cannot remove or demote the organization's last owner",
-			fmt.Sprintf("%s%s. An owner signed in to the Bridge makes another member an owner; then apply again.", e.Message, rid))
+		diags.AddError(LastOwnerSummary, fmt.Sprintf("%s%s. %s", e.Message, rid, LastOwnerRemedy))
 	case e.Status == http.StatusConflict:
 		diags.AddError("Conflict", e.Message+rid)
 	default:

@@ -82,6 +82,8 @@ type memberStore struct {
 // (internal/api/handler/member.go writeMemberChangeError).
 const lastOwnerMessage = "The organization's last owner who can sign in cannot be removed or demoted — add another owner first, and let them accept"
 
+const roleInvalidMessage = "Role must be one of: owner, admin, member, viewer"
+
 // ownerGrantMessage is aether-api's answer to a token that asks for role owner
 // (internal/api/handler/role_gate.go writeRoleAboveOwn).
 const ownerGrantMessage = "An API token may not make anyone an owner. An owner signs in to the Bridge and does it there"
@@ -301,7 +303,7 @@ func (s *Server) updateMember(w http.ResponseWriter, org, mid string, body []byt
 		return
 	}
 	if req.Role != nil && !memberRoles[*req.Role] {
-		apiError(w, http.StatusBadRequest, "bad_request", "Role must be one of: owner, admin, member, viewer")
+		apiError(w, http.StatusBadRequest, "bad_request", roleInvalidMessage)
 		return
 	}
 	s.orgStore.mu.Lock()
@@ -342,7 +344,7 @@ func (s *Server) createMember(w http.ResponseWriter, org string, body []byte) {
 	case req.Role == "":
 		details = append(details, detail("role", "required", "Role is required"))
 	case !memberRoles[req.Role]:
-		details = append(details, detail("role", "invalid", "Role must be one of: owner, admin, member, viewer"))
+		details = append(details, detail("role", "invalid", roleInvalidMessage))
 	}
 	if details != nil {
 		validationError(w, details)

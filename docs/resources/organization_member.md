@@ -3,21 +3,29 @@
 page_title: "norkeel_organization_member Resource - norkeel"
 subcategory: ""
 description: |-
-  A member of the provider's organization. A new member has no access until they accept. The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Until they accept, accepted_at is null. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing role updates the membership in place: the person keeps their access and the membership keeps its id. Changing email replaces the membership, and the person at the new address has to accept it. Destroying the resource removes the membership and leaves the login account in place. Only an organization owner, signed in to the Bridge, can make someone an owner. A plan that adds a member with role owner, or changes another role to owner, is refused. To manage an owner here, make the person an owner in the Bridge first, then set role = "owner", and import the membership if it is not in the state yet. An owner can be demoted and removed from Terraform. Removing or demoting the organization's last owner, or the last one who has accepted, is refused (409 last_owner), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (Settings → API Tokens). Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).
+  A member of the provider's organization. Destroying the resource removes the membership and leaves the login account in place.
+  A new member has no access until they accept. The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing role keeps the membership and the person's access. Changing email replaces the membership, and the person at the new address has to accept it.
+  Only an owner signed in to the Bridge can make someone an owner. A plan that adds a member with role owner, or changes another role to owner, is refused. To manage an owner here, make the person an owner in the Bridge first, then set role = "owner", and import the membership if it is not in the state yet.
+  Removing or demoting the organization's last owner, or the last one who has accepted, is refused (409 last_owner), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (Settings → API Tokens).
+  Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).
 ---
 
 # norkeel_organization_member (Resource)
 
-A member of the provider's organization. **A new member has no access until they accept.** The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Until they accept, `accepted_at` is null. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing `role` updates the membership in place: the person keeps their access and the membership keeps its `id`. Changing `email` replaces the membership, and the person at the new address has to accept it. Destroying the resource removes the membership and leaves the login account in place. **Only an organization owner, signed in to the Bridge, can make someone an owner.** A plan that adds a member with role `owner`, or changes another role to `owner`, is refused. To manage an owner here, make the person an owner in the Bridge first, then set `role = "owner"`, and import the membership if it is not in the state yet. An owner can be demoted and removed from Terraform. Removing or demoting the organization's last `owner`, or the last one who has accepted, is refused (409 `last_owner`), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (**Settings → API Tokens**). Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).
+A member of the provider's organization. Destroying the resource removes the membership and leaves the login account in place.
+
+**A new member has no access until they accept.** The person signs in to the Bridge with this email address, which must be verified, and accepts or declines the membership there. Nobody is emailed, so tell the person yourself. If they decline, the membership is removed and the next plan adds it again. Changing `role` keeps the membership and the person's access. Changing `email` replaces the membership, and the person at the new address has to accept it.
+
+**Only an owner signed in to the Bridge can make someone an owner.** A plan that adds a member with role `owner`, or changes another role to `owner`, is refused. To manage an owner here, make the person an owner in the Bridge first, then set `role = "owner"`, and import the membership if it is not in the state yet.
+
+Removing or demoting the organization's last `owner`, or the last one who has accepted, is refused (409 `last_owner`), because nobody could manage the owners or delete the organization afterwards. To transfer the ownership, make the new person an owner in the Bridge, then demote or remove the old one here. An API token is not tied to the member who created it: after removing or demoting an owner, revoke the API tokens they created in the Bridge (**Settings → API Tokens**).
+
+Member emails are compared case-insensitively: adding an address that differs from an existing member's only in letter case is refused (409).
 
 ## Example Usage
 
 ```terraform
 # The person has no access until they sign in to the Bridge with this address and accept.
-# Changing role keeps the membership; changing email replaces it.
-# Only an owner signed in to the Bridge can make someone an owner.
-# Write the email in lower case; the API compares member emails case-insensitively.
-# After removing an owner, revoke the API tokens they created (the Bridge, Settings → API Tokens).
 resource "norkeel_organization_member" "ops" {
   email = "ops@example.com"
   role  = "admin"
@@ -29,8 +37,8 @@ resource "norkeel_organization_member" "ops" {
 
 ### Required
 
-- `email` (String) Login email address of the member, written in lower case (the canonical form the provider manages). The API compares member emails case-insensitively, so an address that differs from an existing member's only in letter case is refused (409). Changing it replaces the membership, except when only the letter case differs, as for an imported member whose address is stored with capitals.
-- `role` (String) One of `owner`, `admin`, `member`, `viewer`. Changing it updates the membership in place. `owner` is accepted only for a member who is an owner already: an owner signed in to the Bridge makes another owner. The last owner cannot be demoted.
+- `email` (String) Login email address of the member, written in lower case (the canonical form the provider manages). Changing it replaces the membership.
+- `role` (String) One of `owner`, `admin`, `member`, `viewer`. Changing it updates the membership in place. `owner` is accepted only for a member who is an owner already.
 
 ### Read-Only
 

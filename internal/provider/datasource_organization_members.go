@@ -45,7 +45,7 @@ func (d *organizationMembersDataSource) Schema(_ context.Context, _ datasource.S
 				MarkdownDescription: "The memberships, in the API's order (by membership id).",
 				NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
 					"id":          schema.StringAttribute{Computed: true, MarkdownDescription: "Membership UUID (not a user id)."},
-					"email":       schema.StringAttribute{Computed: true, MarkdownDescription: "Login email address of the member."},
+					"email":       schema.StringAttribute{Computed: true, MarkdownDescription: "Login email address of the member, in lower case."},
 					"role":        schema.StringAttribute{Computed: true, MarkdownDescription: "`owner`, `admin`, `member` or `viewer`."},
 					"invited_by":  schema.StringAttribute{Computed: true, MarkdownDescription: "UUID of the user who invited the member; null when not recorded (always for memberships created through the API)."},
 					"accepted_at": schema.StringAttribute{Computed: true, MarkdownDescription: "Time the person accepted the membership (RFC 3339). Null until they do, and for some creators of an organization, who never had to."},

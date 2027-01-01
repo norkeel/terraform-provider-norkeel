@@ -23,9 +23,9 @@ ENHANCEMENTS:
   in place. It used to remove the member and add them again, which now takes
   their access away until they accept again. **Upgrade before you change a
   role**: 0.3.0 and older still replace the membership.
-* resource/norkeel_organization_member: an imported member whose address is
-  stored with capitals is no longer replaced when the configuration holds the
-  lower-case form.
+* resource/norkeel_organization_member, data-source/norkeel_organization_members:
+  `email` is always in lower case. An imported member whose address is stored
+  with capitals is no longer replaced.
 * resource/norkeel_organization_member: documents that a new member has no
   access until they sign in to the Bridge and accept, and that `accepted_at` is
   null until then.
